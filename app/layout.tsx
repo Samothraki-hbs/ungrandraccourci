@@ -34,3 +34,10 @@ export default function RootLayout({
     </html>
   );
 }
+
+import { Bodoni_Moda } from "next/font/google";
+
+const bodoni = Bodoni_Moda({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+});
