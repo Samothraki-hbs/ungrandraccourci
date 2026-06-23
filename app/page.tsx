@@ -2,100 +2,88 @@ import Link from "next/link";
 import Image from "next/image";
 
 export default function Home() {
-return ( <div className="flex flex-col min-h-screen bg-zinc-50 dark:bg-black">
+return ( <div className="relative min-h-screen">
 
-  {/* BANNIÈRE */}
-  <header className="relative w-full h-44 overflow-hidden shadow-md">
+  {/* Image plein écran */}
+  <Image
+    src="/banniere.jpg"
+    alt="Un Grand Raccourci"
+    fill
+    priority
+    className="object-cover"
+  />
 
-    <Image
-      src="/banniere.jpg"
-      alt="Bannière"
-      fill
-      priority
-      className="object-cover"
-    />
+  {/* Assombrir légèrement l'image */}
+  <div className="absolute inset-0 bg-black/30" />
 
-    {/* Voile sombre */}
-    <div className="absolute inset-0 bg-black/40" />
+  {/* Contenu au-dessus de l'image */}
+  <div className="relative z-10 min-h-screen flex flex-col">
 
-    {/* Contenu du header */}
-    <div className="relative z-10 max-w-7xl mx-auto h-full flex items-center justify-between px-6">
+    {/* Barre du haut */}
+    <header className="flex items-center justify-between px-10 py-8 text-white">
 
-      {/* ANDROMAQUE */}
       <div
         style={{ fontFamily: "Bodoni Moda" }}
-        className="font-bold text-3xl text-white"
+        className="text-4xl font-bold"
       >
         ANDROMAQUE
       </div>
 
-      {/* Navigation */}
-      <nav className="flex items-center gap-6 text-white">
+      <nav className="flex gap-10 text-xl font-semibold">
         <Link href="/histoire" className="hover:underline">
-          Histoire
+          HISTOIRE
         </Link>
 
         <Link href="/film" className="hover:underline">
-          Film
+          FILM
         </Link>
 
         <Link href="/merch" className="hover:underline">
-          Merch
+          MERCH
         </Link>
 
         <Link href="/contact" className="hover:underline">
-          Contact
+          CONTACT
         </Link>
       </nav>
 
-      {/* Infos film */}
-      <div className="hidden lg:flex gap-4 text-white text-sm">
-        <span className="font-semibold">
-          Un Grand Raccourci
-        </span>
-
-        <span>
-          Sortie : 12 août 2026
-        </span>
-      </div>
-
-      {/* Bouton billet */}
       <Link
         href="/billets"
-        className="bg-white text-black font-semibold px-4 py-2 rounded-full hover:bg-gray-100 transition"
+        className="bg-white text-black px-6 py-3 rounded-full font-semibold"
       >
-        Acheter un billet
+      Voir les Avant-Premières
       </Link>
 
-    </div>
-  </header>
+    </header>
 
-  {/* TITRE PRINCIPAL */}
-  <div className="flex justify-center mt-10">
-    <h1 className="text-4xl font-bold text-black dark:text-white">
-      UN GRAND RACCOURCI
-    </h1>
-  </div>
+    {/* Centre de l'écran */}
+    <main className="flex-1 flex flex-col items-center justify-center text-white text-center">
 
-  {/* IMAGE DU FILM */}
-  <div className="flex justify-center mt-6">
-    <Image
-      src="/photo.jpg"
-      alt="image du projet"
-      width={350}
-      height={350}
-      className="rounded-xl"
-    />
-  </div>
+      <h1 className="text-7xl font-bold mb-6">
+        UN GRAND RACCOURCI
+      </h1>
 
-  <main className="flex flex-1 flex-col items-center justify-center gap-6 mt-10">
-    <p className="text-zinc-600 dark:text-zinc-400">
-      Sortie le 12 août
-    </p>
-  </main>
+      <div className="text-center text-white text-sm md:text-base space-y-1">
+
+      <div className="text-lg font-medium">
+        Sortie : 12 août 2026
+      </div>
+
+      <div className="text-xs md:text-sm text-white/80">
+        Un film d’Armand Foëx et Clément Devilliers
+      </div>
+
+      <div className="text-xs md:text-sm text-white/70">
+        Produit par Hector Belgodère-Soria
+      </div>
 
 </div>
 
+    </main>
+
+  </div>
+
+</div>
 
 );
 }
