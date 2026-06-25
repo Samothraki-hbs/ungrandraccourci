@@ -50,7 +50,7 @@ export default function Countdown() {
 
       {/* 🎬 TITRE CATCHY */}
       <div className="text-center">
-        <p className="text-xs md:text-sm uppercase tracking-[0.3em] text-white/60">
+        <p className="text-xs md:text-sm uppercase tracking-[0.3em] text-white">
           Le film sort dans
         </p>
       </div>

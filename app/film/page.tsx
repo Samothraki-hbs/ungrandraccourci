@@ -1,106 +1,213 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Film() {
+  const casting = [
+    { name: "JULES PORIER", role: "CORENTIN", img: "/jules.png" },
+    { name: "SARA MONTPETIT", role: "LOUISE", img: "/sara.png" },
+    { name: "LOUISE LABÈQUE", role: "MAEVA", img: "/louise.png" },
+    { name: "FRANÇOIS LE BRIS", role: "GRÉGOIRE", img: "/francois.png" },
+    { name: "ANJA VERDEROSA", role: "CANDICE", img: "/anja.png" },
+    { name: "OLIVIER RABOURDIN", role: "PATRICE", img: "/olivier.png" },
+  ];
+
   return (
-    <div className="min-h-screen text-black">
+    <div className="min-h-screen bg-white text-black font-sans antialiased">
+      
+      {/* 🧭 NAVIGATION BAR (Calquée sur Capture d’écran 2026-06-25 à 12.55.01.png) */}
+      <nav className="w-full bg-[#fcfcfc] border-b border-gray-100 py-6 px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <Link
+          href="/"
+          className="font-extrabold italic tracking-tighter text-xl uppercase leading-none text-center sm:text-left hover:text-gray-500 transition"
+        >
+          Un Grand <br /> Raccourci
+        </Link>
+        <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-xs font-bold tracking-wider uppercase text-gray-800">
+          <Link href="/histoire" className="hover:text-gray-500 transition">NOTRE HISTOIRE</Link>  
+          <Link href="/film" className="underline decoration-2 underline-offset-4">LE FILM </Link>
+          <Link href="/billets" className="hover:text-gray-500 transition">AVANT-PREMIÈRES</Link>
+          <Link href="/contact" className="text-yellow-300 transition">NOUS REJOINDRE</Link>
+        </div>
+      </nav>
 
-      {/* 🟠 PARTIE HAUTE (couleur) */}
-      <div className="bg-gradient-to-b from-[#f79d84] to-[#fbd0c3]">
+      {/* 🟠 PARTIE HAUTE (Style blocs collés, affiche entière à gauche, infos à droite) */}
+      <div className="bg-white">
+        {/* La petite barre jaune identique à la page d'accueil */}
+        <div className="h-2 bg-yellow-300 w-full" />
 
-        {/* 🎬 HEADER FILM */}
-        <div className="max-w-6xl mx-auto px-2 md:px-4 py-6 flex flex-col md:flex-row gap-10 items-start">
-
-          {/* 🖼 AFFICHE */}
-          <div className="md:w-1/3">
+        <div className="max-w-6xl mx-auto px-6 py-12 md:py-16">
+          
+          {/* Grand conteneur séparé en deux blocs collés avec une bordure de 3px */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 bg-white">
+            
+           {/* Bloc de gauche : L'affiche */}
+            <div className="md:col-span-1 flex justify-center items-start p-6 md:p-8">
             <Image
-              src="/affiche.jpg"
-              alt="Affiche du film"
-              width={1200}
-              height={1600}
-              className="rounded-xl shadow-lg w-full h-auto"
+                src="/affiche.jpg"
+                alt="Affiche du film"
+                width={900}
+                height={1300}
+                priority
+                className="w-full h-auto max-w-lg"
             />
-          </div>
-
-          {/* 📖 INFOS */}
-          <div className="md:w-2/3 flex flex-col gap-6">
-
-            <h1 className="text-4xl font-bold">
-              Un Grand Raccourci
-            </h1>
-
-            <div className="flex flex-col lg:flex-row gap-8">
-
-              {/* SYNOPSIS */}
-              <div className="lg:w-1/2">
-                <h2 className="text-2xl font-semibold mb-3">
-                  Synopsis
-                </h2>
-
-                <p className="text-gray-700 leading-relaxed">
-                  Quand le restaurant familial menace de fermer, deux cousins bretons
-                  relâchent des rats pour s’improviser dératiseurs. Le même été, deux jeunes femmes
-                  trafiquent le concours de beauté local pour promouvoir leurs bijoux.
-                  Les quatre personnages vivent un été chaotique qui les réunit.
-                </p>
-
-                <div className="mt-6 space-y-2 text-gray-800">
-
-                  <p><span className="font-semibold">Durée :</span> 1h42</p>
-                  <p><span className="font-semibold">Genre :</span> Comédie dramatique</p>
-
-                  <p className="leading-relaxed">
-                    <span className="font-semibold">Acteurs :</span> Sara Montpetit, Louise Labeque, Jules Porier, François Le Bris, Olivier Rabourdin, Anja Verderosa, Sabrina Seyvecou, Éric Frey, Igor Kovalsky, Guillaume Ercker, Noémie Morel
+            </div>
+            {/* Bloc de droite : Infos, Synopsis et Trailer (Prend 2 colonnes sur 3) */}
+            <div className="md:col-span-2 p-8 md:p-10 flex flex-col justify-between gap-8">
+              
+              {/* Zone supérieure du bloc droit : Textes */}
+              <div className="space-y-4">
+                <h1 className="text-[10px] uppercase font-bold tracking-widest text-gray-400">
+                  Un film de Armand Foëx & Clément Devilliers
+                </h1>
+                
+                <div>
+                  <h2 className="inline-block bg-yellow-300 text-black font-black italic uppercase text-2xl px-3 py-1 mb-4 transform -rotate-1">
+                    Synopsis
+                  </h2>
+                  <p className="text-base md:text-lg font-normal text-gray-900 leading-relaxed">
+                    Quand le restaurant familial menace de fermer, deux cousins bretons
+                    relâchent des rats pour s’improviser dératiseurs. Le même été, deux jeunes femmes
+                    trafiquent le concours de beauté local pour promouvoir leurs bijoux.
+                    Embarqués dans leurs stratagèmes chaotiques, ces quatre débrouillards en quête d’avenir finissent par se percuter.
                   </p>
-
+                </div>
+                
+                <div className="flex flex-wrap gap-4 text-xs font-bold uppercase tracking-wide text-gray-600 pt-2">
+                  <span>Durée : 1h42</span>
+                  <span>•</span>
+                  <span>Genre : Comédie dramatique</span>
                 </div>
               </div>
 
-              {/* 🎥 BANDE ANNONCE */}
-              <div className="lg:w-1/2">
-
-                <h2 className="text-2xl font-semibold mb-3">
-                  Bande-annonce
-                </h2>
-
-                <div className="aspect-video w-full">
+              {/* Zone inférieure du bloc droit : Bande-annonce intégrée au cadre */}
+              <div className="w-full mt-4">
+                <div className="aspect-video w-full border border-black shadow-md bg-black">
                   <iframe
-                    className="w-full h-full rounded-xl shadow-lg"
+                    className="w-full h-full"
                     src="https://www.youtube.com/embed/VIDEO_ID"
                     title="Bande-annonce"
                     allowFullScreen
-                  />
+                />
                 </div>
-
               </div>
 
             </div>
+
           </div>
+          
         </div>
       </div>
 
-      {/* ⚪ PARTIE BASSE (blanche) */}
-      <div className="bg-white">
+      {/* ⚪ PARTIE BASSE (Genre, Thématiques & Casting en bulles) */}
+      <div className="bg-white pb-24">
+        <div className="max-w-6xl mx-auto px-6">
+          
+          {/* 📦 BLOC GENRE ET THÉMATIQUES (Style cadres collés) */}
+          <div className="border-[3px] border-black grid grid-cols-1 md:grid-cols-5 mb-20 overflow-hidden bg-white">
+          
+            {/* Cadre de gauche : L'image (Prend 2 colonnes sur 5) */}
+            <div className="md:col-span-2 relative h-full min-h-[300px] md:border-r-[3px] border-black">
+              <Image 
+                src="/genrethem.jpg" 
+                fill
+                className="object-cover" 
+                alt="Aperçu du film" 
+              />
+            </div>
 
-        {/* 🖼 GALERIE PHOTOS */}
-        <div className="max-w-6xl mx-auto px-6 py-16">
-
-          <h2 className="text-2xl font-semibold mb-6">
-            Une comédie estivale, conviviale et pleine d'empathie...
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-            <Image src="/film1.jpg" width={600} height={400} className="rounded-lg" alt="" />
-            <Image src="/film2.jpg" width={600} height={400} className="rounded-lg" alt="" />
-            <Image src="/film3.jpg" width={600} height={400} className="rounded-lg" alt="" />
-            <Image src="/film4.jpg" width={600} height={400} className="rounded-lg" alt="" />
-            <Image src="/film5.jpg" width={600} height={400} className="rounded-lg" alt="" />
-            <Image src="/film6.jpg" width={600} height={400} className="rounded-lg" alt="" />
+            {/* Cadre de droite : Le texte (Prend 3 colonnes sur 5) */}
+            <div className="md:col-span-3 p-8 md:p-10 flex flex-col justify-center space-y-4 text-sm md:text-base leading-relaxed text-gray-800">
+              <div>
+                <h3 className="inline-block bg-yellow-300 text-black font-black italic uppercase text-lg px-2 py-0.5 mb-4 transform -rotate-1">
+                  Genre et thématiques
+                </h3>
+              </div>
+              
+              <p>
+                Le film explore sous la perspective de la <strong className="font-extrabold text-black">comédie dramatique</strong> les ressorts actuels de l’accomplissement personnel au moment de la transition vers l’âge adulte. Dans un territory rural en marge des opportunités et du dynamisme des grandes villes, mais affecté par la reconfiguration de l’emploi, il célèbre la force d’initiative autant que les espoirs de rencontre d’une jeunesse livrée à elle-même, tentant avec ses armes de se fabriquer une place.
+              </p>
+              <p>
+                Sans écarter les réalités sociales, le ton fait le pari de la <strong className="font-extrabold text-black">tendresse</strong>, de la lumière, pour fédérer les publics autour d’une comédie estivale conviviale et pleine d’empathie. Inspiré de comédies sociales de personnages comme <span className="italic">Un air de Famille</span>, <span className="italic">Nos jours heureux</span> ou <span className="italic">Little Miss Sunshine</span>, il fait de la rencontre, voulue ou non, des malentendus et des stratégies dissimulées ses moteurs narratifs principaux.
+              </p>
+            </div>
 
           </div>
-        </div>
 
+          {/* 👥 BLOC CASTING (Bulle rondes & encadré violet de Capture d’écran 2026-06-25 à 12.55.09.jpg) */}
+          <div className="p-8 md:p-12 bg-white">
+            <h3 className="inline-block bg-yellow-300 text-black font-black italic uppercase text-lg px-2 py-0.5 mb-12">
+              Casting
+            </h3>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12 text-center">
+              {casting.map((actor, idx) => (
+                <div key={idx} className="flex flex-col items-center gap-3">
+                  <div className="relative w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden shadow-lg">
+                    <Image
+                      src={actor.img}
+                      alt={actor.name}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div>
+                    <h4 className="font-extrabold text-xs md:text-sm tracking-wide text-black uppercase">
+                      {actor.name}
+                    </h4>
+                    <p className="text-[11px] md:text-xs text-gray-500 uppercase italic tracking-wider mt-0.5">
+                      {actor.role}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 🖼 FIN DE LA GALERIE PHOTOS */}
+          <div className="mt-20">
+            <h3 className="text-xl font-bold uppercase tracking-tight mb-6">Quelques images du film...</h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <Image src="/film2.jpg" width={400} height={300} className="object-cover h-40 w-full" alt="" />
+              <Image src="/film3.jpg" width={400} height={300} className="object-cover h-40 w-full" alt="" />
+              <Image src="/film4.jpg" width={400} height={300} className="object-cover h-40 w-full" alt="" />
+              <Image src="/film5.jpg" width={400} height={300} className="object-cover h-40 w-full" alt="" />
+            </div>
+          </div>
+
+        </div>
       </div>
+            {/* =========================
+          SECTION 7 : NEWSLETTER (COMPACTE & SANS BANDE JAUNE)
+      ========================== */}
+      <section className="bg-white text-black font-sans border-t border-gray-100 py-16 px-6 md:px-12">
+        <div className="max-w-4xl mx-auto">
+          {/* Texte calqué sur l'image Capture d’écran 2026-06-25 à 12.27.32.png */}
+          <p className="text-base font-normal leading-tight mb-6 max-w-2xl">
+            Recevez nos emails. Des messages, annonces, exclusivités... Et bien plus !
+          </p>
+          
+          <div className="flex flex-col sm:flex-row border border-black overflow-hidden group max-w-md">
+            <div className="flex-1 relative">
+              <label className="absolute top-1.5 left-3 text-[9px] font-bold text-black uppercase tracking-widest">
+                Email
+              </label>
+              <input 
+                type="email" 
+                className="w-full pt-5 pb-2 px-3 outline-none text-sm"
+                placeholder="votre@email.com"
+              />
+            </div>
+            <button className="bg-black text-white px-6 py-3 font-bold text-xs tracking-widest uppercase hover:bg-gray-800 transition shadow-none rounded-none">
+              Sign Up
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER SIMPLE */}
+      <footer className="bg-white text-center py-10 text-[10px] text-gray-400 uppercase tracking-widest">
+        © 2026 Andromaque Films
+      </footer>
 
     </div>
   );
