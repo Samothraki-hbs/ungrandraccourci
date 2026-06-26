@@ -95,7 +95,7 @@ export default function Coulisses() {
       {/* 🖼️ IMAGE FINALE (REMPLACE LES 4 IMAGES) */}
       <section className="relative w-full h-[80vh]">
         <Image
-          src="/coulisse1.jpg"
+          src="/coulisse1.JPG"
           alt="Derniers instants du tournage"
           fill
           className="object-cover"
