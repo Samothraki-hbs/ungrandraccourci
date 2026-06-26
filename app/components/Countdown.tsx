@@ -2,26 +2,36 @@
 
 import { useEffect, useState } from "react";
 
-function getTimeLeft(target: Date) {
-  const diff = target.getTime() - new Date().getTime();
+const target = new Date("2026-08-12T00:00:00");
 
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
+function getTimeLeft(target: Date) {
+  const diff = target.getTime() - Date.now();
+
+  const days = Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
+  const hours = Math.max(0, Math.floor((diff / (1000 * 60 * 60)) % 24));
+  const minutes = Math.max(0, Math.floor((diff / (1000 * 60)) % 60));
+  const seconds = Math.max(0, Math.floor((diff / 1000) % 60));
 
   return { days, hours, minutes, seconds, diff };
 }
 
 export default function Countdown() {
-  const target = new Date("2026-08-12T00:00:00");
-
-  const [timeLeft, setTimeLeft] = useState(getTimeLeft(target));
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+    diff: 1,
+  });
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    const update = () => {
       setTimeLeft(getTimeLeft(target));
-    }, 1000);
+    };
+
+    update(); // Mise à jour immédiate après le montage
+
+    const interval = setInterval(update, 1000);
 
     return () => clearInterval(interval);
   }, []);
@@ -34,7 +44,13 @@ export default function Countdown() {
     );
   }
 
-  const Box = ({ value, label }: { value: number; label: string }) => (
+  const Box = ({
+    value,
+    label,
+  }: {
+    value: number;
+    label: string;
+  }) => (
     <div className="flex flex-col items-center justify-center bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-4 py-3 min-w-[80px]">
       <div className="text-4xl md:text-5xl font-bold leading-none">
         {value}
@@ -47,8 +63,7 @@ export default function Countdown() {
 
   return (
     <div className="flex flex-col items-center text-white gap-6">
-
-      {/* 🎬 TITRE CATCHY */}
+      {/* 🎬 TITRE */}
       <div className="text-center">
         <p className="text-xs md:text-sm uppercase tracking-[0.3em] text-white">
           Le film sort dans
@@ -62,7 +77,6 @@ export default function Countdown() {
         <Box value={timeLeft.minutes} label="min" />
         <Box value={timeLeft.seconds} label="sec" />
       </div>
-
     </div>
   );
 }

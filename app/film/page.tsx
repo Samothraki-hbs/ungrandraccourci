@@ -30,7 +30,7 @@ export default function Film() {
         </div>
       </nav>
 
-      {/* 🟠 PARTIE HAUTE (Style blocs collés, affiche entière à gauche, infos à droite) */}
+      {/* 🟠 PARTIE HAUTE (Affiche à gauche, infos & bande-annonce à droite) */}
       <div className="bg-white">
         {/* La petite barre jaune identique à la page d'accueil */}
         <div className="h-2 bg-yellow-300 w-full" />
@@ -51,7 +51,7 @@ export default function Film() {
                 className="w-full h-auto max-w-lg"
             />
             </div>
-            {/* Bloc de droite : Infos, Synopsis et Trailer (Prend 2 colonnes sur 3) */}
+            {/* Bloc de droite : Infos, Synopsis et Trailer */}
             <div className="md:col-span-2 p-8 md:p-10 flex flex-col justify-between gap-8">
               
               {/* Zone supérieure du bloc droit : Textes */}
@@ -73,7 +73,7 @@ export default function Film() {
                 </div>
                 
                 <div className="flex flex-wrap gap-4 text-xs font-bold uppercase tracking-wide text-gray-600 pt-2">
-                  <span>Durée : 1h42</span>
+                  <span>Durée : 1h20</span>
                   <span>•</span>
                   <span>Genre : Comédie dramatique</span>
                 </div>
@@ -87,7 +87,7 @@ export default function Film() {
                     src="https://www.youtube.com/embed/VIDEO_ID"
                     title="Bande-annonce"
                     allowFullScreen
-                />
+                  />
                 </div>
               </div>
 
@@ -98,8 +98,106 @@ export default function Film() {
         </div>
       </div>
 
+      {/* =========================================================================
+          🎬 SECTION REVIEWS : VRAIE BANDE PLEIN ÉCRAN (FULL-WIDTH)
+          Calquée sur Capture d’écran 2026-06-26 à 15.11.19.png
+         ========================================================================= */}
+      <section className="w-full bg-[#0c0e10] py-16 px-6 border-y border-gray-900">
+        <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-10 items-center justify-center">
+
+          {/* IMAGE À GAUCHE (Film Still avec coins arrondis) */}
+          <div className="w-full max-w-[340px] aspect-[3/4] shrink-0">
+            <div className="rounded-2xl overflow-hidden border border-gray-800 shadow-2xl h-full relative">
+              <Image
+                src="/reviews.JPG"
+                alt="Film still"
+                fill
+                className="object-cover"
+              />
+            </div>
+          </div>
+
+          {/* BLOC DE DROITE (Reviews Sombre) */}
+          <div className="flex-1 w-full text-[#c9d4df] font-sans">
+
+            {/* EN-TÊTE : TITRE ET BOUTONS STACKÉS */}
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b border-gray-800 pb-5 mb-6">
+              
+              <h3 className="text-white font-extrabold text-2xl md:text-3xl tracking-tight uppercase leading-none">
+                NOTES <br /> LE FILM 
+              </h3>
+
+              {/* Stack de boutons (Letterboxd & AlloCiné) */}
+              <div className="flex flex-col gap-2.5 w-full sm:w-44">
+                
+                {/* LETTERBOXD */}
+                <a
+                  href="https://letterboxd.com/film/un-grand-raccourci/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 bg-[#14181c] border border-gray-700 text-white font-semibold text-xs px-4 py-2 rounded-full hover:bg-[#1c2228] transition group"
+                >
+                  <span className="flex items-center -space-x-0.5">
+                    <span className="w-2 h-2 rounded-full bg-[#ff8000]"></span>
+                    <span className="w-2 h-2 rounded-full bg-[#00e054]"></span>
+                    <span className="w-2 h-2 rounded-full bg-[#40bcf4]"></span>
+                  </span>
+                  <span className="lowercase first-letter:uppercase tracking-tight">Letterboxd</span>
+                </a>
+
+                {/* ALLOCINÉ */}
+                <a
+                  href="https://www.allocine.fr/film/fichefilm_gen_cfilm=1000041528.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 bg-[#ffcc33] text-black font-extrabold text-xs px-4 py-2 rounded-full hover:bg-yellow-400 transition"
+                >
+                  <span className="font-black text-xs">A</span>
+                  <span className="tracking-tight">AlloCiné</span>
+                </a>
+
+              </div>
+            </div>
+
+            {/* LISTE DES AVIS */}
+            <div className="space-y-4">
+
+              {/* Avis 1 */}
+              <div className="bg-[#14181c] p-5 rounded-xl border border-gray-800/60">
+                <div className="flex items-center gap-2 mb-2 text-xs">
+                  <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 flex items-center justify-center text-xs text-white font-bold">
+                    P
+                  </div>
+                  <span className="text-[#00e054] text-sm">★★★★</span>
+                  <span className="text-gray-400">PLOTTWIST · 18 Jun 2026</span>
+                </div>
+                <p className="text-gray-100 text-sm md:text-base font-serif italic pl-1">
+                  Foncez le voir le 12 août au cinéma ils méritent !!
+                </p>
+              </div>
+
+              {/* Avis 2 */}
+              <div className="bg-[#14181c] p-5 rounded-xl border border-gray-800/60">
+                <div className="flex items-center gap-2 mb-2 text-xs">
+                  <div className="w-7 h-7 rounded-full bg-gray-700 flex items-center justify-center text-xs text-gray-300">
+                    👤
+                  </div>
+                  <span className="text-[#00e054] text-sm">★★★★½</span>
+                  <span className="text-gray-400">lucasbrgraaa · 18 Jun 2025</span>
+                </div>
+                <p className="text-gray-100 text-sm md:text-base font-serif italic pl-1">
+                  Si vous avez aimé Nos cabanes, vous allez adorer Un grand raccourci : c’est vraiment le condensé de tous leurs courts-métrages .
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+      {/* ========================================================================= */}
+
       {/* ⚪ PARTIE BASSE (Genre, Thématiques & Casting en bulles) */}
-      <div className="bg-white pb-24">
+      <div className="bg-white pb-24 pt-16">
         <div className="max-w-6xl mx-auto px-6">
           
           {/* 📦 BLOC GENRE ET THÉMATIQUES (Style cadres collés) */}
@@ -127,7 +225,7 @@ export default function Film() {
                 Le film explore sous la perspective de la <strong className="font-extrabold text-black">comédie dramatique</strong> les ressorts actuels de l’accomplissement personnel au moment de la transition vers l’âge adulte. Dans un territory rural en marge des opportunités et du dynamisme des grandes villes, mais affecté par la reconfiguration de l’emploi, il célèbre la force d’initiative autant que les espoirs de rencontre d’une jeunesse livrée à elle-même, tentant avec ses armes de se fabriquer une place.
               </p>
               <p>
-                Sans écarter les réalités sociales, le ton fait le pari de la <strong className="font-extrabold text-black">tendresse</strong>, de la lumière, pour fédérer les publics autour d’une comédie estivale conviviale et pleine d’empathie. Inspiré de comédies sociales de personnages comme <span className="italic">Un air de Famille</span>, <span className="italic">Nos jours heureux</span> ou <span className="italic">Little Miss Sunshine</span>, il fait de la rencontre, voulue ou non, des malentendus et des stratégies dissimulées ses moteurs narratifs principaux.
+                Sans écarter les réalités sociales, le ton fait le pari de la <strong className="font-extrabold text-black">tendresse</strong>, de la lumière, pour fédérer les publics autour d’une comédie estivale conviviale et pleine d’empathie. Inspiré de comédies sociales de personnages comme <span className="italic">Un air de Famille</span>, <span className="italic">Nos jours heureux</span> ou <span className="italic">Little Miss Sunshine</span>, il fait de la rencontre, voulue ou non, des malentendus et des strategies dissimulées ses moteurs narratifs principaux.
               </p>
             </div>
 
@@ -176,12 +274,13 @@ export default function Film() {
 
         </div>
       </div>
-            {/* =========================
+
+      {/* =========================
           SECTION 7 : NEWSLETTER (COMPACTE & SANS BANDE JAUNE)
       ========================== */}
       <section className="bg-white text-black font-sans border-t border-gray-100 py-16 px-6 md:px-12">
         <div className="max-w-4xl mx-auto">
-          {/* Texte calqué sur l'image Capture d’écran 2026-06-25 à 12.27.32.png */}
+          {/* Texte calqué sur l'image Capture d’écran 2026-06-25 à 12.27.32.png */}
           <p className="text-base font-normal leading-tight mb-6 max-w-2xl">
             Recevez nos emails. Des messages, annonces, exclusivités... Et bien plus !
           </p>

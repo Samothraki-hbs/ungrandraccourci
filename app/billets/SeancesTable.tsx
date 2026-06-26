@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 
 export default function SeancesTable({ seances }: { seances: any[] }) {
   const [selectedCity, setSelectedCity] = useState<string | null>(null);
@@ -21,6 +22,16 @@ export default function SeancesTable({ seances }: { seances: any[] }) {
 
   return (
     <div className="relative min-h-screen text-white">
+
+      {/* 🔝 HEADER / RETOUR ACCUEIL */}
+      <div className="relative z-10 p-6">
+        <Link href="/" className="inline-block">
+          <h1 className="text-lg md:text-xl font-semibold tracking-wide uppercase hover:opacity-70 transition">
+            Un Grand Raccourci
+          </h1>
+        </Link>
+      </div>
+
       {/* 🌅 BACKGROUND LUMINEUX */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div
@@ -34,15 +45,13 @@ export default function SeancesTable({ seances }: { seances: any[] }) {
           }}
         />
 
-        {/* voile léger (plus doux que noir) */}
         <div className="absolute inset-0 bg-white/10" />
-
-        {/* dégradé subtil */}
         <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-black/10 to-black/40" />
       </div>
 
       {/* 📦 CONTENU */}
       <div className="relative z-10 p-6">
+
         {/* 🎬 HEADER */}
         <div className="mb-8">
           <p className="text-xs tracking-[0.3em] uppercase text-white/80 mb-2">
@@ -75,7 +84,7 @@ export default function SeancesTable({ seances }: { seances: any[] }) {
           />
         </div>
 
-        {/* 🎟️ VILLES (ULTRA LISIBLES) */}
+        {/* 🎟️ VILLES */}
         <div className="flex flex-wrap gap-2 mb-6">
           {cities.map((city) => {
             const isActive = selectedCity === city;
