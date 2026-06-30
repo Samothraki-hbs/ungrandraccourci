@@ -275,39 +275,6 @@ export default function Film() {
         </div>
       </div>
 
-      {/* =========================
-          SECTION 7 : NEWSLETTER (COMPACTE & SANS BANDE JAUNE)
-      ========================== */}
-      <section className="bg-white text-black font-sans border-t border-gray-100 py-16 px-6 md:px-12">
-        <div className="max-w-4xl mx-auto">
-          {/* Texte calqué sur l'image Capture d’écran 2026-06-25 à 12.27.32.png */}
-          <p className="text-base font-normal leading-tight mb-6 max-w-2xl">
-            Recevez nos emails. Des messages, annonces, exclusivités... Et bien plus !
-          </p>
-          
-          <div className="flex flex-col sm:flex-row border border-black overflow-hidden group max-w-md">
-            <div className="flex-1 relative">
-              <label className="absolute top-1.5 left-3 text-[9px] font-bold text-black uppercase tracking-widest">
-                Email
-              </label>
-              <input 
-                type="email" 
-                className="w-full pt-5 pb-2 px-3 outline-none text-sm"
-                placeholder="votre@email.com"
-              />
-            </div>
-            <button className="bg-black text-white px-6 py-3 font-bold text-xs tracking-widest uppercase hover:bg-gray-800 transition shadow-none rounded-none">
-              Sign Up
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* FOOTER SIMPLE */}
-      <footer className="bg-white text-center py-10 text-[10px] text-gray-400 uppercase tracking-widest">
-        © 2026 Andromaque Films
-      </footer>
-
     </div>
   );
 }

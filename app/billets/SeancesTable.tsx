@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 
 export default function SeancesTable({ seances }: { seances: any[] }) {
+  console.log("SEANCES:", seances);
   const [selectedCity, setSelectedCity] = useState<string | null>(null);
   const [search, setSearch] = useState("");
 
