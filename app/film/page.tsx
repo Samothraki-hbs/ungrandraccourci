@@ -98,103 +98,113 @@ export default function Film() {
         </div>
       </div>
 
-      {/* =========================================================================
-          🎬 SECTION REVIEWS : VRAIE BANDE PLEIN ÉCRAN (FULL-WIDTH)
-          Calquée sur Capture d’écran 2026-06-26 à 15.11.19.png
-         ========================================================================= */}
-      <section className="w-full bg-[#0c0e10] py-16 px-6 border-y border-gray-900">
-        <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-10 items-center justify-center">
-
-          {/* IMAGE À GAUCHE (Film Still avec coins arrondis) */}
-          <div className="w-full max-w-[340px] aspect-[3/4] shrink-0">
-            <div className="rounded-2xl overflow-hidden border border-gray-800 shadow-2xl h-full relative">
-              <Image
-                src="/reviews.JPG"
-                alt="Film still"
-                fill
-                className="object-cover"
-              />
-            </div>
-          </div>
-
-          {/* BLOC DE DROITE (Reviews Sombre) */}
-          <div className="flex-1 w-full text-[#c9d4df] font-sans">
-
-            {/* EN-TÊTE : TITRE ET BOUTONS STACKÉS */}
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b border-gray-800 pb-5 mb-6">
-              
-              <h3 className="text-white font-extrabold text-2xl md:text-3xl tracking-tight uppercase leading-none">
-                NOTES <br /> LE FILM 
-              </h3>
-
-              {/* Stack de boutons (Letterboxd & AlloCiné) */}
-              <div className="flex flex-col gap-2.5 w-full sm:w-44">
-                
-                {/* LETTERBOXD */}
-                <a
-                  href="https://letterboxd.com/film/un-grand-raccourci/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 bg-[#14181c] border border-gray-700 text-white font-semibold text-xs px-4 py-2 rounded-full hover:bg-[#1c2228] transition group"
-                >
-                  <span className="flex items-center -space-x-0.5">
-                    <span className="w-2 h-2 rounded-full bg-[#ff8000]"></span>
-                    <span className="w-2 h-2 rounded-full bg-[#00e054]"></span>
-                    <span className="w-2 h-2 rounded-full bg-[#40bcf4]"></span>
-                  </span>
-                  <span className="lowercase first-letter:uppercase tracking-tight">Letterboxd</span>
-                </a>
-
-                {/* ALLOCINÉ */}
-                <a
-                  href="https://www.allocine.fr/film/fichefilm_gen_cfilm=1000041528.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 bg-[#ffcc33] text-black font-extrabold text-xs px-4 py-2 rounded-full hover:bg-yellow-400 transition"
-                >
-                  <span className="font-black text-xs">A</span>
-                  <span className="tracking-tight">AlloCiné</span>
-                </a>
-
-              </div>
-            </div>
-
-            {/* LISTE DES AVIS */}
-            <div className="space-y-4">
-
-              {/* Avis 1 */}
-              <div className="bg-[#14181c] p-5 rounded-xl border border-gray-800/60">
-                <div className="flex items-center gap-2 mb-2 text-xs">
-                  <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 flex items-center justify-center text-xs text-white font-bold">
-                    P
+            {/* =========================================================================
+                🎬 SECTION REVIEWS : VRAIE BANDE PLEIN ÉCRAN (FULL-WIDTH)
+                Calquée sur Capture d’écran 2026-06-26 à 15.11.19.png
+               ========================================================================= */}
+            <section className="w-full bg-[#0c0e10] py-16 px-6 border-y border-gray-900">
+              <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-10 items-center justify-center">
+      
+                {/* IMAGE À GAUCHE (Film Still avec coins arrondis) */}
+                <div className="w-full max-w-[340px] aspect-[3/4] shrink-0">
+                  <div className="rounded-2xl overflow-hidden border border-gray-800 shadow-2xl h-full relative">
+                    <Image
+                      src="/coulisse3.JPG"
+                      alt="Film still"
+                      fill
+                      className="object-cover"
+                    />
                   </div>
-                  <span className="text-[#00e054] text-sm">★★★★</span>
-                  <span className="text-gray-400">PLOTTWIST · 18 Jun 2026</span>
                 </div>
-                <p className="text-gray-100 text-sm md:text-base font-serif italic pl-1">
-                  Foncez le voir le 12 août au cinéma ils méritent !!
-                </p>
-              </div>
-
-              {/* Avis 2 */}
-              <div className="bg-[#14181c] p-5 rounded-xl border border-gray-800/60">
-                <div className="flex items-center gap-2 mb-2 text-xs">
-                  <div className="w-7 h-7 rounded-full bg-gray-700 flex items-center justify-center text-xs text-gray-300">
-                    👤
+      
+                {/* BLOC DE DROITE (Reviews Sombre) */}
+                <div className="flex-1 w-full text-[#c9d4df] font-sans">
+      
+                  {/* EN-TÊTE : TITRE ET BOUTONS STACKÉS */}
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b border-gray-800 pb-5 mb-6">
+                    
+                    <h3 className="text-white font-extrabold text-2xl md:text-3xl tracking-tight uppercase leading-none">
+                      NOTES <br /> LE FILM 
+                    </h3>
+      
+                    {/* Stack de boutons (Letterboxd & AlloCiné) */}
+                    <div className="flex flex-col gap-2.5 w-full sm:w-44">
+                      
+                      {/* LETTERBOXD */}
+                      <a
+                        href="https://letterboxd.com/film/un-grand-raccourci/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 bg-[#14181c] border border-gray-700 text-white font-semibold text-xs px-4 py-2 rounded-full hover:bg-[#1c2228] transition group"
+                      >
+                        <span className="flex items-center -space-x-0.5">
+                          <span className="w-2 h-2 rounded-full bg-[#ff8000]"></span>
+                          <span className="w-2 h-2 rounded-full bg-[#00e054]"></span>
+                          <span className="w-2 h-2 rounded-full bg-[#40bcf4]"></span>
+                        </span>
+                        <span className="lowercase first-letter:uppercase tracking-tight">Letterboxd</span>
+                      </a>
+      
+                      {/* ALLOCINÉ */}
+                      <a
+                        href="https://www.allocine.fr/film/fichefilm_gen_cfilm=1000041528.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 bg-[#ffcc33] text-black font-extrabold text-xs px-4 py-2 rounded-full hover:bg-yellow-400 transition"
+                      >
+                        <span className="font-black text-xs">A</span>
+                        <span className="tracking-tight">AlloCiné</span>
+                      </a>
+      
+                    </div>
                   </div>
-                  <span className="text-[#00e054] text-sm">★★★★½</span>
-                  <span className="text-gray-400">lucasbrgraaa · 18 Jun 2025</span>
+      
+                  {/* LISTE DES AVIS */}
+                  <div className="space-y-4">
+      
+                    {/* Avis 1 */}
+                    <div className="bg-[#14181c] p-5 rounded-xl border border-gray-800/60">
+                      <div className="flex items-center gap-2 mb-2 text-xs">
+                        <div className="w-7 h-7 rounded-full overflow-hidden relative">
+                    <Image
+                      src="/letterboxd1.png" // Le chemin vers ton image (dans le dossier public/) ou une URL distante
+                      alt="Avatar de Pay"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                        <span className="text-[#00e054] text-sm">★★★★</span>
+                        <span className="text-gray-400">PLOTTWIST · 18 Jun 2026</span>
+                      </div>
+                      <p className="text-gray-100 text-sm md:text-base font-serif italic pl-1">
+                        Foncez le voir le 12 août au cinéma ils méritent !!
+                      </p>
+                    </div>
+      
+                    {/* Avis 2 */}
+                    <div className="bg-[#14181c] p-5 rounded-xl border border-gray-800/60">
+                      <div className="flex items-center gap-2 mb-2 text-xs">
+                        <div className="w-7 h-7 rounded-full overflow-hidden relative">
+                  <Image
+                    src="/letterboxd2.png" // Le chemin vers ton image (dans le dossier public/) ou une URL distante
+                    alt="Avatar de Pay"
+                    fill
+                    className="object-cover"
+                  />
                 </div>
-                <p className="text-gray-100 text-sm md:text-base font-serif italic pl-1">
-                  Si vous avez aimé Nos cabanes, vous allez adorer Un grand raccourci : c’est vraiment le condensé de tous leurs courts-métrages .
-                </p>
+                        <span className="text-[#00e054] text-sm">★★★★½</span>
+                        <span className="text-gray-400">lucasbrgraaa · 18 Jun 2025</span>
+                      </div>
+                      <p className="text-gray-100 text-sm md:text-base font-serif italic pl-1">
+                        Si vous avez aimé Nos cabanes, vous allez adorer Un grand raccourci : c’est vraiment le condensé de tous leurs courts-métrages .
+                      </p>
+                    </div>
+      
+                  </div>
+                </div>
               </div>
-
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* ========================================================================= */}
+            </section>
+            {/* ========================================================================= */}
 
       {/* ⚪ PARTIE BASSE (Genre, Thématiques & Casting en bulles) */}
       <div className="bg-white pb-24 pt-16">
