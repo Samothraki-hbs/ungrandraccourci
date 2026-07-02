@@ -7,14 +7,22 @@ export default function Coulisses() {
   return (
     <div className="bg-white text-black font-sans">
 
-        <nav className="w-full bg-[#fcfcfc] border-b border-gray-100 py-6 px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
+      {/* 🧭 NAVIGATION BAR (Calquée sur Capture d’écran 2026-06-25 à 12.55.01.png) */}
+      <nav className="w-full bg-[#fcfcfc] border-b border-gray-100 py-6 px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
         <Link
           href="/"
           className="font-extrabold italic tracking-tighter text-xl uppercase leading-none text-center sm:text-left hover:text-gray-500 transition"
         >
           Un Grand <br /> Raccourci
         </Link>
-        </nav>
+        <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-xs font-bold tracking-wider uppercase text-gray-800">
+          <Link href="/histoire" className="hover:text-gray-500 transition">NOTRE HISTOIRE</Link>  
+          <Link href="/film" className="hover:text-gray-500 transition">LE FILM </Link>
+          <Link href="/coulisses" className="underline decoration-2 underline-offset-4">LES COULISSES </Link>
+          <Link href="/billets" className="hover:text-gray-500 transition">AVANT-PREMIÈRES</Link>
+          <Link href="/contact" className="text-yellow-300 transition">NOUS REJOINDRE</Link>
+        </div>
+      </nav>
 
       {/* HERO */}
       <section className="relative h-[70vh] w-full">

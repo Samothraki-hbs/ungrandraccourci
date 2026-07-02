@@ -3,121 +3,166 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
-export default function SeancesTable({ seances }: { seances: any[] }) {
-  console.log("SEANCES:", seances);
+type Seance = {
+  id_unique: string;
+  ville: string;
+  cinema: string;
+  date_seance: string;
+  heure_seance: string;
+  complet: boolean;
+  site?: string | null;
+};
+
+export default function SeancesTable({
+  seances,
+}: {
+  seances: Seance[];
+}) {
   const [selectedCity, setSelectedCity] = useState<string | null>(null);
   const [search, setSearch] = useState("");
 
-  const cities = useMemo(() => {
-    const uniqueCities = Array.from(new Set(seances.map((s) => s.ville)));
+  const upcomingSeances = useMemo(() => {
+  const now = new Date();
 
-    return uniqueCities.filter((city) =>
+  return seances.filter((s) => {
+    const date = new Date(`${s.date_seance}T${s.heure_seance}`);
+    return date >= now;
+  });
+}, [seances])
+
+const cities = useMemo(() => {
+  return [...new Set(upcomingSeances.map((s) => s.ville))]
+    .sort()
+    .filter((city) =>
       city.toLowerCase().includes(search.toLowerCase())
     );
-  }, [seances, search]);
+}, [upcomingSeances, search]);
 
-  const filteredSeances = useMemo(() => {
-    if (!selectedCity) return [];
-    return seances.filter((s) => s.ville === selectedCity);
-  }, [selectedCity, seances]);
+const filteredSeances = useMemo(() => {
+  if (!selectedCity) return [];
+
+  return upcomingSeances.filter(
+    (s) => s.ville === selectedCity
+  );
+}, [selectedCity, upcomingSeances]);
+
+
 
   return (
-    <div className="relative min-h-screen text-white">
-
-      {/* 🔝 HEADER / RETOUR ACCUEIL */}
-      <div className="relative z-10 p-6">
-        <Link href="/" className="inline-block">
-          <h1 className="text-lg md:text-xl font-semibold tracking-wide uppercase hover:opacity-70 transition">
-            Un Grand Raccourci
-          </h1>
+    <div className="min-h-screen bg-white text-black font-sans antialiased">
+      {/* 🧭 NAVIGATION */}
+      <nav className="w-full bg-[#fcfcfc] border-b border-gray-100 py-6 px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <Link
+          href="/"
+          className="font-extrabold italic tracking-tighter text-xl uppercase leading-none text-center sm:text-left hover:text-gray-500 transition"
+        >
+          Un Grand <br /> Raccourci
         </Link>
-      </div>
 
-      {/* 🌅 BACKGROUND LUMINEUX */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: "url('/banniere.jpg')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            transform: "scale(1.1)",
-            filter: "blur(6px) brightness(1.35) contrast(1.05)",
-          }}
-        />
+        <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-xs font-bold tracking-wider uppercase text-gray-800">
+          <Link
+            href="/histoire"
+            className="hover:text-gray-500 transition"
+          >
+            NOTRE HISTOIRE
+          </Link>
 
-        <div className="absolute inset-0 bg-white/10" />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-black/10 to-black/40" />
-      </div>
+          <Link
+            href="/film"
+            className="hover:text-gray-500 transition"
+          >
+            LE FILM
+          </Link>
+
+          <Link
+            href="/coulisses"
+            className="hover:text-gray-500 transition"
+          >
+            LES COULISSES
+          </Link>
+
+          <Link
+            href="/billets"
+            className="underline decoration-2 underline-offset-4"
+          >
+            AVANT-PREMIÈRES
+          </Link>
+
+          <Link
+            href="/contact"
+            className="text-yellow-400 hover:text-yellow-500 transition"
+          >
+            NOUS REJOINDRE
+          </Link>
+        </div>
+      </nav>
+
+      {/* 🌄 HERO */}
+      <section
+        className="relative h-[340px] md:h-[470px] bg-cover bg-center"
+        style={{
+          backgroundImage: "url('/banniere.jpg')",
+        }}
+      >
+        <div className="absolute inset-0 bg-black/35" />
+
+        <div className="relative z-10 h-full flex items-end">
+          <div className="max-w-6xl mx-auto w-full px-6 pb-14 text-white">
+            <p className="uppercase tracking-[0.3em] text-xs mb-3 opacity-90">
+              Film • Comédie dramatique
+            </p>
+
+            <h1 className="text-5xl md:text-7xl font-black">
+              AVANT-PREMIÈRES
+            </h1>
+
+            <p className="mt-3 text-lg md:text-2xl text-white/90 max-w-xl">
+              Retrouvez toutes les projections près de chez vous.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* 📦 CONTENU */}
-      <div className="relative z-10 p-6">
-
-        {/* 🎬 HEADER */}
-        <div className="mb-8">
-          <p className="text-xs tracking-[0.3em] uppercase text-white/80 mb-2">
-            Film | Comédie dramatique
-          </p>
-
-          <h1 className="text-5xl md:text-6xl font-bold leading-tight">
-            AVANT-PREMIÈRE
-          </h1>
-
-          <h2 className="text-xl md:text-2xl text-white/80 mt-2">
-            SÉANCES
-          </h2>
-        </div>
-
-        {/* 🔍 SEARCH */}
-        <div className="mb-4 max-w-md">
+      <main className="max-w-6xl mx-auto px-6 py-12">
+        {/* RECHERCHE */}
+        <div className="mb-10 max-w-md">
           <input
             type="text"
-            placeholder="🔍 Rechercher votre ville..."
+            placeholder="Rechercher votre ville..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="
-              w-full px-4 py-3 rounded-xl
-              bg-white/15 backdrop-blur-md
-              border border-white/20
-              text-white placeholder:text-white/60
-              focus:outline-none focus:border-white/60
+              w-full
+              rounded-xl
+              border
+              border-gray-300
+              px-4
+              py-3
+              focus:outline-none
+              focus:ring-2
+              focus:ring-black
             "
           />
         </div>
 
-        {/* 🎟️ VILLES */}
-        <div className="flex flex-wrap gap-2 mb-6">
+        {/* LISTE DES VILLES */}
+        <div className="flex flex-wrap gap-3 mb-10">
           {cities.map((city) => {
-            const isActive = selectedCity === city;
+            const active = selectedCity === city;
 
             return (
               <button
                 key={city}
                 onClick={() =>
-                  setSelectedCity(selectedCity === city ? null : city)
+                  setSelectedCity(active ? null : city)
                 }
-                className={`
-                  px-5 py-2 rounded-full text-sm font-semibold
-                  border transition-all duration-200
-                  backdrop-blur-md
-
+                className={`rounded-full px-5 py-2 text-sm font-semibold transition-all
                   ${
-                    isActive
-                      ? `
-                        bg-white text-black
-                        border-white
-                        shadow-lg shadow-white/30
-                        scale-105
-                      `
-                      : `
-                        bg-white/25 text-white
-                        border-white/40
-                        hover:bg-white/35
-                        hover:border-white/70
-                        hover:scale-105
-                      `
-                  }
-                `}
+                    active
+                      ? "bg-black text-white"
+                      : "border border-gray-300 bg-white hover:border-black hover:bg-gray-100"
+                  }`}
               >
                 {city}
               </button>
@@ -125,43 +170,57 @@ export default function SeancesTable({ seances }: { seances: any[] }) {
           })}
         </div>
 
-        {/* 📍 CONTENU */}
-        {!selectedCity ? (
-          <p className="text-white/80">
-            Clique sur une ville pour voir les séances
-          </p>
-        ) : filteredSeances.length === 0 ? (
-          <p className="text-white/80">
-            Aucune séance pour cette ville
-          </p>
-        ) : (
-          <div className="space-y-4">
+        {!selectedCity && (
+          <div className="text-gray-500 text-lg">
+            Sélectionnez une ville pour afficher les séances.
+          </div>
+        )}
+
+        {selectedCity && filteredSeances.length === 0 && (
+          <div className="text-gray-500">
+            Aucune séance disponible pour cette ville.
+          </div>
+        )}
+
+        {filteredSeances.length > 0 && (
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {filteredSeances.map((seance) => (
               <div
                 key={seance.id_unique}
-                className="
-                  bg-white/10 backdrop-blur-md
-                  border border-white/15
-                  rounded-xl p-4
-                  hover:bg-white/15 transition
-                "
+                className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-lg transition"
               >
-                <div className="text-lg font-bold">
+                <h3 className="text-xl font-bold">
                   {seance.cinema}
-                </div>
+                </h3>
 
-                <div className="text-sm text-white/80">
-                  {new Date(seance.date_seance).toLocaleDateString("fr-FR")} •{" "}
+                <p className="mt-3 text-gray-600">
+                  {new Date(
+                    seance.date_seance
+                  ).toLocaleDateString("fr-FR")}
+                </p>
+
+                <p className="text-gray-600">
                   {seance.heure_seance}
-                </div>
-
-                <div className="mt-2">
+                </p>
+                {seance.site && (
+                  <div className="mt-5">
+                    <a
+                      href={seance.site}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center rounded-lg bg-black px-5 py-2 text-sm font-semibold text-white transition hover:bg-gray-800"
+                    >
+                      Réserver une place →
+                    </a>
+                  </div>
+                )}
+                <div className="mt-6">
                   {seance.complet ? (
-                    <span className="text-red-300 font-semibold">
+                    <span className="inline-flex rounded-full bg-red-100 px-4 py-1 text-sm font-semibold text-red-700">
                       Complet
                     </span>
                   ) : (
-                    <span className="text-green-300 font-semibold">
+                    <span className="inline-flex rounded-full bg-green-100 px-4 py-1 text-sm font-semibold text-green-700">
                       Disponible
                     </span>
                   )}
@@ -170,7 +229,7 @@ export default function SeancesTable({ seances }: { seances: any[] }) {
             ))}
           </div>
         )}
-      </div>
+      </main>
     </div>
   );
 }

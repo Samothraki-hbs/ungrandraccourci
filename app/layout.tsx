@@ -156,24 +156,6 @@ export default function RootLayout({
 
 </div>
 
-            {/* ================= LEGAL ================= */}
-            <div className="border-t border-zinc-800 pt-6 text-xs text-zinc-600 space-y-4">
-
-              <p>
-                © {new Date().getFullYear()} - UN GRAND RACCOURCI
-              </p>
-
-              <div className="flex justify-center gap-6">
-                <a className="hover:text-zinc-400 transition" href="/mentions-legales">
-                  Mentions légales
-                </a>
-                <a className="hover:text-zinc-400 transition" href="/politique-de-confidentialite">
-                  Confidentialité
-                </a>
-              </div>
-
-            </div>
-
           </div>
         </footer>
 

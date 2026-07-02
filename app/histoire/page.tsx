@@ -22,6 +22,7 @@ export default function Histoire() {
           <Link href="/film" className="hover:text-gray-500 transition">
             LE FILM
           </Link>
+          <Link href="/coulisses" className="hover:text-gray-500 transition">LES COULISSES </Link>
 
           <Link href="/billets" className="hover:text-gray-500 transition">
             AVANT-PREMIÈRES

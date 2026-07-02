@@ -41,32 +41,28 @@ export default function Home() {
           className="object-cover scale-105"
         />
         <div className="relative z-10 flex flex-col h-full">
-          <header className="flex flex-col md:flex-row items-center justify-between px-4 md:px-10 py-4 md:py-8 text-white gap-6">
-            <div
-              style={{ fontFamily: "Bodoni Moda" }}
-              className="text-2xl md:text-4xl font-bold tracking-wide"
-            >
-              ANDROMAQUE FILMS
-            </div>
-            <nav className="flex flex-wrap justify-center gap-4 md:gap-10 text-sm md:text-xl font-semibold">
-              <Link href="/histoire" className="hover:text-yellow-300 transition">NOTRE HISTOIRE</Link>
-              <Link href="/film" className="hover:text-yellow-300 transition">LE FILM</Link>
-              <Link href="/contact" className="hover:text-yellow-300 transition">NOUS REJOINDRE</Link>
-            </nav>
-            <Link
-              href="/billets"
-              className="bg-yellow-300 hover:bg-yellow-300 text-black px-5 md:px-7 py-3 rounded-full font-bold transition shadow-lg"
-            >
-              Voir les Avant-Premières
-            </Link>
-          </header>
+        <nav className="w-full bg-[#fcfcfc] border-b border-gray-100 py-6 px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <Link
+          href="/"
+          className="font-extrabold italic tracking-tighter text-xl uppercase leading-none text-center sm:text-left hover:text-gray-500 transition"
+        >
+          Un Grand <br /> Raccourci
+        </Link>
+        <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-xs font-bold tracking-wider uppercase text-gray-800">
+          <Link href="/histoire" className="hover:text-gray-500 transition">NOTRE HISTOIRE</Link>  
+          <Link href="/film" className="hover:text-gray-500 transition">LE FILM </Link>
+          <Link href="/coulisses" className="hover:text-gray-500 transition">LES COULISSES </Link>
+          <Link href="/billets" className="hover:text-gray-500 transition">AVANT-PREMIÈRES</Link>
+          <Link href="/contact" className="text-yellow-300 transition">NOUS REJOINDRE</Link>
+        </div>
+      </nav>
 
           <main className="flex-1 flex flex-col items-center justify-center text-white text-center px-4">
             <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold drop-shadow-lg uppercase">
               Un Grand Raccourci
             </h1>
             <div className="mt-6 bg-black/20 px-6 py-4 rounded-xl backdrop-blur-sm space-y-1">
-              <div className="text-base md:text-lg font-medium">Sortie : 12 août 2026</div>
+              <div className="text-base md:text-lg font-medium">SORTIE : 12 AOÛT 2026</div>
               <div className="text-xs md:text-sm text-white/90">Un film d’Armand Foëx et Clément Devilliers</div>
               <div className="text-xs md:text-sm text-white/80">Produit par Hector Belgodère-Soria</div>
             </div>
@@ -98,43 +94,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* =========================
-          SECTION 4 : ÉVÈNEMENTS
-      ========================== */}
-      <section className="bg-white py-16 px-4 md:px-10">
-        <div className="text-left mb-10">
-          <h2 className="text-3xl md:text-3xl font-bold text-black">
-            <span className="bg-yellow-300 px-2 uppercase">Évènements et actualités</span>
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Link href="/billets" className="group relative overflow-hidden rounded-xl shadow-md">
-            <Image src="/avp.jpg" alt="Avant-premières" width={600} height={400} className="object-cover w-full h-64 group-hover:scale-105 transition duration-300" />
-            <div className="absolute inset-0 bg-black/20" />
-            <div className="absolute bottom-4 left-4 text-white font-bold text-xl">AVANT-PREMIÈRES</div>
-          </Link>
-          <Link href="/coulisses" className="group relative overflow-hidden rounded-xl shadow-md">
-            <Image src="/coulisse.jpg" alt="Coulisses" width={600} height={400} className="object-cover w-full h-64 group-hover:scale-105 transition duration-300" />
-            <div className="absolute inset-0 bg-black/20" />
-            <div className="absolute bottom-4 left-4 text-white font-bold text-xl">COULISSES</div>
-          </Link>
-          <Link href="/contact" className="group relative overflow-hidden rounded-xl shadow-md">
-  <Image
-    src="/timeline.jpg"
-    alt="Contact"
-    width={600}
-    height={400}
-    className="object-cover w-full h-64 group-hover:scale-105 transition duration-300"
-  />
-
-  <div className="absolute inset-0 bg-black/20" />
-
-  <div className="absolute bottom-4 left-4 text-white font-bold text-xl px-2 py-1 bg-black/30 hover:bg-black/60 transition">
-    CONTACTE-NOUS
-  </div>
-</Link>
-        </div>
-      </section>
 
             {/* =========================================================================
                 🎬 SECTION REVIEWS : VRAIE BANDE PLEIN ÉCRAN (FULL-WIDTH)
@@ -292,36 +251,25 @@ export default function Home() {
               <span className="block">Olivier Rabourdin</span>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* =========================
-          SECTION 6 : FAQ (AVEC BANDE JAUNE AU-DESSUS)
-      ========================== */}
-      <section className="bg-white text-black font-sans">
-        {/* Bande jaune placée ici juste au-dessus de la FAQ */}
-        <div className="h-2 bg-yellow-300 w-full" />
-        
-        <div className="max-w-6xl mx-auto py-16 px-6 md:px-12">
-          {/* Titre FAQ calqué sur l'image Capture d’écran 2026-06-25 à 12.27.09.png */}
-          <h2 className="text-2xl font-normal mb-8 tracking-wide">FAQ</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-2 items-start">
-            {faqData.map((item, index) => (
-              <div key={index} className="border-b border-black/10 w-full">
-                <button
-                  onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                  className="w-full py-4 flex justify-between items-center text-left hover:text-gray-500 transition"
-                >
-                  <span className="text-sm md:text-base font-semibold uppercase tracking-wide">{item.q}</span>
-                  <span className="text-lg ml-2">{openFaq === index ? "−" : "+"}</span>
-                </button>
-                <div className={`overflow-hidden transition-all duration-300 ${openFaq === index ? "max-h-40 pb-4" : "max-h-0"}`}>
-                  <p className="text-gray-600 text-xs md:text-sm leading-relaxed">{item.a}</p>
-                </div>
-              </div>
-            ))}
+          <div className="space-y-1">
+            <span className="text-[10px] md:text-xs tracking-widest text-gray-400 uppercase font-medium block">Et</span>
+            <div className="text-lg md:text-xl font-extrabold uppercase space-y-1">
+              <span className="block">Sabrina Seyvecou</span>
+              <span className="block">Éric Frey</span>
+            </div>
           </div>
+          <div className="space-y-1 md:pt-5">
+            <div className="text-lg md:text-xl font-extrabold uppercase space-y-1">
+              <span className="block">Igor Kovalsky</span>
+              <span className="block">Guillaume Ercker</span>
+            </div>
+          </div>
+          <div className="space-y-1 md:pt-5">
+            <div className="text-lg md:text-xl font-extrabold uppercase space-y-1">
+              <span className="block">Noémie Morel</span>
+            </div>
+          </div>
+          
         </div>
       </section>
 

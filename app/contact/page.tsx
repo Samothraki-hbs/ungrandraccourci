@@ -23,12 +23,13 @@ export default function Contact() {
           <Link href="/film" className="hover:text-gray-500 transition">
             LE FILM
           </Link>
+          <Link href="/coulisses" className="hover:text-gray-500 transition">LES COULISSES </Link>
 
           <Link href="/billets" className="hover:text-gray-500 transition">
             AVANT-PREMIÈRES
           </Link>
 
-          <Link href="/contact" className="text-yellow-300 transition">
+          <Link href="/contact" className="text-yellow-300 underline decoration-2 underline-offset-4">
             NOUS REJOINDRE
           </Link>
         </div>
@@ -51,8 +52,8 @@ export default function Contact() {
         <div className="absolute inset-0 bg-black/50" />
 
         <div className="absolute inset-0 flex items-center justify-center">
-          <h1 className="text-5xl font-bold text-white">
-            Contact
+          <h1 className="mx-auto max-w-4xl text-center text-5xl font-bold text-white">
+            Rejoignez-nous pour montrer que les jeunes ont leur place en salle de cinéma !
           </h1>
         </div>
 

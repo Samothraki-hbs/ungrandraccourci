@@ -9,6 +9,11 @@ export default function Film() {
     { name: "FRANÇOIS LE BRIS", role: "GRÉGOIRE", img: "/francois.png" },
     { name: "ANJA VERDEROSA", role: "CANDICE", img: "/anja.png" },
     { name: "OLIVIER RABOURDIN", role: "PATRICE", img: "/olivier.png" },
+    { name: "SABRINA SEYVECOU", role: "PATRICE", img: "/sabrina.png" },
+    { name: "ÉRIC FREY", role: "PATRICE", img: "/eric.png" },
+    { name: "IGOR KOVALSKY", role: "PATRICE", img: "/igor.png" },
+    { name: "GUILLAUME ERCKER", role: "PATRICE", img: "/guillaume.png" },
+    { name: "NOÉMIE MOREL", role: "PATRICE", img: "/noemie.png" },
   ];
 
   return (
@@ -25,6 +30,7 @@ export default function Film() {
         <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-xs font-bold tracking-wider uppercase text-gray-800">
           <Link href="/histoire" className="hover:text-gray-500 transition">NOTRE HISTOIRE</Link>  
           <Link href="/film" className="underline decoration-2 underline-offset-4">LE FILM </Link>
+          <Link href="/coulisses" className="hover:text-gray-500 transition">LES COULISSES </Link>
           <Link href="/billets" className="hover:text-gray-500 transition">AVANT-PREMIÈRES</Link>
           <Link href="/contact" className="text-yellow-300 transition">NOUS REJOINDRE</Link>
         </div>
