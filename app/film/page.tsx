@@ -9,11 +9,11 @@ export default function Film() {
     { name: "FRANÇOIS LE BRIS", role: "GRÉGOIRE", img: "/francois.png" },
     { name: "ANJA VERDEROSA", role: "CANDICE", img: "/anja.png" },
     { name: "OLIVIER RABOURDIN", role: "PATRICE", img: "/olivier.png" },
-    { name: "SABRINA SEYVECOU", role: "PATRICE", img: "/sabrina.png" },
-    { name: "ÉRIC FREY", role: "PATRICE", img: "/eric.png" },
-    { name: "IGOR KOVALSKY", role: "PATRICE", img: "/igor.png" },
-    { name: "GUILLAUME ERCKER", role: "PATRICE", img: "/guillaume.png" },
-    { name: "NOÉMIE MOREL", role: "PATRICE", img: "/noemie.png" },
+    { name: "SABRINA SEYVECOU", role: "OCÉANE", img: "/sabrina.png" },
+    { name: "ÉRIC FREY", role: "ÉRIC", img: "/eric.png" },
+    { name: "IGOR KOVALSKY", role: "GUILHEM", img: "/igor.png" },
+    { name: "GUILLAUME ERCKER", role: "MAËL", img: "/guillaume.png" },
+    { name: "NOÉMIE MOREL", role: "ISAURE", img: "/noemie.png" },
   ];
 
   return (
