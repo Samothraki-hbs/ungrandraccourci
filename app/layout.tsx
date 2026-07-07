@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Bodoni_Moda } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Image from "next/image";
 import Newsletter from "./components/Newsletter";
@@ -20,6 +21,41 @@ const bodoni = Bodoni_Moda({
   weight: ["400", "600", "700"],
   variable: "--font-bodoni",
 });
+const aeonik = localFont({
+  src: [
+    {
+      path: "./fonts/AeonikRegular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/AeonikRegularItalic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "./fonts/AeonikLight.woff2",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "./fonts/AeonikLightItalic.woff2",
+      weight: "300",
+      style: "italic",
+    },
+    {
+      path: "./fonts/AeonikBold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/AeonikBoldItalic.woff2",
+      weight: "700",
+      style: "italic",
+    },
+  ],
+  variable: "--font-aeonik",
+});
 
 // Metadata
 export const metadata: Metadata = {
@@ -36,16 +72,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="fr"
-      className={`${geistSans.variable} ${geistMono.variable} ${bodoni.variable} antialiased`}
-    >
+  <html
+    lang="fr"
+    className={`${aeonik.variable} ${geistSans.variable} ${geistMono.variable} ${bodoni.variable} antialiased`}
+  >
       <body className="min-h-screen flex flex-col bg-black text-white">
         <main className="flex-1">
           {children}
         </main>
 
-        <Newsletter />
+  <div className="flex justify-center py-16">
+    <Newsletter />
+  </div>
 
         {/* FOOTER GLOBAL */}
         <footer className="w-full bg-black border-t border-zinc-900 mt-20 px-6 py-16">
