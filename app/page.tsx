@@ -28,7 +28,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="relative">
+    <div className="relative overflow-x-hidden">
       {/* =========================
           SECTION 1 : HERO IMAGE
       ========================== */}
@@ -58,7 +58,7 @@ export default function Home() {
       </nav>
 
           <main className="flex-1 flex flex-col items-center justify-center text-white text-center px-4">
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold drop-shadow-lg uppercase">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold drop-shadow-lg uppercase">
               Un Grand Raccourci
             </h1>
             <div className="mt-6 bg-black/20 px-6 py-4 rounded-xl backdrop-blur-sm space-y-1">
@@ -87,10 +87,8 @@ export default function Home() {
       <section className="relative w-full h-[70vh]">
         <Image src="/bannieresuite.jpg" alt="Film continuation" fill className="object-cover" />
         <div className="absolute inset-0 bg-black/10" />
-        <div className="absolute left-6 md:left-10 bottom-6 md:bottom-10 z-20">
-          <div className="scale-90 md:scale-100 origin-bottom-left">
-            <Countdown />
-          </div>
+        <div className="absolute left-6 md:left-10 bottom-6 md:bottom-10 z-20 max-w-[90vw]">
+          <Countdown />
         </div>
       </section>
 

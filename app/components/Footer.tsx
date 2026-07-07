@@ -33,15 +33,7 @@ export default function Footer() {
           <span className="text-zinc-200 uppercase font-medium">
             HECTOR BELGODÈRE-SORIA
           </span>{" "}
-          présente UN FILM DE ARMAND FOËX ET CLÉMENT DEVILLIERS scénario CLÉMENT
-          DEVILLIERS image FRANÇOIS REGE chef décorateur TIMOTHÉE VOISIN direction
-          de production COLIN RIPY montage ETHAN RENAULT scripte ÉMILIEN LE JALOUX
-          premier assistant réalisateur LÉO MILAUTRE son ZAC MOULOUDI décors
-          STEPHANUS ANDREAS CRISTIAN costumes LUCIE PICHON régisseur général
-          CAPUCINE VARLET musique LOÏZ MOULOUDI mixage TANGUY PETER et JACQUES DE
-          QUINÉ effets visuels PAOLO DELGADO production ANDROMAQUE FILMS en
-          co-production UFO DISTRIBUTION avec le soutien du CNC, de la RÉGION
-          ÎLE-DE-FRANCE, La Cave à Films et la Communauté des communes du Kreiz-Breizh
+          Hector Belgodère-Soria présente un film de Armand Foëx et Clément Devilliers scénario Clément Devilliers avec la collaboration de François Le Bris directeur de casting Timothé Fiorini directeur de production Colin Roy assistant mise en scène Ethan Renault scripte Émilien Le Labourier directeur de la photographie Loévenn Gautier chef son Zac Mouillon cheffe décoratrice Andréa Coudon cheffe costumière Sandrine Weil Cheffe maquilleuse coiffeuse Lucie Pichon Régisseuse générale Capucine Varlet une musique originale de Zac Mouillon avec la collaboration de Tanguy Peter, Jacques de Guigne, Lucas Chipault et 10.3 directeur de post-production Pablo Doligez chef monteur Armand Foëx cheffe étalonneuse Inès-Henry Manceau chef mixeur Barttolo Labescau une production Andromaque Films en co-production avec La cave à Films avec la participation de UFO Distribution avec l’aide de la région île-de-France en partenariat avec le CNC.
         </p>
 
 

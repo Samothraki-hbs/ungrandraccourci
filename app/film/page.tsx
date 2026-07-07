@@ -90,8 +90,11 @@ export default function Film() {
                 <div className="aspect-video w-full border border-black shadow-md bg-black">
                   <iframe
                     className="w-full h-full"
-                    src="https://www.youtube.com/watch?v=pJ7xzecIsi4"
+                    src="https://www.youtube.com/embed/pJ7xzecIsi4"
                     title="Bande-annonce"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
                   />
                 </div>

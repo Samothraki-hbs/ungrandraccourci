@@ -1,9 +1,32 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Coulisses() {
+  const coulissesPhotos = [
+    "/coulisse1.JPG",
+    "/coulisse7.JPG",
+    "/coulisse2.JPG",
+    "/coulisse6.JPG",
+  ];
+  const [activeSlide, setActiveSlide] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const handleScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const index = Math.round(el.scrollLeft / el.clientWidth);
+    setActiveSlide(index);
+  };
+
+  const goToSlide = (index: number) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollTo({ left: index * el.clientWidth, behavior: "smooth" });
+  };
+
   return (
     <div className="bg-white text-black font-sans">
 
@@ -101,18 +124,48 @@ export default function Coulisses() {
     <div className="h-[2px] w-full bg-white" />
 
       {/* 🖼️ IMAGE FINALE (REMPLACE LES 4 IMAGES) */}
-      <section className="relative w-full h-[80vh]">
-        <Image
-          src="/coulisse1.JPG"
-          alt="Derniers instants du tournage"
-          fill
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-black/30" />
+{/* 🖼️ CARROUSEL PHOTOS (STYLE INSTAGRAM) */}
+      <section className="relative w-full h-[80vh] overflow-hidden">
+        <div
+          ref={scrollRef}
+          onScroll={handleScroll}
+          className="flex h-full w-full overflow-x-auto snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden"
+          style={{ scrollbarWidth: "none" }}
+        >
+          {coulissesPhotos.map((src, i) => (
+            <div
+              key={src}
+              className="relative w-full h-full flex-shrink-0 snap-center"
+            >
+              <Image
+                src={src}
+                alt={`Tournage - photo ${i + 1}`}
+                fill
+                className="object-cover"
+                priority={i === 0}
+              />
+              <div className="absolute inset-0 bg-black/30" />
+            </div>
+          ))}
+        </div>
 
-        <div className="absolute bottom-0 left-0 p-6 md:p-12 text-white max-w-xl">
+        {/* Points de pagination */}
+        <div className="absolute bottom-16 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+          {coulissesPhotos.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => goToSlide(i)}
+              aria-label={`Aller à la photo ${i + 1}`}
+              className={`h-2 rounded-full transition-all ${
+                activeSlide === i ? "w-6 bg-white" : "w-2 bg-white/40"
+              }`}
+            />
+          ))}
+        </div>
+
+        <div className="absolute bottom-0 left-0 p-6 md:p-12 text-white max-w-xl z-20">
           <p className="text-sm md:text-base">
-            Repérages - Mai 2025
+            Repérages et Tournage du film Mai - Août 2025
           </p>
         </div>
       </section>
