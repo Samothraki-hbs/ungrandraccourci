@@ -197,7 +197,7 @@ return (
             </p>
 
             <p>
-              À l’été 2025, nous avons tourné <span className="font-semibold">À Bientôt Quelque Part</span> en Bretagne. Le tournage nous a confirmé une conviction : raconter notre aventure fait partie du projet.
+              À l’été 2025, nous avons tourné <span className="font-semibold">Un Grand Raccourci</span> en Bretagne. Le tournage nous a confirmé une conviction : raconter notre aventure fait partie du projet.
             </p>
 
             <p>

@@ -136,9 +136,28 @@ export default function Film() {
         { name: "Thomas Meunier", role: "Monteur son" },
         { name: "Barttolo Labescau", role: "Mixeur" },
       ]
-    }
-  ];
-
+    }, 
+  {
+    "title": "UFODistribution",
+    "members": [
+      { "name": "Stéphane Auclaire", "role": "Président" },
+      { "name": "Paul Richer", "role": "Associé et responsable administratif" },
+      { "name": "Coline Crance Philouze", "role": "Directrice de la programmation" },
+      { "name": "Adam Defalvard", "role": "Programmateur" },
+      { "name": "Marie Gillet", "role": "Marketing" },
+      { "name": "Gohar Hakheyan", "role": "Communication digitale" },
+      { "name": "Juliette Dujardin", "role": "Assistante distribution" }
+    ]
+  },
+  {
+    "title": "Presse & Communication",
+    "members": [
+      { "name": "André-Paul Ricci", "role": "Attaché de presse" },
+      { "name": "Bianca Longo", "role": "Attachée de presse" },
+      { "name": "Arthur Lecomte", "role": "Attaché de presse" }
+    ]
+  }
+]
   return (
     
     <div className="min-h-screen bg-white text-black font-sans antialiased">
