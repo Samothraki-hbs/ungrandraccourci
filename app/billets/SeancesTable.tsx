@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 type Seance = {
   id_unique: string;
@@ -52,12 +53,22 @@ const filteredSeances = useMemo(() => {
     <div className="min-h-screen bg-white text-black font-sans antialiased">
       {/* 🧭 NAVIGATION */}
       <nav className="w-full bg-[#fcfcfc] border-b border-gray-100 py-6 px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <Link
-          href="/"
-          className="font-extrabold italic tracking-tighter text-xl uppercase leading-none text-center sm:text-left hover:text-gray-500 transition"
-        >
-          Un Grand <br /> Raccourci
-        </Link>
+<Link
+  href="/"
+  className="flex items-center gap-2 font-extrabold italic tracking-tighter text-xl uppercase leading-none hover:text-gray-500 transition"
+>
+    <Image
+    src="/icons/icon4.png"
+    alt="Icône"
+    width={60}
+    height={60}
+    className="object-contain"
+  />
+  <span>
+    Un Grand <br /> Raccourci
+  </span>
+
+</Link>
 
         <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-xs font-bold tracking-wider uppercase text-gray-800">
           <Link
@@ -80,6 +91,8 @@ const filteredSeances = useMemo(() => {
           >
             LES COULISSES
           </Link>
+
+          <Link href="/presse" className="hover:text-gray-500 transition">PRESSE</Link>
 
           <Link
             href="/billets"

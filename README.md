@@ -1,36 +1,432 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Un Grand Raccourci — Site officiel du film
 
-## Getting Started
+Bienvenue sur le site officiel du film **Un Grand Raccourci**, réalisé par **Armand Foëx et Clément Devilliers** et produit par **Andromaque Films**.
 
-First, run the development server:
+Ce document explique le fonctionnement général du site afin que toute personne de l'équipe de production, distribution ou communication puisse comprendre son organisation, même sans connaissances en développement.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+# 1. Présentation du site
+
+Le site présente :
+
+* l'univers du film
+* son histoire et sa création
+* les coulisses du tournage
+* les informations artistiques et techniques
+* les avant-premières
+* les liens vers les réseaux sociaux
+* les informations destinées au public et à la presse
+* la revue de presse et les retombées médias
+
+Le site est conçu pour être :
+
+* rapide
+* optimisé pour le référencement Google (SEO)
+* adapté aux mobiles
+* facilement maintenable pendant la campagne de sortie du film
+
+---
+
+# 2. Organisation générale
+
+Le site est construit avec **Next.js**, une technologie web moderne permettant d'avoir un site rapide et optimisé pour les moteurs de recherche.
+
+L'organisation principale est :
+
+```
+app/
+│
+├── page.tsx
+│   → Page d'accueil du site
+│
+├── histoire/
+│   → Page "Notre histoire"
+│
+├── film/
+│   → Présentation complète du film
+│
+├── coulisses/
+│   → Coulisses et aventure de production
+│
+├── presse/
+│   → Revue de presse, interviews et articles médias
+│
+├── billets/
+│   → Liste des avant-premières
+│
+├── contact/
+│   → Page communauté et réseaux sociaux
+│
+├── components/
+│   → Éléments réutilisés du site
+│
+├── fonts/
+│   → Polices utilisées par le site
+│
+└── public/
+    → Toutes les images, logos et fichiers médias
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# 3. Modifier les images du site
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Toutes les images utilisées sont stockées dans :
 
-## Learn More
+```
+public/
+```
 
-To learn more about Next.js, take a look at the following resources:
+Exemples :
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+public/
+│
+├── affiche.jpg
+├── banniere.jpg
+├── coulisse5.JPG
+├── fondpresse.jpg
+├── opengraph-image.jpg
+│
+└── icons/
+    ├── icon4.png
+    ├── andromaque.png
+    └── logos partenaires
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Pour remplacer une image :
 
-## Deploy on Vercel
+1. garder le même nom de fichier
+2. remplacer l'ancien fichier dans `public`
+3. republier le site
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Exemple :
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Pour changer l'affiche du film :
+
+```
+public/affiche.jpg
+```
+
+Il suffit de remplacer cette image par la nouvelle version.
+
+---
+
+# 4. Modifier les textes des pages
+
+Les textes principaux sont directement écrits dans les pages correspondantes.
+
+Exemples :
+
+## Page d'accueil
+
+```
+app/page.tsx
+```
+
+Contient :
+
+* présentation du film
+* bande-annonce
+* actualités principales
+
+---
+
+## Notre histoire
+
+```
+app/histoire/page.tsx
+```
+
+Contient :
+
+* histoire du projet
+* création du film
+* parcours des réalisateurs
+
+---
+
+## Le film
+
+```
+app/film/page.tsx
+```
+
+Contient :
+
+* synopsis
+* affiche
+* casting
+* générique complet
+* informations techniques
+
+---
+
+## Les coulisses
+
+```
+app/coulisses/
+```
+
+Contient :
+
+* images de tournage
+* récit de production
+* aventure humaine autour du film
+
+---
+
+# 5. Dossier de presse
+
+La page presse permet de centraliser toutes les retombées médiatiques autour du film.
+
+Elle se trouve ici :
+
+```
+app/presse/
+```
+
+Cette page peut contenir :
+
+* articles de presse écrite
+* interviews radio
+* émissions de télévision
+* podcasts
+* vidéos YouTube
+* critiques cinéma
+* publications internet
+
+---
+
+## Ajouter un nouvel article presse
+
+Les articles sont regroupés dans :
+
+```
+app/presse/data.ts
+```
+
+Chaque article contient :
+
+* le nom du média
+* le type de contenu
+* le titre
+* la date
+* une citation ou un extrait
+* le lien vers l'article original
+
+Exemple :
+
+```ts
+{
+ media: "France Bleu",
+ type: "Interview radio",
+ title: "À 22 ans, Armand Foëx présente son premier long métrage",
+ date: "2026",
+ quote: "Une aventure cinématographique réalisée entre amis.",
+ url: "https://..."
+}
+```
+
+Pour ajouter une nouvelle retombée presse :
+
+1. ouvrir `app/presse/data.ts`
+2. copier un article existant
+3. remplacer les informations
+4. enregistrer
+
+La page se met automatiquement à jour.
+
+---
+
+# 6. Gestion du référencement Google (SEO)
+
+Chaque grande page possède ses informations SEO :
+
+* titre Google
+* description
+* image de partage
+* données structurées pour Google
+
+Ces informations se trouvent dans :
+
+```
+app/[nom-de-la-page]/page.tsx
+```
+
+Exemple :
+
+```
+app/presse/page.tsx
+```
+
+contient le référencement de la revue de presse.
+
+Le SEO permet notamment d'améliorer l'apparition du site sur :
+
+* Google
+* Google Actualités
+* les partages réseaux sociaux
+
+---
+
+# 7. Images utilisées pour les réseaux sociaux
+
+Les images de partage sont :
+
+```
+public/opengraph-image.jpg
+```
+
+Cette image apparaît lorsqu'un lien du site est partagé sur :
+
+* Facebook
+* Instagram
+* WhatsApp
+* LinkedIn
+* Twitter/X
+
+Format recommandé :
+
+```
+1200 x 630 pixels
+```
+
+---
+
+# 8. Gestion des avant-premières
+
+La page :
+
+```
+app/billets/
+```
+
+permet d'afficher les séances.
+
+Les informations viennent d'une base de données.
+
+Pour ajouter une séance :
+
+* ajouter la ville
+* ajouter le cinéma
+* ajouter la date
+* ajouter l'heure
+* ajouter le lien de réservation
+
+La page se met ensuite automatiquement à jour.
+
+---
+
+# 9. Réseaux sociaux et communauté
+
+Page :
+
+```
+app/contact/
+```
+
+Elle contient :
+
+* Instagram des réalisateurs
+* Instagram de la production
+* communauté WhatsApp
+* liens permettant au public de rejoindre l'aventure
+
+---
+
+# 10. Déploiement du site
+
+Le site est prévu pour être publié avec :
+
+* Vercel
+* ou un hébergement compatible Next.js
+
+Après modification :
+
+1. enregistrer les fichiers
+2. envoyer les changements
+3. le site est mis à jour automatiquement
+
+---
+
+# 11. Recommandations pendant la campagne de sortie
+
+Les éléments à mettre à jour régulièrement :
+
+## Avant-premières
+
+Dossier :
+
+```
+app/billets
+```
+
+Ajouter :
+
+* nouvelles dates
+* nouveaux cinémas
+* nouveaux liens de réservation
+
+---
+
+## Presse
+
+Dossier :
+
+```
+app/presse
+```
+
+Ajouter :
+
+* nouveaux articles
+* interviews radio
+* passages médias
+* critiques
+* vidéos
+
+---
+
+## Coulisses
+
+Dossier :
+
+```
+app/coulisses
+```
+
+Ajouter :
+
+* nouvelles photos
+* anecdotes de tournage
+* contenus exclusifs
+
+---
+
+# 12. Pour les personnes non techniques
+
+| Besoin                       | Fichier                      |
+| ---------------------------- | ---------------------------- |
+| Changer une image            | `public/`                    |
+| Modifier un texte            | page concernée dans `app/`   |
+| Ajouter un article presse    | `app/presse/data.ts`         |
+| Ajouter une séance           | base de données des séances  |
+| Modifier les réseaux sociaux | `app/contact`                |
+| Modifier l'image de partage  | `public/opengraph-image.jpg` |
+
+---
+
+# Contact technique
+
+Pour les modifications importantes :
+
+* nouveau design
+* nouvelles fonctionnalités
+* changement d'organisation du site
+* ajout d'une nouvelle rubrique
+
+il est recommandé de passer par la personne ayant développé le site.
+
+

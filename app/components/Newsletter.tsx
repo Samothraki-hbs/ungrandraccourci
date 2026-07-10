@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 
@@ -39,9 +40,23 @@ export default function Newsletter() {
     setEmail("");
   };
 
-  return (
-    <section className="bg-white text-black font-sans border-t border-gray-100 py-16 px-6 md:px-12">
-      <div className="max-w-4xl mx-auto">
+return (
+  <section className="bg-white text-black font-sans border-t border-gray-100 py-16 px-6 md:px-12">
+    <div className="max-w-4xl mx-auto flex items-end gap-8">
+
+      {/* Image en bas à gauche */}
+      <div className="hidden md:flex items-end">
+        <Image
+          src="/icons/icon5.png"
+          alt="Pop corn"
+          width={120}
+          height={120}
+          className="object-contain"
+        />
+      </div>
+
+      {/* Contenu */}
+      <div className="flex-1">
         <p className="text-base leading-tight mb-6 max-w-2xl">
           Recevez nos emails. Des messages, annonces, exclusivités... Et bien plus !
         </p>
@@ -76,6 +91,7 @@ export default function Newsletter() {
           </p>
         )}
       </div>
-    </section>
-  );
-}
+
+    </div>
+  </section>
+); }

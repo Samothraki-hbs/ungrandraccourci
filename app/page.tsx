@@ -1,59 +1,122 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Countdown from "./components/Countdown";
+import Script from "next/script";
+
+
+export const metadata = {
+  title: "Un Grand Raccourci | Film d'Armand Foëx et Clément Devilliers",
+  description:
+    "Découvrez Un Grand Raccourci, le film réalisé par Armand Foëx et Clément Devilliers. Sortie au cinéma le 12 août 2026.",
+  keywords: [
+    "Un Grand Raccourci",
+    "film français 2026",
+    "Armand Foëx",
+    "Clément Devilliers",
+    "Andromaque Films",
+    "cinéma",
+  ],
+  openGraph: {
+    title: "Un Grand Raccourci",
+    description:
+      "Le nouveau film d'Armand Foëx et Clément Devilliers.",
+    type: "website",
+    locale: "fr_FR",
+    images: [
+      {
+        url: "/banniere.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Un Grand Raccourci - film",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Un Grand Raccourci",
+    description:
+      "Le nouveau film d'Armand Foëx et Clément Devilliers.",
+    images: ["/banniere.jpg"],
+  },
+};
+
 
 export default function Home() {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  const faqData = [
-    {
-      q: "Quand sort exactement le film ?",
-      a: "La sortie nationale est prévue pour le 12 août 2026 dans toutes les salles partenaires.",
-    },
-    {
-      q: "Où puis-je voir les avant-premières ?",
-      a: "Les avant-premières auront lieu dès juillet 2026. Vous pouvez consulter la liste des villes et réserver vos places dans la section 'Billets'.",
-    },
-    {
-      q: "Qui a composé la bande-originale ?",
-      a: "La musique originale du film a été conçue pour renforcer l'immersion émotionnelle de l'œuvre. Les détails seront annoncés prochainement.",
-    },
-    {
-      q: "Le film sera-t-il disponible en streaming ?",
-      a: "Conformément à la chronologie des médias, le film sera d'abord disponible exclusivement au cinéma.",
-    },
-  ];
 
-  return (
-    <div className="relative overflow-x-hidden">
+return (
+  <div className="relative overflow-x-hidden">
+
+    <Script
+      id="movie-schema"
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Movie",
+          "name": "Un Grand Raccourci",
+          "genre": "Drame",
+          "image": "https://www.ungrandraccourci.fr/opengraph-image.jpg",
+          "dateCreated": "2026",
+          "releaseDate": "2026-08-12",
+          "countryOfOrigin": {
+            "@type": "Country",
+            "name": "France"
+          },
+          "productionCompany": {
+            "@type": "Organization",
+            "name": "Andromaque Films"
+          },
+          "director": [
+            {
+              "@type": "Person",
+              "name": "Armand Foëx"
+            },
+            {
+              "@type": "Person",
+              "name": "Clément Devilliers"
+            }
+          ]
+        }),
+      }}
+    />
       {/* =========================
           SECTION 1 : HERO IMAGE
       ========================== */}
       <section className="relative h-screen w-full">
         <Image
           src="/banniere.jpg"
-          alt="Un Grand Raccourci"
+          alt="Affiche du film Un Grand Raccourci réalisé par Armand Foëx et Clément Devilliers"
           fill
           priority
           className="object-cover scale-105"
         />
         <div className="relative z-10 flex flex-col h-full">
         <nav className="w-full bg-[#fcfcfc] border-b border-gray-100 py-6 px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <Link
-          href="/"
-          className="font-extrabold italic tracking-tighter text-xl uppercase leading-none text-center sm:text-left hover:text-gray-500 transition"
-        >
-          Un Grand <br /> Raccourci
-        </Link>
+<Link
+  href="/"
+  className="flex items-center gap-2 font-extrabold italic tracking-tighter text-xl uppercase leading-none hover:text-gray-500 transition"
+>
+    <Image
+    src="/icons/icon4.png"
+    alt="Icône rat"
+    width={60}
+    height={60}
+    className="object-contain"
+  />
+  <span>
+    Un Grand <br /> Raccourci
+  </span>
+
+</Link>
         <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-xs font-bold tracking-wider uppercase text-gray-800">
           <Link href="/histoire" className="hover:text-gray-500 transition">NOTRE HISTOIRE</Link>  
           <Link href="/film" className="hover:text-gray-500 transition">LE FILM </Link>
           <Link href="/coulisses" className="hover:text-gray-500 transition">LES COULISSES </Link>
+          <Link href="/presse" className="hover:text-gray-500 transition">PRESSE</Link>
           <Link href="/billets" className="hover:text-gray-500 transition">AVANT-PREMIÈRES</Link>
           <Link href="/contact" className="text-yellow-300 transition">NOUS REJOINDRE</Link>
+          
         </div>
       </nav>
 
@@ -105,7 +168,7 @@ export default function Home() {
                   <div className="rounded-2xl overflow-hidden border border-gray-800 shadow-2xl h-full relative">
                     <Image
                       src="/coulisse3.JPG"
-                      alt="Film still"
+                      alt="Scène du film Un Grand Raccourci"
                       fill
                       className="object-cover"
                     />

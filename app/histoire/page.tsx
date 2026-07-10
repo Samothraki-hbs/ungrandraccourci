@@ -1,28 +1,154 @@
 import Image from "next/image";
 import Link from "next/link";
+import Script from "next/script";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "L'histoire du film Un Grand Raccourci | Armand Foëx et Clément Devilliers",
+  description:
+    "Découvrez la création du film Un Grand Raccourci réalisé par Armand Foëx et Clément Devilliers : son tournage en Bretagne, son équipe et son aventure de production.",
+  keywords: [
+    "Un Grand Raccourci",
+    "histoire du film Un Grand Raccourci",
+    "Armand Foëx",
+    "Clément Devilliers",
+    "Andromaque Films",
+    "film français 2026",
+  ],
+  openGraph: {
+    title: "L'histoire du film Un Grand Raccourci",
+    description:
+      "Découvrez les coulisses de la création du film d'Armand Foëx et Clément Devilliers.",
+    url: "https://www.ungrandraccourci.fr/histoire",
+    images: [
+      {
+        url: "/histoire.JPG",
+        width: 1200,
+        height: 630,
+        alt: "L'équipe du film Un Grand Raccourci",
+      },
+    ],
+  },
+};
 
 export default function Histoire() {
   return (
-    <div className="min-h-screen bg-white text-black font-sans antialiased">
+    <article className="min-h-screen bg-white text-black font-sans antialiased">
+
+<Script
+  id="histoire-schema"
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+
+      "headline": "L'histoire du film Un Grand Raccourci",
+
+      "description":
+        "Découvrez la création du film Un Grand Raccourci réalisé par Armand Foëx et Clément Devilliers.",
+
+      "image":
+        "https://www.ungrandraccourci.fr/histoire.JPG",
+
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Armand Foëx"
+        },
+        {
+          "@type": "Person",
+          "name": "Clément Devilliers"
+        }
+      ],
+
+      "publisher": {
+        "@type": "Organization",
+        "name": "Andromaque Films",
+        "logo": {
+          "@type": "ImageObject",
+          "url":
+            "https://www.ungrandraccourci.fr/logos/andromaque.png"
+        }
+      },
+
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id":
+          "https://www.ungrandraccourci.fr/histoire"
+      },
+
+      "datePublished": "2026-07-10",
+
+      "about": {
+        "@type": "Movie",
+        "name": "Un Grand Raccourci"
+      }
+    }),
+  }}
+/><Script
+  id="breadcrumb-schema"
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.ungrandraccourci.fr"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Notre histoire",
+          "item": "https://www.ungrandraccourci.fr/histoire"
+        }
+      ]
+    }),
+  }}
+/>
 
       {/* NAVBAR */}
       <nav className="w-full bg-[#fcfcfc] border-b border-gray-100 py-6 px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
-     <Link
-        href="/"
-        className="font-extrabold italic tracking-tighter text-xl uppercase leading-none text-center sm:text-left hover:text-gray-500 transition"
+
+        <Link
+          href="/"
+          className="flex items-center gap-2 font-extrabold italic tracking-tighter text-xl uppercase leading-none hover:text-gray-500 transition"
         >
-    Un Grand <br /> Raccourci
-    </Link>
+          <Image
+            src="/icons/icon4.png"
+            alt="Logo du film Un Grand Raccourci"
+            width={60}
+            height={60}
+            className="object-contain"
+          />
+
+          <span>
+            Un Grand <br /> Raccourci
+          </span>
+        </Link>
+
 
         <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-xs font-bold tracking-wider uppercase text-gray-800">
-          <Link href="/histoire" className="underline decoration-2 underline-offset-4">
+
+          <Link
+            href="/histoire"
+            className="underline decoration-2 underline-offset-4"
+          >
             NOTRE HISTOIRE
           </Link>
 
           <Link href="/film" className="hover:text-gray-500 transition">
             LE FILM
           </Link>
-          <Link href="/coulisses" className="hover:text-gray-500 transition">LES COULISSES </Link>
+
+          <Link href="/coulisses" className="hover:text-gray-500 transition">
+            LES COULISSES
+          </Link>
+          <Link href="/presse" className="hover:text-gray-500 transition">PRESSE</Link>
 
           <Link href="/billets" className="hover:text-gray-500 transition">
             AVANT-PREMIÈRES
@@ -31,30 +157,46 @@ export default function Histoire() {
           <Link href="/contact" className="text-yellow-300 transition">
             NOUS REJOINDRE
           </Link>
+
         </div>
+
       </nav>
+
 
       {/* BARRE JAUNE */}
       <div className="h-2 bg-yellow-300 w-full" />
 
+
       {/* INTRO */}
       <section className="bg-white py-28 md:py-36 px-6">
+
         <div className="max-w-4xl mx-auto text-center">
+
           <h1 className="text-2xl md:text-2xl font-black tracking-tight leading-tight">
-            Un film sur notre génération.
+
+            <em>Un Grand Raccourci</em>, le film d'Armand Foëx et Clément Devilliers.
             <br />
             <span className="text-gray-500">
-                Ouvert à tous ceux qui aiment le cinéma, veulent comprendre comment un film existe, et souhaitent participer à ce qui viendra après.
+
+            Un film sur notre génération.
+            <br />
+
+            Ouvert à tous ceux qui aiment le cinéma, veulent comprendre comment un film existe,
+            et souhaitent participer à ce qui viendra après.
             </span>
-            </h1>
+
+          </h1>
+
         </div>
+
       </section>
+
 
       {/* IMAGE 1 */}
       <section className="w-full">
         <Image
           src="/histoire.JPG"
-          alt="L'équipe du film"
+          alt="Image du film Un Grand Raccourci réalisé par Armand Foëx et Clément Devilliers"
           width={1800}
           height={1000}
           className="w-full h-auto object-cover"
@@ -100,7 +242,10 @@ export default function Histoire() {
               leur aventure et faire connaître leur film de manière innovante.
               En à peine 4 mois, ils sont suivis par 50 000 personnes.
               Désormais terminé, le film, distribué par UFO Distribution,
-              sortira en France le 12 août.
+              sortira en France le{" "}
+              <time dateTime="2026-08-12">
+              12 août 2026
+              </time>.
             </p>
           </div>
         </div>
@@ -110,7 +255,7 @@ export default function Histoire() {
       <section className="w-full">
         <Image
           src="/entretienreal.JPG"
-          alt="Still du film"
+          alt="Scène du film Un Grand Raccourci réalisé par Armand Foëx et Clément Devilliers"
           width={1800}
           height={1000}
           className="w-full h-auto object-cover"
@@ -231,17 +376,34 @@ export default function Histoire() {
                 mais certainement de le faire exister.
               </p>
             </div>
+              {/* Icônes en bas à droite */}
+  <div className="mt-10 flex justify-end gap-4">
+    <Image
+      src="/icons/icon2.png"
+      alt="Icône 2"
+      width={250}
+      height={250}
+      className="object-contain"
+    />
+
+    <Image
+      src="/icons/icon3.png"
+      alt="Icône 3"
+      width={200}
+      height={200}
+      className="object-contain"
+    />
+  </div>
 
           </div>
-
-        </div>
+</div>
       </section>
 
             {/* IMAGE HECTOR */}
       <section className="w-full">
         <Image
           src="/hector.JPG"
-          alt="Hector Belgodère-Soria"
+          alt="Hector Belgodère-Soria producteur du film Un Grand Raccourci"
           width={1800}
           height={1000}
           className="w-full h-auto object-cover"
@@ -333,13 +495,21 @@ export default function Histoire() {
             J'aimerais qu'on se souvienne de ce film comme d'une ode aux rencontres qui changent une vie. Les réalisateurs, les techniciens, les partenaires, les acteurs et, surtout, le public : cette aventure est avant tout une histoire humaine au service d'une œuvre de cinéma.
           </p>
         </div>
+        <div className="mt-10 flex justify-end gap-4">
+        <Image
+          src="/icons/icon1.png"
+          alt="Icône 2"
+          width={250}
+          height={250}
+          className="object-contain"
+        />
+          </div>
 
       </div>
-
         </div>
       </section>
 
-    </div>
+    </article>
   );
 }
 

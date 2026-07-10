@@ -57,12 +57,80 @@ const aeonik = localFont({
   variable: "--font-aeonik",
 });
 
-// Metadata
 export const metadata: Metadata = {
-  title: "UN GRAND RACCOURCI",
-  description: "Sortie le 12 août",
+  metadataBase: new URL("https://www.ungrandraccourci.fr"),
+
+  title: {
+    default: "Un Grand Raccourci — Film d'Armand Foëx et Clément Devilliers",
+    template: "%s | Un Grand Raccourci",
+  },
+
+  description:
+    "Découvrez Un Grand Raccourci, le film d'Armand Foëx et Clément Devilliers produit par Andromaque Films. Sortie au cinéma le 12 août 2026.",
+
+  alternates: {
+    canonical: "https://www.ungrandraccourci.fr",
+  },
+
+  authors: [
+    {
+      name: "Armand Foëx",
+    },
+    {
+      name: "Clément Devilliers",
+    },
+  ],
+
+  creator: "Andromaque Films",
+
+  publisher: "Andromaque Films",
+
+  category: "Film",
+
   icons: {
-    icon: "/imgfilm.jpg",
+    icon: "/icon4.png",
+    apple: "/icon4.png",
+  },
+
+openGraph: {
+  title: "Un Grand Raccourci",
+  description:
+    "Le film d'Armand Foëx et Clément Devilliers. Au cinéma le 12 août 2026.",
+  url: "https://www.ungrandraccourci.fr",
+  siteName: "Un Grand Raccourci",
+  locale: "fr_FR",
+  type: "website",
+
+  images: [
+    {
+      url: "/opengraph-image.jpg",
+      width: 1200,
+      height: 630,
+      alt: "Affiche du film Un Grand Raccourci",
+    },
+  ],
+},
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Un Grand Raccourci",
+    description:
+      "Le nouveau film d'Armand Foëx et Clément Devilliers.",
+    images: [
+      "/opengraph-image.jpg",
+    ],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 

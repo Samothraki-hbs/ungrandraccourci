@@ -1,19 +1,114 @@
 import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
+import Script from "next/script";
+
+
+export const metadata: Metadata = {
+  title: "Nous rejoindre | Un Grand Raccourci",
+  description:
+    "Rejoignez la communauté du film Un Grand Raccourci d'Armand Foëx et Clément Devilliers. Suivez les coulisses, les avant-premières et l'aventure du film.",
+  
+  alternates: {
+    canonical: "https://www.ungrandraccourci.fr/contact",
+  },
+
+  openGraph: {
+    title: "Nous rejoindre | Un Grand Raccourci",
+    description:
+      "Suivez l'aventure du film Un Grand Raccourci et rejoignez la communauté autour du film.",
+    url: "https://www.ungrandraccourci.fr/contact",
+    siteName: "Un Grand Raccourci",
+    locale: "fr_FR",
+    type: "website",
+    images: [
+      {
+        url: "/photocontact.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Communauté du film Un Grand Raccourci",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Nous rejoindre | Un Grand Raccourci",
+    description:
+      "Rejoignez la communauté du film Un Grand Raccourci.",
+    images: [
+      "/photocontact.jpg",
+    ],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
 
 export default function Contact() {
   return (
     <div className="min-h-screen bg-white font-sans">
+            <Script
+        id="contact-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+
+            "name": "Nous rejoindre - Un Grand Raccourci",
+
+            "description":
+              "Page permettant de rejoindre la communauté du film Un Grand Raccourci d'Armand Foëx et Clément Devilliers.",
+
+            "url":
+              "https://www.ungrandraccourci.fr/contact",
+
+            "about": {
+              "@type": "Movie",
+              "name": "Un Grand Raccourci"
+            },
+
+            "creator": [
+              {
+                "@type": "Person",
+                "name": "Armand Foëx"
+              },
+              {
+                "@type": "Person",
+                "name": "Clément Devilliers"
+              }
+            ],
+
+            "publisher": {
+              "@type": "Organization",
+              "name": "Andromaque Films"
+            }
+          }),
+        }}
+      />
 
       {/* 🧭 NAVBAR */}
       <nav className="w-full bg-[#fcfcfc] border-b border-gray-100 py-6 px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <Link
-          href="/"
-          className="font-extrabold italic tracking-tighter text-xl uppercase leading-none text-center sm:text-left hover:text-gray-500 transition"
-        >
-          Un Grand <br /> Raccourci
-        </Link>
+<Link
+  href="/"
+  className="flex items-center gap-2 font-extrabold italic tracking-tighter text-xl uppercase leading-none hover:text-gray-500 transition"
+>
+    <Image
+    src="/icons/icon4.png"
+    alt="Icône"
+    width={60}
+    height={60}
+    className="object-contain"
+  />
+  <span>
+    Un Grand <br /> Raccourci
+  </span>
+
+</Link>
 
         <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-xs font-bold tracking-wider uppercase text-gray-800">
           <Link href="/histoire" className="hover:text-gray-500 transition">
@@ -24,7 +119,7 @@ export default function Contact() {
             LE FILM
           </Link>
           <Link href="/coulisses" className="hover:text-gray-500 transition">LES COULISSES </Link>
-
+          <Link href="/presse" className="hover:text-gray-500 transition">PRESSE</Link>
           <Link href="/billets" className="hover:text-gray-500 transition">
             AVANT-PREMIÈRES
           </Link>
@@ -43,7 +138,7 @@ export default function Contact() {
 
         <Image
           src="/photocontact.jpg"
-          alt="Contact banner"
+          alt="Communauté et équipe du film Un Grand Raccourci"
           fill
           className="object-cover"
           priority
@@ -53,7 +148,10 @@ export default function Contact() {
 
         <div className="absolute inset-0 flex items-center justify-center">
           <h1 className="mx-auto max-w-4xl text-center text-5xl font-bold text-white">
-            Rejoignez-nous pour montrer que les jeunes ont leur place en salle de cinéma !
+            Rejoignez l'aventure du film Un Grand Raccourci !
+            <p>
+            Montrons ensemble que les jeunes ont leur place en salle de cinéma.
+          </p>
           </h1>
         </div>
 
@@ -68,6 +166,7 @@ export default function Contact() {
           <a
             href="https://www.instagram.com/armand.et.clement/"
             target="_blank"
+            rel="noopener noreferrer"
             className="hover:text-pink-500 transition"
           >
             <FaInstagram />
@@ -76,6 +175,7 @@ export default function Contact() {
           <a
             href="https://www.instagram.com/prod.hector/"
             target="_blank"
+            rel="noopener noreferrer"
             className="hover:text-pink-500 transition"
           >
             <FaInstagram />
@@ -84,6 +184,7 @@ export default function Contact() {
           <a
             href="https://chat.whatsapp.com/JF5NcKZwya8KG9X6tAWA1m"
             target="_blank"
+            rel="noopener noreferrer"
             className="hover:text-green-400 transition"
           >
             <FaWhatsapp />

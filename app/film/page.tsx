@@ -1,5 +1,57 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
+import Script from "next/script";
+
+export const metadata: Metadata = {
+  title: "Un Grand Raccourci — Le film d'Armand Foëx et Clément Devilliers",
+  description:
+    "Découvrez Un Grand Raccourci, le premier long-métrage d'Armand Foëx et Clément Devilliers : synopsis, casting, bande-annonce, équipe et coulisses du film.",
+
+  keywords: [
+    "Un Grand Raccourci",
+    "film Un Grand Raccourci",
+    "Armand Foëx",
+    "Clément Devilliers",
+    "film français 2026",
+    "comédie dramatique française",
+    "film Bretagne",
+    "Andromaque Films",
+  ],
+
+  alternates: {
+    canonical: "https://www.ungrandraccourci.fr/film",
+  },
+
+  openGraph: {
+    title: "Un Grand Raccourci — Le film",
+    description:
+      "Le premier long-métrage d'Armand Foëx et Clément Devilliers. Découvrez le synopsis, le casting et la bande-annonce.",
+    url: "https://www.ungrandraccourci.fr/film",
+    siteName: "Un Grand Raccourci",
+    locale: "fr_FR",
+    type: "video.movie",
+
+    images: [
+      {
+        url: "/opengraph-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Affiche du film Un Grand Raccourci",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Un Grand Raccourci — Le film",
+    description:
+      "Le film d'Armand Foëx et Clément Devilliers.",
+    images: [
+      "/opengraph-image.jpg",
+    ],
+  },
+};
 
 export default function Film() {
   const casting = [
@@ -88,20 +140,135 @@ export default function Film() {
   ];
 
   return (
+    
     <div className="min-h-screen bg-white text-black font-sans antialiased">
+      <Script
+        id="movie-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Movie",
+
+            "name": "Un Grand Raccourci",
+
+            "description":
+              "Quand le restaurant familial menace de fermer, deux cousins bretons relâchent des rats pour s’improviser dératiseurs.",
+
+            "image":
+              "https://www.ungrandraccourci.fr/affiche.jpg",
+
+            "dateCreated": "2026",
+
+            "director": [
+              {
+                "@type": "Person",
+                "name": "Armand Foëx"
+              },
+              {
+                "@type": "Person",
+                "name": "Clément Devilliers"
+              }
+            ],
+
+            "productionCompany": {
+              "@type": "Organization",
+              "name": "Andromaque Films"
+            },
+
+            "duration": "PT1H20M",
+
+            "genre": [
+              "Comédie dramatique",
+              "Film français"
+            ],
+
+            "countryOfOrigin": {
+              "@type": "Country",
+              "name": "France"
+            },
+
+            "trailer": {
+              "@type": "VideoObject",
+              "name": "Bande-annonce Un Grand Raccourci",
+              "embedUrl":
+                "https://www.youtube.com/embed/pJ7xzecIsi4"
+            },
+
+            "actor": [
+              {
+                "@type": "Person",
+                "name": "Sara Montpetit"
+              },
+              {
+                "@type": "Person",
+                "name": "Louise Labèque"
+              },
+              {
+                "@type": "Person",
+                "name": "Jules Poirier"
+              },
+              {
+                "@type": "Person",
+                "name": "François Le Bris"
+              }
+            ]
+          }),
+        }}
+        />
+
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+        "@context":"https://schema.org",
+        "@type":"BreadcrumbList",
+
+        "itemListElement":[
+
+        {
+        "@type":"ListItem",
+        "position":1,
+        "name":"Accueil",
+        "item":"https://www.ungrandraccourci.fr"
+        },
+
+        {
+        "@type":"ListItem",
+        "position":2,
+        "name":"Le film",
+        "item":"https://www.ungrandraccourci.fr/film"
+        }
+
+        ]
+        })
+        }}
+        />
       
       {/* 🧭 NAVIGATION BAR */}
       <nav className="w-full bg-[#fcfcfc] border-b border-gray-100 py-6 px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <Link
-          href="/"
-          className="font-extrabold italic tracking-tighter text-xl uppercase leading-none text-center sm:text-left hover:text-gray-500 transition"
-        >
-          Un Grand <br /> Raccourci
-        </Link>
+<Link
+  href="/"
+  className="flex items-center gap-2 font-extrabold italic tracking-tighter text-xl uppercase leading-none hover:text-gray-500 transition"
+>
+    <Image
+    src="/icons/icon4.png"
+    alt="Icône rat"
+    width={60}
+    height={60}
+    className="object-contain"
+  />
+  <span>
+    Un Grand <br /> Raccourci
+  </span>
+
+</Link>
         <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-xs font-bold tracking-wider uppercase text-gray-800">
           <Link href="/histoire" className="hover:text-gray-500 transition">NOTRE HISTOIRE</Link>  
           <Link href="/film" className="underline decoration-2 underline-offset-4">LE FILM </Link>
           <Link href="/coulisses" className="hover:text-gray-500 transition">LES COULISSES </Link>
+          <Link href="/presse" className="hover:text-gray-500 transition">PRESSE</Link>
           <Link href="/billets" className="hover:text-gray-500 transition">AVANT-PREMIÈRES</Link>
           <Link href="/contact" className="text-yellow-300 transition">NOUS REJOINDRE</Link>
         </div>
@@ -118,7 +285,7 @@ export default function Film() {
             <div className="md:col-span-1 flex justify-center items-start p-6 md:p-8">
               <Image
                 src="/affiche.jpg"
-                alt="Affiche du film"
+                alt="Affiche du film Un Grand Raccourci"
                 width={900}
                 height={1300}
                 priority
@@ -135,7 +302,7 @@ export default function Film() {
                 
                 <div>
                   <h2 className="inline-block bg-yellow-300 text-black font-black italic uppercase text-2xl px-3 py-1 mb-4 transform -rotate-1">
-                    Synopsis
+                   Synopsis du film Un Grand Raccourci
                   </h2>
                   <p className="text-base md:text-lg font-normal text-gray-900 leading-relaxed">
                     Quand le restaurant familial menace de fermer, deux cousins bretons
@@ -178,7 +345,7 @@ export default function Film() {
             <div className="rounded-2xl overflow-hidden border border-gray-800 shadow-2xl h-full relative">
               <Image
                 src="/coulisse3.JPG"
-                alt="Film still"
+                alt="Scène du film Un Grand Raccourci réalisé par Armand Foëx et Clément Devilliers"
                 fill
                 className="object-cover"
               />
@@ -277,14 +444,14 @@ export default function Film() {
           {/* 👥 BLOC CASTING PRINCIPAL */}
           <div className="p-8 md:p-12 bg-white">
             <h3 className="inline-block bg-yellow-300 text-black font-black italic uppercase text-lg px-2 py-0.5 mb-12">
-              Casting
+              Casting du film Un Grand Raccourci
             </h3>
 
             <div className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12 text-center">
               {casting.map((actor, idx) => (
                 <div key={idx} className="flex flex-col items-center gap-3">
                   <div className="relative w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden shadow-lg">
-                    <Image src={actor.img} alt={actor.name} fill className="object-cover" />
+                    <Image src={actor.img} alt={`${actor.name}, acteur du film Un Grand Raccourci`}fill className="object-cover" />
                   </div>
                   <div>
                     <h4 className="font-extrabold text-xs md:text-sm tracking-wide text-black uppercase">
@@ -299,16 +466,45 @@ export default function Film() {
             </div>
           </div>
 
-          {/* 🖼 GALERIE PHOTOS */}
-          <div className="mt-20">
-            <h3 className="text-xl font-bold uppercase tracking-tight mb-6">Quelques images du film...</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <Image src="/film2.jpg" width={400} height={300} className="object-cover h-40 w-full" alt="" />
-              <Image src="/film3.jpg" width={400} height={300} className="object-cover h-40 w-full" alt="" />
-              <Image src="/film4.jpg" width={400} height={300} className="object-cover h-40 w-full" alt="" />
-              <Image src="/film5.jpg" width={400} height={300} className="object-cover h-40 w-full" alt="" />
-            </div>
-          </div>
+<div className="mt-20">
+  <h3 className="text-xl font-bold uppercase tracking-tight mb-6">
+    Quelques images du film...
+  </h3>
+
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <Image
+      src="/film2.jpg"
+      width={1200}
+      height={800}
+      className="object-cover w-full h-[350px] md:h-[450px]"
+      alt="Image du film Un Grand Raccourci"
+    />
+
+    <Image
+      src="/film3.jpg"
+      width={1200}
+      height={800}
+      className="object-cover w-full h-[350px] md:h-[450px]"
+      alt="Image du film Un Grand Raccourci"
+    />
+
+    <Image
+      src="/film4.jpg"
+      width={1200}
+      height={800}
+      className="object-cover w-full h-[350px] md:h-[450px]"
+      alt="Image du film Un Grand Raccourci"
+    />
+
+    <Image
+      src="/film5.jpg"
+      width={1200}
+      height={800}
+      className="object-cover w-full h-[350px] md:h-[450px]"
+      alt="Image du film Un Grand Raccourci"
+    />
+  </div>
+</div>
 
           {/* =========================================================================
               🎬 NOUVELLE SECTION : LE GÉNÉRIQUE TECHNIQUE COMPLET & DROIT 
@@ -316,7 +512,7 @@ export default function Film() {
           <div className="mt-28 pt-16 border-t-[3px] border-black">
             <div className="mb-12">
               <h3 className="inline-block bg-yellow-300 text-black font-black italic uppercase text-lg px-3 py-1 transform -rotate-1 shadow-sm">
-                Générique Complet
+                Générique complet du film Un Grand Raccourci
               </h3>
               <p className="text-xs text-gray-500 uppercase tracking-widest mt-4 font-semibold">
                 L&apos;équipe technique et artistique du film
