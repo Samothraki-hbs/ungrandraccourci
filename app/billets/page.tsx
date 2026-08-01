@@ -56,8 +56,13 @@ export default async function SeancesPage() {
     .order("date_seance", { ascending: true });
 
 
+  // En cas d’échec (Supabase injoignable, configuration manquante…) on rend la
+  // page complète avec un message d’attente plutôt que l’erreur technique
+  // brute, qui laissait le visiteur devant un « Erreur : TypeError: fetch
+  // failed » sans navigation ni pied de page.
   if (error) {
-    return <p>Erreur : {error.message}</p>;
+    console.error("[billets] chargement des séances impossible:", error.message);
+    return <SeancesTable seances={[]} indisponible />;
   }
 
 

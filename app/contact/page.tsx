@@ -1,8 +1,8 @@
 import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 import Image from "next/image";
-import Link from "next/link";
 import type { Metadata } from "next";
 import Script from "next/script";
+import SiteNav from "../components/SiteNav";
 
 
 export const metadata: Metadata = {
@@ -92,43 +92,7 @@ export default function Contact() {
       />
 
       {/* 🧭 NAVBAR */}
-      <nav className="w-full bg-[#fcfcfc] border-b border-gray-100 py-6 px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
-<Link
-  href="/"
-  className="flex items-center gap-2 font-extrabold italic tracking-tighter text-xl uppercase leading-none hover:text-gray-500 transition"
->
-    <Image
-    src="/icons/icon4.png"
-    alt="Icône"
-    width={60}
-    height={60}
-    className="object-contain"
-  />
-  <span>
-    Un Grand <br /> Raccourci
-  </span>
-
-</Link>
-
-        <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-xs font-bold tracking-wider uppercase text-gray-800">
-          <Link href="/histoire" className="hover:text-gray-500 transition">
-            NOTRE HISTOIRE
-          </Link>
-
-          <Link href="/film" className="hover:text-gray-500 transition">
-            LE FILM
-          </Link>
-          <Link href="/coulisses" className="hover:text-gray-500 transition">LES COULISSES </Link>
-          <Link href="/presse" className="hover:text-gray-500 transition">PRESSE</Link>
-          <Link href="/billets" className="hover:text-gray-500 transition">
-            AVANT-PREMIÈRES
-          </Link>
-
-          <Link href="/contact" className="text-yellow-300 underline decoration-2 underline-offset-4">
-            NOUS REJOINDRE
-          </Link>
-        </div>
-      </nav>
+      <SiteNav active="/contact" />
 
       {/* BARRE JAUNE */}
       <div className="h-2 bg-yellow-300 w-full" />

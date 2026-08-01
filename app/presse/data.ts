@@ -131,7 +131,7 @@ export const articles = [
      "https://www.pressreader.com/france/les-inrockuptibles/20260624/282952456912653?srsltid=AfmBOopFEVTIeVPtpo49OpzVyhn7QiMeXuX36P5JM7qiGGBSQZl5vQZB",
     quote:
      "Une comédie sociale bricolée et très drôle, qui ne manque ni d'ambition ni de talent.",
-  }
+  },
 
   {
     media: "TV Magazine Sud",

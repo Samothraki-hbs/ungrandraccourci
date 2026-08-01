@@ -1,8 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import SiteNav from "../components/SiteNav";
 
 type Seance = {
   id_unique: string;
@@ -16,8 +15,16 @@ type Seance = {
 
 export default function SeancesTable({
   seances,
+  indisponible = false,
 }: {
   seances: Seance[];
+  /**
+   * Vrai quand les séances n’ont pas pu être chargées (Supabase injoignable,
+   * variables d’environnement manquantes…). La page s’affiche alors
+   * normalement — navigation, hero, pied de page — avec un message d’attente
+   * à la place de la liste, plutôt que de renvoyer l’erreur technique brute.
+   */
+  indisponible?: boolean;
 }) {
   const [selectedCity, setSelectedCity] = useState<string | null>(null);
   const [search, setSearch] = useState("");
@@ -52,63 +59,7 @@ const filteredSeances = useMemo(() => {
   return (
     <div className="min-h-screen bg-white text-black font-sans antialiased">
       {/* 🧭 NAVIGATION */}
-      <nav className="w-full bg-[#fcfcfc] border-b border-gray-100 py-6 px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
-<Link
-  href="/"
-  className="flex items-center gap-2 font-extrabold italic tracking-tighter text-xl uppercase leading-none hover:text-gray-500 transition"
->
-    <Image
-    src="/icons/icon4.png"
-    alt="Icône"
-    width={60}
-    height={60}
-    className="object-contain"
-  />
-  <span>
-    Un Grand <br /> Raccourci
-  </span>
-
-</Link>
-
-        <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-xs font-bold tracking-wider uppercase text-gray-800">
-          <Link
-            href="/histoire"
-            className="hover:text-gray-500 transition"
-          >
-            NOTRE HISTOIRE
-          </Link>
-
-          <Link
-            href="/film"
-            className="hover:text-gray-500 transition"
-          >
-            LE FILM
-          </Link>
-
-          <Link
-            href="/coulisses"
-            className="hover:text-gray-500 transition"
-          >
-            LES COULISSES
-          </Link>
-
-          <Link href="/presse" className="hover:text-gray-500 transition">PRESSE</Link>
-
-          <Link
-            href="/billets"
-            className="underline decoration-2 underline-offset-4"
-          >
-            AVANT-PREMIÈRES
-          </Link>
-
-          <Link
-            href="/contact"
-            className="text-yellow-400 hover:text-yellow-500 transition"
-          >
-            NOUS REJOINDRE
-          </Link>
-        </div>
-      </nav>
+      <SiteNav active="/billets" />
 
       {/* 🌄 HERO */}
       <section
@@ -138,8 +89,20 @@ const filteredSeances = useMemo(() => {
 
       {/* 📦 CONTENU */}
       <main className="max-w-6xl mx-auto px-6 py-12">
+        {indisponible && (
+          <div className="rounded-2xl border border-yellow-300 bg-yellow-50 px-6 py-5">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
+              Séances momentanément indisponibles
+            </p>
+            <p className="mt-2 text-gray-800">
+              La liste des avant-premières ne peut pas être affichée pour le
+              moment. Merci de réessayer dans quelques minutes.
+            </p>
+          </div>
+        )}
+
         {/* RECHERCHE */}
-        <div className="mb-10 max-w-md">
+        <div className={indisponible ? "hidden" : "mb-10 max-w-md"}>
           <input
             type="text"
             placeholder="Rechercher votre ville..."
@@ -183,9 +146,11 @@ const filteredSeances = useMemo(() => {
           })}
         </div>
 
-        {!selectedCity && (
+        {!indisponible && !selectedCity && (
           <div className="text-gray-500 text-lg">
-            Sélectionnez une ville pour afficher les séances.
+            {cities.length === 0
+              ? "Aucune avant-première annoncée pour le moment. Revenez bientôt."
+              : "Sélectionnez une ville pour afficher les séances."}
           </div>
         )}
 
