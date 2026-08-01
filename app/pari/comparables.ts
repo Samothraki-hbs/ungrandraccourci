@@ -30,27 +30,38 @@ export const comparables: Comparable[] = [
   {
     titre: "L’épreuve du feu",
     entrees: 123000,
-    note: "Premier long métrage français, sortie limitée",
+    note: "Premier long métrage, sortie limitée",
   },
   {
+    // JP Box-Office (fiche 24426). AlloCiné affiche 184 957, son tableau
+    // hebdomadaire s’arrêtant avant la fin de l’exploitation.
     titre: "La Pampa",
-    entrees: null,
-    note: "",
+    entrees: 197961,
+    note: "Antoine Chevrollier, 2025 — premier film, Semaine de la critique",
   },
   {
+    // AlloCiné (fiche 311910), cumul arrêté en octobre 2025.
     titre: "Vingt Dieux",
-    entrees: null,
-    note: "",
+    entrees: 955519,
+    note: "Louise Courvoisier, 2024 — César du meilleur premier film",
   },
   {
+    // JP Box-Office et AlloCiné concordent.
     titre: "Le sens de la fête",
-    entrees: null,
-    note: "Grosse comédie française",
+    entrees: 3020694,
+    note: "Nakache & Toledano, 2017 — grosse comédie française",
   },
   {
+    // Marsupilami de Philippe Lacheau, sorti le 4 février 2026 — celui que
+    // tout le monde a en tête cet été. Chiffre AlloCiné (fiche 317669) au
+    // 22 juillet 2026 : le film est ENCORE EN SALLES, le total continue de
+    // monter. À rafraîchir, ou à figer une fois l’exploitation terminée.
+    //
+    // S’il s’agissait du Marsupilami d’Alain Chabat (2012), le chiffre est
+    // de 5 304 366 entrées (JP Box-Office, fiche 11794).
     titre: "Marsupilami",
-    entrees: null,
-    note: "Blockbuster familial",
+    entrees: 6146396,
+    note: "Philippe Lacheau, 2026 — carton de l’année, encore en salles",
   },
 ];
 
