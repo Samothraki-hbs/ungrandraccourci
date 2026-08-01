@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
 import Script from "next/script";
 import { articles } from "./data";
+import SiteNav from "../components/SiteNav";
 
 
 export const metadata: Metadata = {
@@ -102,91 +102,7 @@ __html: JSON.stringify({
 
 {/* NAVIGATION */}
 
-<nav
-  className="
-    fixed
-    top-0
-    left-0
-    right-0
-    z-50
-    bg-white/95
-    backdrop-blur-md
-    border-b
-    border-gray-200
-    py-6
-    px-6
-    md:px-12
-    flex
-    flex-col
-    sm:flex-row
-    items-center
-    justify-between
-    gap-4
-    shadow-sm
-  "
->
-
-
-        <Link
-          href="/"
-          className="flex items-center gap-2 font-extrabold italic tracking-tighter text-xl uppercase leading-none hover:text-gray-500 transition"
-        >
-          <Image
-            src="/icons/icon4.png"
-            alt="Logo du film Un Grand Raccourci"
-            width={60}
-            height={60}
-            className="object-contain"
-          />
-
-          <span>
-            Un Grand <br /> Raccourci
-          </span>
-        </Link>
-
-
-<div className="flex flex-wrap justify-center gap-6 md:gap-10 text-xs font-bold tracking-wider uppercase">
-
-
-<Link href="/histoire">
-Notre histoire
-</Link>
-
-
-<Link href="/film">
-Le film
-</Link>
-
-
-<Link href="/coulisses">
-Les coulisses
-</Link>
-
-
-<Link
-href="/presse"
-className="underline decoration-2 underline-offset-4"
->
-Presse
-</Link>
-
-
-<Link href="/billets">
-Avant-premières
-</Link>
-
-
-<Link
-href="/contact"
-className="text-yellow-400"
->
-Nous rejoindre
-</Link>
-
-
-</div>
-
-</nav>
+<SiteNav active="/presse" variant="fixed" />
 
 <main className="max-w-6xl mx-auto px-6 py-24">
 

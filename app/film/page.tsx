@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { Metadata } from "next";
 import Script from "next/script";
+import SiteNav from "../components/SiteNav";
 
 export const metadata: Metadata = {
   title: "Un Grand Raccourci — Le film d'Armand Foëx et Clément Devilliers",
@@ -266,32 +266,7 @@ export default function Film() {
         />
       
       {/* 🧭 NAVIGATION BAR */}
-      <nav className="w-full bg-[#fcfcfc] border-b border-gray-100 py-6 px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
-<Link
-  href="/"
-  className="flex items-center gap-2 font-extrabold italic tracking-tighter text-xl uppercase leading-none hover:text-gray-500 transition"
->
-    <Image
-    src="/icons/icon4.png"
-    alt="Icône rat"
-    width={60}
-    height={60}
-    className="object-contain"
-  />
-  <span>
-    Un Grand <br /> Raccourci
-  </span>
-
-</Link>
-        <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-xs font-bold tracking-wider uppercase text-gray-800">
-          <Link href="/histoire" className="hover:text-gray-500 transition">NOTRE HISTOIRE</Link>  
-          <Link href="/film" className="underline decoration-2 underline-offset-4">LE FILM </Link>
-          <Link href="/coulisses" className="hover:text-gray-500 transition">LES COULISSES </Link>
-          <Link href="/presse" className="hover:text-gray-500 transition">PRESSE</Link>
-          <Link href="/billets" className="hover:text-gray-500 transition">AVANT-PREMIÈRES</Link>
-          <Link href="/contact" className="text-yellow-300 transition">NOUS REJOINDRE</Link>
-        </div>
-      </nav>
+      <SiteNav active="/film" />
 
       {/* 🟠 PARTIE HAUTE (Affiche à gauche, infos & bande-annonce à droite) */}
       <div className="bg-white">

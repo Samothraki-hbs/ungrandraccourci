@@ -33,5 +33,159 @@ img {
   height: auto;
 }
 
+/* ==========================================================================
+   ANIMATIONS
+   Tout en CSS : aucune librairie, et aucun JavaScript. Le défilement pilote
+   lui-même les animations (`animation-timeline: view()`), et rien n’est
+   masqué en dehors de ces règles — voir la note de sûreté plus bas.
+   ========================================================================== */
+
+@keyframes ugr-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Apparition au défilement -------------------------------------------
+   RÈGLE DE SÛRETÉ : par défaut, rien n’est caché. L’animation n’existe qu’à
+   l’intérieur du @supports ci-dessous, et elle est pilotée par le défilement
+   lui-même (`animation-timeline: view()`), donc sans JavaScript.
+
+   Une première version masquait le contenu en CSS (`opacity: 0`) puis
+   comptait sur un IntersectionObserver pour le révéler. Si l’observateur ne
+   se déclenchait pas — navigateur exotique, onglet en arrière-plan, script
+   bloqué —, la page entière restait blanche. Une animation ne doit jamais
+   pouvoir rendre le contenu inaccessible : ici, un navigateur qui ne connaît
+   pas les timelines de défilement affiche simplement tout, sans mouvement.
+   -------------------------------------------------------------------- */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: ugr-fade-up linear both;
+      animation-timeline: view();
+      /* Démarre quand l’élément entre par le bas, fini au quart de l’écran.
+         `--reveal-shift` décale la plage pour obtenir une cascade. */
+      animation-range: entry calc(0% + var(--reveal-shift, 0%)) cover
+        calc(20% + var(--reveal-shift, 0%));
+    }
+  }
+}
+
+/* --- Jauges du baromètre ------------------------------------------------ */
+
+/* L’étendue des pronostics se déploie depuis la gauche. `--jauge-w` est
+   posée en style inline par la page (valeur calculée côté serveur). */
+@keyframes ugr-jauge {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--jauge-w);
+  }
+}
+
+/* La largeur réelle est TOUJOURS posée : sans animation, la jauge est juste
+   déjà déployée. */
+.jauge-range {
+  width: var(--jauge-w);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .jauge-range {
+      animation: ugr-jauge linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 28%;
+    }
+  }
+}
+
+/* Les repères (médiane, résultat réel) arrivent une fois la barre déployée.
+   Le translateX(-50%) fait partie de l’animation : il centre le repère sur
+   sa position, il ne peut donc pas être délégué à une classe utilitaire. */
+@keyframes ugr-marker {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scaleY(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scaleY(1);
+  }
+}
+
+/* Repère visible par défaut : seule l’arrivée est animée, jamais la présence. */
+.jauge-marker {
+  transform: translateX(-50%);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .jauge-marker {
+      animation: ugr-marker linear both;
+      animation-timeline: view();
+      animation-range: entry 12% cover 34%;
+    }
+  }
+}
+
+/* --- Sélection du personnage ------------------------------------------- */
+
+.avatar-choice {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .avatar-choice:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.avatar-choice:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ==========================================================================
+   ACCESSIBILITÉ
+   Un utilisateur qui demande moins d’animations n’en reçoit aucune — et
+   surtout, il voit tout le contenu : pas d’opacité 0 résiduelle.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Les animations sont déjà neutralisées à la source (elles vivent dans un
+     `prefers-reduced-motion: no-preference`) ; cette ceinture-bretelles
+     garantit qu’aucune n’est réintroduite par mégarde. */
+  .reveal,
+  .jauge-range,
+  .jauge-marker {
+    animation: none !important;
+    opacity: 1;
+  }
+
+  .jauge-marker {
+    transform: translateX(-50%);
+  }
+
+  .avatar-choice,
+  .avatar-choice:hover,
+  .avatar-choice:active {
+    transition: none;
+    transform: none;
+  }
+}
+
 
 

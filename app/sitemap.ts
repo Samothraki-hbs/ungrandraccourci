@@ -35,5 +35,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/contact`,
       lastModified: new Date(),
     },
+
+    {
+      url: `${base}/pari`,
+      lastModified: new Date(),
+    },
   ];
 }

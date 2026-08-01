@@ -349,6 +349,21 @@ Après modification :
 2. envoyer les changements
 3. le site est mis à jour automatiquement
 
+## Clés à renseigner sur l'hébergeur
+
+Trois variables d'environnement doivent exister côté hébergeur (Vercel) :
+
+| Variable | Rôle |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Adresse de la base de données |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clé de LECTURE, publique (elle part dans le navigateur) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Clé d'ÉCRITURE, **strictement secrète** |
+
+La dernière sert à enregistrer les paris de la page `/pari`. Sans elle, la page
+s'affiche mais aucun pari ne peut être déposé. Elle ne doit JAMAIS être
+préfixée par `NEXT_PUBLIC_` : ce préfixe la publierait dans le navigateur, et
+n'importe qui pourrait alors écrire dans la base.
+
 ---
 
 # 11. Recommandations pendant la campagne de sortie
