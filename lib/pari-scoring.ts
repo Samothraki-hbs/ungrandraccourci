@@ -47,12 +47,14 @@ export const QUESTIONS: readonly Question[] = [
     key: "total",
     label: "Nombre d’entrées total",
     help: "Le total des entrées France sur toute la carrière du film en salles.",
-    points: 500,
+    points: 400,
     placeholder: "ex. 250000",
   },
 ] as const;
 
-export const QUESTION_KEYS: readonly QuestionKey[] = QUESTIONS.map((q) => q.key);
+export const QUESTION_KEYS: readonly QuestionKey[] = QUESTIONS.map(
+  (q) => q.key,
+);
 
 /* ------------------------------------------------------------------ */
 /* Avatars — les quatre personnages principaux                         */
@@ -101,9 +103,7 @@ export const AVATAR_KEYS: readonly AvatarKey[] = AVATARS.map((a) => a.key);
 export const DEFAULT_AVATAR: AvatarKey = "corentin";
 
 export function isAvatarKey(value: unknown): value is AvatarKey {
-  return (
-    typeof value === "string" && AVATAR_KEYS.includes(value as AvatarKey)
-  );
+  return typeof value === "string" && AVATAR_KEYS.includes(value as AvatarKey);
 }
 
 /**
@@ -154,21 +154,23 @@ export function parisClosed(now: number = Date.now()): boolean {
 /**
  * Points gagnés pour une réponse, en fonction de l’écart au résultat réel.
  *
- *   points = round(maxPoints * max(0, 1 - |guess - actual| / actual))
+ *   écart = |guess - actual| / max(guess, actual)
+ *   points = round(maxPoints * max(0, 1 - écart))
  *
  * Pile poil sur le résultat → tous les points. 100 % d’écart ou plus → 0.
- * Retourne 0 (jamais NaN ni Infinity) si le résultat réel est nul ou négatif.
+ * Retourne 0 si le résultat réel est nul ou négatif, ou si le pronostic est négatif.
  */
 export function computePoints(
   guess: number,
   actual: number,
-  maxPoints: number
+  maxPoints: number,
 ): number {
   if (!Number.isFinite(actual) || actual <= 0) return 0;
   if (!Number.isFinite(guess) || guess < 0) return 0;
   if (!Number.isFinite(maxPoints) || maxPoints <= 0) return 0;
 
-  const ecart = Math.abs(guess - actual) / actual;
+  const denominator = Math.max(guess, actual);
+  const ecart = Math.abs(guess - actual) / denominator;
   return Math.round(maxPoints * Math.max(0, 1 - ecart));
 }
 
@@ -184,23 +186,22 @@ export type PariInput = PariAnswers & { pseudo: string; avatar: AvatarKey };
 export type Resultats = Record<QuestionKey, number | null>;
 
 /** Une question est « publiée » dès qu’elle porte un nombre positif. */
-export function isPublished(
-  resultats: Resultats,
-  key: QuestionKey
-): boolean {
+export function isPublished(resultats: Resultats, key: QuestionKey): boolean {
   const value = resultats[key];
   return typeof value === "number" && Number.isFinite(value) && value > 0;
 }
 
 export function publishedKeys(resultats: Resultats): QuestionKey[] {
-  return QUESTIONS.filter((q) => isPublished(resultats, q.key)).map((q) => q.key);
+  return QUESTIONS.filter((q) => isPublished(resultats, q.key)).map(
+    (q) => q.key,
+  );
 }
 
 /** Points obtenus sur une question, ou `null` si le résultat n’est pas publié. */
 export function scoreQuestion(
   answers: PariAnswers,
   key: QuestionKey,
-  resultats: Resultats
+  resultats: Resultats,
 ): number | null {
   if (!isPublished(resultats, key)) return null;
 
@@ -211,10 +212,7 @@ export function scoreQuestion(
 }
 
 /** Somme des points sur l’ensemble des questions déjà publiées. */
-export function scoreTotal(
-  answers: PariAnswers,
-  resultats: Resultats
-): number {
+export function scoreTotal(answers: PariAnswers, resultats: Resultats): number {
   return QUESTIONS.reduce((sum, question) => {
     const points = scoreQuestion(answers, question.key, resultats);
     return sum + (points ?? 0);
@@ -235,7 +233,8 @@ export function normalizePseudo(raw: string): string {
 }
 
 function validateNumber(raw: unknown, label: string): number | string {
-  const value = typeof raw === "string" && raw.trim() !== "" ? Number(raw) : raw;
+  const value =
+    typeof raw === "string" && raw.trim() !== "" ? Number(raw) : raw;
 
   if (typeof value !== "number" || !Number.isFinite(value)) {
     return `« ${label} » doit être un nombre.`;
@@ -267,10 +266,7 @@ export function validatePariInput(raw: unknown): ValidationResult {
 
   const pseudo = normalizePseudo(body.pseudo);
 
-  if (
-    pseudo.length < PSEUDO_MIN_LENGTH ||
-    pseudo.length > PSEUDO_MAX_LENGTH
-  ) {
+  if (pseudo.length < PSEUDO_MIN_LENGTH || pseudo.length > PSEUDO_MAX_LENGTH) {
     return {
       ok: false,
       error: `Le pseudo doit faire entre ${PSEUDO_MIN_LENGTH} et ${PSEUDO_MAX_LENGTH} caractères.`,

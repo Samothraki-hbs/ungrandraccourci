@@ -29,7 +29,11 @@ const LINKS = [
   { href: "/film", label: "LE FILM" },
   { href: "/presse", label: "PRESSE" },
   { href: "/billets", label: "SÉANCES" },
-  { href: "/pari", label: "LE PARI" },
+  {
+    href: "/pari",
+    label: "LE DÉFI DU GRAND RACCOURCI : PARIEZ SUR LES ENTRÉES DU FILM !",
+    accent: true,
+  },
 ] as const;
 
 const CONTACT = { href: "/contact", label: "NOUS REJOINDRE" } as const;
@@ -115,7 +119,7 @@ export default function SiteNav({
               key={link.href}
               href={link.href}
               aria-current={active === link.href ? "page" : undefined}
-              className={linkClass(active === link.href)}
+              className={linkClass(active === link.href, link.accent)}
             >
               {link.label}
             </Link>
@@ -123,7 +127,7 @@ export default function SiteNav({
           <Link
             href={CONTACT.href}
             aria-current={active === CONTACT.href ? "page" : undefined}
-            className={linkClass(active === CONTACT.href, true)}
+            className={linkClass(active === CONTACT.href)}
           >
             {CONTACT.label}
           </Link>
@@ -142,7 +146,7 @@ export default function SiteNav({
               href={link.href}
               onClick={() => setOpen(false)}
               aria-current={active === link.href ? "page" : undefined}
-              className={linkClass(active === link.href)}
+              className={linkClass(active === link.href, link.accent)}
             >
               {link.label}
             </Link>
@@ -151,7 +155,7 @@ export default function SiteNav({
             href={CONTACT.href}
             onClick={() => setOpen(false)}
             aria-current={active === CONTACT.href ? "page" : undefined}
-            className={linkClass(active === CONTACT.href, true)}
+            className={linkClass(active === CONTACT.href)}
           >
             {CONTACT.label}
           </Link>

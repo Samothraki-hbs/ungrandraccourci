@@ -25,19 +25,19 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Le Pari — Pronostics box-office du film",
+  title: "Le défi du grand raccourci : pariez sur les entrées du film !",
 
   description:
-    "Pariez sur le box-office d’Un Grand Raccourci : la séance de 9h aux Halles, le premier jour, la première semaine et le total des entrées. Sans inscription, jusqu’au 12 août 2026.",
+    "Pariez sur les entrées du film Un Grand Raccourci : la séance de 9h aux Halles, le premier jour, la première semaine et le total des entrées. Sans inscription, jusqu’au 12 août 2026.",
 
   alternates: {
     canonical: "https://www.ungrandraccourci.fr/pari",
   },
 
   openGraph: {
-    title: "Le Pari | Un Grand Raccourci",
+    title: "Le défi du grand raccourci | Un Grand Raccourci",
     description:
-      "4 pronostics, 1 100 points en jeu. Devinez le box-office d’Un Grand Raccourci et comparez-vous à la communauté.",
+      "4 pronostics, 1 000 points en jeu. Pariez sur les entrées du film Un Grand Raccourci et comparez-vous à la communauté.",
     url: "https://www.ungrandraccourci.fr/pari",
     siteName: "Un Grand Raccourci",
     locale: "fr_FR",
@@ -47,16 +47,16 @@ export const metadata: Metadata = {
         url: "/opengraph-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Le pari box-office du film Un Grand Raccourci",
+        alt: "Le défi du grand raccourci — box-office du film Un Grand Raccourci",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Le Pari | Un Grand Raccourci",
+    title: "Le défi du grand raccourci | Un Grand Raccourci",
     description:
-      "Devinez le box-office d’Un Grand Raccourci. 1 100 points en jeu.",
+      "Pariez sur les entrées du film Un Grand Raccourci. 1 000 points en jeu.",
     images: ["/opengraph-image.jpg"],
   },
 
@@ -95,7 +95,8 @@ export default async function PariPage() {
         .map((pari) => ({ pari, points: scoreTotal(pari, resultats) }))
         .sort(
           (a, b) =>
-            b.points - a.points || a.pari.pseudo.localeCompare(b.pari.pseudo, "fr")
+            b.points - a.points ||
+            a.pari.pseudo.localeCompare(b.pari.pseudo, "fr"),
         )
     : [];
 
@@ -108,9 +109,9 @@ export default async function PariPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "Le Pari — Un Grand Raccourci",
+            name: "Le défi du grand raccourci — Un Grand Raccourci",
             description:
-              "Jeu de pronostics sur le box-office du film Un Grand Raccourci.",
+              "Jeu de pronostics sur les entrées du film Un Grand Raccourci.",
             url: "https://www.ungrandraccourci.fr/pari",
             isPartOf: {
               "@type": "WebSite",
@@ -138,7 +139,7 @@ export default async function PariPage() {
               </p>
 
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase leading-none">
-                Le Pari
+                Le défi du grand raccourci
               </h1>
 
               <p className="mt-4 text-base sm:text-lg md:text-2xl text-white/90 max-w-2xl">
@@ -224,12 +225,17 @@ export default async function PariPage() {
               </ul>
 
               <p className="mt-6 text-sm text-gray-600 leading-relaxed">
-                Le calcul est simple : un pronostic exact rapporte la totalité
-                des points, un pronostic à 10 % du résultat en rapporte 90 %, et
-                au-delà de 100 % d’écart, la question ne rapporte rien. Soit,
-                pour les amateurs de formules :{" "}
+                On compare votre pronostic au vrai résultat. Plus vous êtes
+                proche, plus vous gagnez de points. L’écart est mesuré par
+                rapport au plus grand des deux nombres, ce qui évite qu’un
+                pronostic trop haut soit pénalisé plus durement qu’un pronostic
+                trop bas. Si vous êtes pile au juste, vous obtenez tous les
+                points. Si l’écart atteint 100 % ou plus, la question ne
+                rapporte rien. En formule, cela donne :{" "}
                 <code className="rounded bg-gray-100 px-2 py-1 text-xs font-mono">
-                  points = max(0, 1 − écart/résultat) × points de la question
+                  écart = |pronostic − résultat| / max(pronostic, résultat)
+                  <br />
+                  points = max(0, 1 − écart) × points de la question
                 </code>
               </p>
             </Reveal>
@@ -284,10 +290,12 @@ export default async function PariPage() {
                 résultats nationaux du soir.
               </p>
               <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-                L’ordre de grandeur n’a rien à voir avec les autres paris :
-                on parle de <strong className="text-black">quelques dizaines
-                de spectateurs</strong> dans une salle, pas de milliers
-                d’entrées dans toute la France.
+                L’ordre de grandeur n’a rien à voir avec les autres paris : on
+                parle de{" "}
+                <strong className="text-black">
+                  quelques dizaines de spectateurs
+                </strong>{" "}
+                dans une salle, pas de milliers d’entrées dans toute la France.
               </p>
             </Reveal>
 
@@ -330,7 +338,9 @@ export default async function PariPage() {
           {paris.length > 0 && (
             <section aria-labelledby="barometre" className="mt-16 md:mt-20">
               <p className="text-yellow-500 uppercase tracking-[0.35em] text-xs font-bold">
-                {hasResults ? "Pronostics contre réalité" : "Ce que pense la salle"}
+                {hasResults
+                  ? "Pronostics contre réalité"
+                  : "Ce que pense la salle"}
               </p>
 
               <h2
@@ -349,16 +359,16 @@ export default async function PariPage() {
               <div className="mt-8 space-y-4">
                 {QUESTIONS.map((question, i) => (
                   <Reveal key={question.key} delay={i * 5}>
-                  <Jauge
-                    label={question.label}
-                    points={question.points}
-                    values={paris.map((p) => p[question.key])}
-                    actual={
-                      isPublished(resultats, question.key)
-                        ? (resultats[question.key] as number)
-                        : null
-                    }
-                  />
+                    <Jauge
+                      label={question.label}
+                      points={question.points}
+                      values={paris.map((p) => p[question.key])}
+                      actual={
+                        isPublished(resultats, question.key)
+                          ? (resultats[question.key] as number)
+                          : null
+                      }
+                    />
                   </Reveal>
                 ))}
               </div>
@@ -511,7 +521,7 @@ export default async function PariPage() {
               {/* Classement par question publiée */}
               <div className="mt-6 space-y-6">
                 {QUESTIONS.filter((question) =>
-                  isPublished(resultats, question.key)
+                  isPublished(resultats, question.key),
                 ).map((question) => (
                   <QuestionLeaderboard
                     key={question.key}
@@ -561,7 +571,7 @@ export default async function PariPage() {
                     hasResults
                       ? scoreTotal(b, resultats) - scoreTotal(a, resultats) ||
                         a.pseudo.localeCompare(b.pseudo, "fr")
-                      : a.pseudo.localeCompare(b.pseudo, "fr")
+                      : a.pseudo.localeCompare(b.pseudo, "fr"),
                   )
                   .map((pari) => {
                     const perso = avatarOf(pari.avatar);
@@ -616,7 +626,7 @@ export default async function PariPage() {
                             const gagnes = scoreQuestion(
                               pari,
                               question.key,
-                              resultats
+                              resultats,
                             );
 
                             return (
@@ -707,8 +717,7 @@ function Jauge({
 
   // Tous les pronostics identiques (ou un seul parieur) : pas d’étendue, on
   // évite la division par zéro en plaçant tout au centre.
-  const pct = (value: number) =>
-    span > 0 ? ((value - lo) / span) * 100 : 50;
+  const pct = (value: number) => (span > 0 ? ((value - lo) / span) * 100 : 50);
 
   const dessus = actual !== null ? values.filter((v) => v > actual).length : 0;
   const dessous = actual !== null ? values.filter((v) => v < actual).length : 0;
@@ -822,7 +831,7 @@ function QuestionLeaderboard({
     }))
     .sort(
       (a, b) =>
-        b.points - a.points || a.pari.pseudo.localeCompare(b.pari.pseudo, "fr")
+        b.points - a.points || a.pari.pseudo.localeCompare(b.pari.pseudo, "fr"),
     );
 
   return (
@@ -844,7 +853,9 @@ function QuestionLeaderboard({
       </p>
 
       {classement.length === 0 ? (
-        <p className="mt-6 text-gray-500">Aucun pronostic sur cette question.</p>
+        <p className="mt-6 text-gray-500">
+          Aucun pronostic sur cette question.
+        </p>
       ) : (
         <>
           <ol className="mt-6 divide-y divide-gray-100">

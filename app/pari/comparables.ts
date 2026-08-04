@@ -28,28 +28,33 @@ export type Comparable = {
 
 export const comparables: Comparable[] = [
   {
-    titre: "L’épreuve du feu",
-    entrees: 123000,
-    note: "Premier long métrage, sortie limitée",
+    titre: "Falcon Lake",
+    entrees: 30434,
+    note: "Premier long-métrage de Charlotte Le Bon, sélection à la Quizaine des cinéastes 2022",
+  },
+
+  {
+    titre: "Baise-en-ville",
+    entrees: 92244,
+    note: "Long-métrage de Martin Jauvat, séléction à la Semaine de la critique 2025",
   },
   {
-    // JP Box-Office (fiche 24426). AlloCiné affiche 184 957, son tableau
-    // hebdomadaire s’arrêtant avant la fin de l’exploitation.
-    titre: "La Pampa",
-    entrees: 197961,
-    note: "Antoine Chevrollier, 2025 — premier film, Semaine de la critique",
+    titre: "L’épreuve du feu",
+    entrees: 126000,
+    note: "Premier long-métrage d'Aurélien Peyre, avec Anja Verderosa, Félix Levebvre",
   },
+
   {
     // AlloCiné (fiche 311910), cumul arrêté en octobre 2025.
     titre: "Vingt Dieux",
     entrees: 955519,
-    note: "Louise Courvoisier, 2024 — César du meilleur premier film",
+    note: "Premier long-métrage de Louise Courvoisier, César du meilleur premier film 2025",
   },
   {
     // JP Box-Office et AlloCiné concordent.
     titre: "Le sens de la fête",
     entrees: 3020694,
-    note: "Nakache & Toledano, 2017 — grosse comédie française",
+    note: "Film d'Olivier Nakache et Éric Toledano, grande comédie française",
   },
   {
     // Marsupilami de Philippe Lacheau, sorti le 4 février 2026 — celui que
@@ -61,7 +66,7 @@ export const comparables: Comparable[] = [
     // de 5 304 366 entrées (JP Box-Office, fiche 11794).
     titre: "Marsupilami",
     entrees: 6146396,
-    note: "Philippe Lacheau, 2026 — carton de l’année, encore en salles",
+    note: "Film de Philippe Lacheau, comédie familiale, plus gros succès de 2026 à jour",
   },
 ];
 
@@ -70,7 +75,9 @@ export function comparablesPublies(): Array<Comparable & { entrees: number }> {
   return comparables
     .filter(
       (c): c is Comparable & { entrees: number } =>
-        typeof c.entrees === "number" && Number.isFinite(c.entrees) && c.entrees > 0
+        typeof c.entrees === "number" &&
+        Number.isFinite(c.entrees) &&
+        c.entrees > 0,
     )
     .sort((a, b) => a.entrees - b.entrees);
 }
