@@ -1,9 +1,7 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-
-  const base =
-    "https://www.ungrandraccourci.fr";
+  const base = "https://www.ungrandraccourci.fr";
 
   return [
     {
@@ -18,11 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     {
       url: `${base}/histoire`,
-      lastModified: new Date(),
-    },
-
-    {
-      url: `${base}/coulisses`,
       lastModified: new Date(),
     },
 
