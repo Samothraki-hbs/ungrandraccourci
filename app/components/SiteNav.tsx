@@ -34,7 +34,11 @@ const LINKS = [
     label: "LE DÉFI DU GRAND RACCOURCI : PARIEZ SUR LES ENTRÉES DU FILM !",
     accent: true,
   },
-] as const;
+] satisfies readonly {
+  href: string;
+  label: string;
+  accent?: boolean;
+}[];
 
 const CONTACT = { href: "/contact", label: "NOUS REJOINDRE" } as const;
 
@@ -119,7 +123,7 @@ export default function SiteNav({
               key={link.href}
               href={link.href}
               aria-current={active === link.href ? "page" : undefined}
-              className={linkClass(active === link.href, link.accent)}
+              className={linkClass(active === link.href, link.accent ?? false)}
             >
               {link.label}
             </Link>
@@ -146,7 +150,7 @@ export default function SiteNav({
               href={link.href}
               onClick={() => setOpen(false)}
               aria-current={active === link.href ? "page" : undefined}
-              className={linkClass(active === link.href, link.accent)}
+              className={linkClass(active === link.href, link.accent ?? false)}
             >
               {link.label}
             </Link>
