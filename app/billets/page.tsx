@@ -3,7 +3,6 @@ import Script from "next/script";
 import { supabase } from "@/lib/supabase";
 import SeancesTable from "./SeancesTable";
 
-
 export const metadata: Metadata = {
   title: "Avant-premières du film Un Grand Raccourci | Séances cinéma",
   description:
@@ -34,11 +33,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Avant-premières | Un Grand Raccourci",
-    description:
-      "Toutes les séances du film Un Grand Raccourci.",
-    images: [
-      "/banniere.jpg",
-    ],
+    description: "Toutes les séances du film Un Grand Raccourci.",
+    images: ["/banniere.jpg"],
   },
 
   robots: {
@@ -47,24 +43,23 @@ export const metadata: Metadata = {
   },
 };
 
-
 export default async function SeancesPage() {
-
   const { data: seances, error } = await supabase
     .from("seance")
     .select("*")
     .order("date_seance", { ascending: true });
-
 
   // En cas d’échec (Supabase injoignable, configuration manquante…) on rend la
   // page complète avec un message d’attente plutôt que l’erreur technique
   // brute, qui laissait le visiteur devant un « Erreur : TypeError: fetch
   // failed » sans navigation ni pied de page.
   if (error) {
-    console.error("[billets] chargement des séances impossible:", error.message);
+    console.error(
+      "[billets] chargement des séances impossible:",
+      error.message,
+    );
     return <SeancesTable seances={[]} indisponible />;
   }
-
 
   return (
     <>
@@ -76,50 +71,49 @@ export default async function SeancesPage() {
             "@context": "https://schema.org",
             "@type": "Movie",
 
-            "name": "Un Grand Raccourci",
+            name: "Un Grand Raccourci",
 
-            "description":
+            description:
               "Film français réalisé par Armand Foëx et Clément Devilliers.",
 
-            "director": [
+            director: [
               {
                 "@type": "Person",
-                "name": "Armand Foëx",
+                name: "Armand Foëx",
               },
               {
                 "@type": "Person",
-                "name": "Clément Devilliers",
+                name: "Clément Devilliers",
               },
             ],
 
-            "productionCompany": {
+            productionCompany: {
               "@type": "Organization",
-              "name": "Andromaque Films",
+              name: "Andromaque Films",
             },
 
-            "event": (seances || []).map((seance) => ({
+            event: (seances || []).map((seance) => ({
               "@type": "ScreeningEvent",
 
-              "name": "Avant-première Un Grand Raccourci",
+              name: "Avant-première Un Grand Raccourci",
 
-              "startDate":
-                `${seance.date_seance}T${seance.heure_seance}`,
+              startDate: `${seance.date_seance}T${seance.heure_seance}`,
 
-              "location": {
+              location: {
                 "@type": "MovieTheater",
-                "name": seance.cinema,
-                "address": {
+                name: seance.cinema,
+                address: {
                   "@type": "PostalAddress",
-                  "addressLocality": seance.ville,
-                  "addressCountry": "FR",
+                  addressLocality: seance.ville,
+                  addressCountry: "FR",
                 },
               },
 
-              "offers": seance.site
+              offers: seance.site
                 ? {
                     "@type": "Offer",
-                    "url": seance.site,
-                    "availability": seance.complet
+                    url: seance.site,
+                    availability: seance.complet
                       ? "https://schema.org/SoldOut"
                       : "https://schema.org/InStock",
                   }
@@ -133,4 +127,3 @@ export default async function SeancesPage() {
     </>
   );
 }
-

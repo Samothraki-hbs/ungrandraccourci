@@ -28,7 +28,7 @@ const LINKS = [
   { href: "/histoire", label: "NOTRE HISTOIRE" },
   { href: "/film", label: "LE FILM" },
   { href: "/presse", label: "PRESSE" },
-  { href: "/billets", label: "AVANT-PREMIÈRES" },
+  { href: "/billets", label: "SÉANCES" },
   { href: "/pari", label: "LE PARI" },
 ] as const;
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Countdown from "../components/Countdown";
 import SiteNav from "../components/SiteNav";
 
 type Seance = {
@@ -30,31 +31,25 @@ export default function SeancesTable({
   const [search, setSearch] = useState("");
 
   const upcomingSeances = useMemo(() => {
-  const now = new Date();
+    const now = new Date();
 
-  return seances.filter((s) => {
-    const date = new Date(`${s.date_seance}T${s.heure_seance}`);
-    return date >= now;
-  });
-}, [seances])
+    return seances.filter((s) => {
+      const date = new Date(`${s.date_seance}T${s.heure_seance}`);
+      return date >= now;
+    });
+  }, [seances]);
 
-const cities = useMemo(() => {
-  return [...new Set(upcomingSeances.map((s) => s.ville))]
-    .sort()
-    .filter((city) =>
-      city.toLowerCase().includes(search.toLowerCase())
-    );
-}, [upcomingSeances, search]);
+  const cities = useMemo(() => {
+    return [...new Set(upcomingSeances.map((s) => s.ville))]
+      .sort()
+      .filter((city) => city.toLowerCase().includes(search.toLowerCase()));
+  }, [upcomingSeances, search]);
 
-const filteredSeances = useMemo(() => {
-  if (!selectedCity) return [];
+  const filteredSeances = useMemo(() => {
+    if (!selectedCity) return [];
 
-  return upcomingSeances.filter(
-    (s) => s.ville === selectedCity
-  );
-}, [selectedCity, upcomingSeances]);
-
-
+    return upcomingSeances.filter((s) => s.ville === selectedCity);
+  }, [selectedCity, upcomingSeances]);
 
   return (
     <div className="min-h-screen bg-white text-black font-sans antialiased">
@@ -76,14 +71,18 @@ const filteredSeances = useMemo(() => {
               Film • Comédie dramatique
             </p>
 
-            <h1 className="text-5xl md:text-7xl font-black">
-              AVANT-PREMIÈRES
-            </h1>
+            <h1 className="text-5xl md:text-7xl font-black">SEANCES DU FILM</h1>
 
             <p className="mt-3 text-lg md:text-2xl text-white/90 max-w-xl">
               Retrouvez toutes les projections près de chez vous.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-[#0b0d10] px-4 py-6 md:px-8 md:py-8">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-white/10 bg-black/30 px-4 py-6 shadow-lg backdrop-blur-sm">
+          <Countdown />
         </div>
       </section>
 
@@ -95,8 +94,8 @@ const filteredSeances = useMemo(() => {
               Séances momentanément indisponibles
             </p>
             <p className="mt-2 text-gray-800">
-              La liste des avant-premières ne peut pas être affichée pour le
-              moment. Merci de réessayer dans quelques minutes.
+              La liste des séances ne peut pas être affichée pour le moment.
+              Merci de réessayer dans quelques minutes.
             </p>
           </div>
         )}
@@ -130,9 +129,7 @@ const filteredSeances = useMemo(() => {
             return (
               <button
                 key={city}
-                onClick={() =>
-                  setSelectedCity(active ? null : city)
-                }
+                onClick={() => setSelectedCity(active ? null : city)}
                 className={`rounded-full px-5 py-2 text-sm font-semibold transition-all
                   ${
                     active
@@ -149,7 +146,7 @@ const filteredSeances = useMemo(() => {
         {!indisponible && !selectedCity && (
           <div className="text-gray-500 text-lg">
             {cities.length === 0
-              ? "Aucune avant-première annoncée pour le moment. Revenez bientôt."
+              ? "Aucune séance annoncée pour le moment. Revenez bientôt."
               : "Sélectionnez une ville pour afficher les séances."}
           </div>
         )}
@@ -167,19 +164,13 @@ const filteredSeances = useMemo(() => {
                 key={seance.id_unique}
                 className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-lg transition"
               >
-                <h3 className="text-xl font-bold">
-                  {seance.cinema}
-                </h3>
+                <h3 className="text-xl font-bold">{seance.cinema}</h3>
 
                 <p className="mt-3 text-gray-600">
-                  {new Date(
-                    seance.date_seance
-                  ).toLocaleDateString("fr-FR")}
+                  {new Date(seance.date_seance).toLocaleDateString("fr-FR")}
                 </p>
 
-                <p className="text-gray-600">
-                  {seance.heure_seance}
-                </p>
+                <p className="text-gray-600">{seance.heure_seance}</p>
                 {seance.site && (
                   <div className="mt-5">
                     <a
