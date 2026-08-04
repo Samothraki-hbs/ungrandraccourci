@@ -144,8 +144,8 @@ export default async function PariPage() {
 
               <p className="mt-4 text-base sm:text-lg md:text-2xl text-white/90 max-w-2xl">
                 Quatre paris à placer, {nf.format(MAX_TOTAL_POINTS)} points en
-                jeu. Plus vous tombez juste, plus vous marquez. Il faut parier
-                avant le 12 août.
+                jeu. Des récompenses pour les 10 premiers. Faites vos paris
+                avant le 12 août !
               </p>
             </div>
           </div>
