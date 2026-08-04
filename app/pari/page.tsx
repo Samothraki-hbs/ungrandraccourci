@@ -144,7 +144,8 @@ export default async function PariPage() {
 
               <p className="mt-4 text-base sm:text-lg md:text-2xl text-white/90 max-w-2xl">
                 Quatre paris à placer, {nf.format(MAX_TOTAL_POINTS)} points en
-                jeu. Plus vous tombez juste, plus vous marquez.
+                jeu. Plus vous tombez juste, plus vous marquez. Il faut parier
+                avant le 12 août.
               </p>
             </div>
           </div>
@@ -153,173 +154,8 @@ export default async function PariPage() {
         <div className="h-2 bg-yellow-300 w-full" />
 
         <main className="max-w-4xl mx-auto px-6 py-14 md:py-20">
-          {/* =================== RÈGLES DU JEU =================== */}
-          <section aria-labelledby="regles">
-            <p className="text-yellow-500 uppercase tracking-[0.35em] text-xs font-bold">
-              La règle
-            </p>
-
-            <h2
-              id="regles"
-              className="mt-4 text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight"
-            >
-              Comment ça marche
-            </h2>
-
-            <div className="mt-8 grid gap-5 sm:grid-cols-3">
-              {[
-                {
-                  step: "01",
-                  title: "Un pseudo",
-                  text: "Aucun compte, aucun mot de passe. Vous choisissez un pseudo, il est retenu pour votre prochaine visite.",
-                },
-                {
-                  step: "02",
-                  title: "Quatre paris",
-                  text: "Vous pronostiquez les entrées sur les quatre jalons du film. Un seul pari par pseudo, définitif.",
-                },
-                {
-                  step: "03",
-                  title: "Des points",
-                  text: "À chaque résultat publié, vous marquez d’autant plus de points que vous êtes proche du vrai chiffre.",
-                },
-              ].map((item, i) => (
-                <Reveal
-                  key={item.step}
-                  delay={i * 6}
-                  className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
-                >
-                  <span className="text-xs font-black tracking-widest text-gray-400">
-                    {item.step}
-                  </span>
-                  <h3 className="mt-3 text-lg font-extrabold uppercase tracking-tight">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-                    {item.text}
-                  </p>
-                </Reveal>
-              ))}
-            </div>
-
-            {/* Barème */}
-            <Reveal className="mt-8 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm">
-              <h3 className="text-lg font-extrabold uppercase tracking-tight">
-                Le barème
-              </h3>
-
-              <ul className="mt-5 divide-y divide-gray-100">
-                {QUESTIONS.map((question) => (
-                  <li
-                    key={question.key}
-                    className="flex items-center justify-between gap-4 py-3"
-                  >
-                    <span className="text-sm sm:text-base font-semibold">
-                      {question.label}
-                    </span>
-                    <span className="shrink-0 rounded-full bg-yellow-300 px-3 py-1 text-xs font-black uppercase tracking-widest">
-                      {question.points} pts
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              <p className="mt-6 text-sm text-gray-600 leading-relaxed">
-                On compare votre pronostic au vrai résultat. Plus vous êtes
-                proche, plus vous gagnez de points. L’écart est mesuré par
-                rapport au plus grand des deux nombres, ce qui évite qu’un
-                pronostic trop haut soit pénalisé plus durement qu’un pronostic
-                trop bas. Si vous êtes pile au juste, vous obtenez tous les
-                points. Si l’écart atteint 100 % ou plus, la question ne
-                rapporte rien. En formule, cela donne :{" "}
-                <code className="rounded bg-gray-100 px-2 py-1 text-xs font-mono">
-                  écart = |pronostic − résultat| / max(pronostic, résultat)
-                  <br />
-                  points = max(0, 1 − écart) × points de la question
-                </code>
-              </p>
-            </Reveal>
-
-            {/* Ordre de grandeur : à quoi ressemble un score au box-office */}
-            {reperes.length > 0 && (
-              <Reveal className="mt-8 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm">
-                <h3 className="text-lg font-extrabold uppercase tracking-tight">
-                  Pour situer
-                </h3>
-                <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-                  Difficile de savoir si 100 000 entrées, c’est beaucoup ou peu.
-                  Quelques repères, en entrées France :
-                </p>
-
-                <ul className="mt-5 divide-y divide-gray-100">
-                  {reperes.map((film) => (
-                    <li
-                      key={film.titre}
-                      className="flex items-baseline justify-between gap-4 py-3"
-                    >
-                      <span className="min-w-0">
-                        <span className="block text-sm sm:text-base font-semibold">
-                          {film.titre}
-                        </span>
-                        {film.note && (
-                          <span className="mt-0.5 block text-xs text-gray-500">
-                            {film.note}
-                          </span>
-                        )}
-                      </span>
-                      <span className="shrink-0 text-sm sm:text-base font-black tabular-nums">
-                        {nf.format(film.entrees)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            )}
-
-            {/* La séance de 9h aux Halles, pour les non-Parisiens */}
-            <Reveal className="mt-8 rounded-2xl border border-gray-200 bg-gray-50 p-6 sm:p-8">
-              <h3 className="text-lg font-extrabold uppercase tracking-tight">
-                C’est quoi, la séance de 9h aux Halles&nbsp;?
-              </h3>
-              <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-                Le jour de la sortie, l’UGC Ciné Cité Les Halles — le plus gros
-                cinéma de Paris — programme une séance à 9h du matin. Comme
-                c’est l’une des toutes premières projections publiques du pays,
-                le métier regarde ce chiffre pour se faire une idée de la
-                journée qui commence. Il tombe avant midi, bien avant les
-                résultats nationaux du soir.
-              </p>
-              <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-                L’ordre de grandeur n’a rien à voir avec les autres paris : on
-                parle de{" "}
-                <strong className="text-black">
-                  quelques dizaines de spectateurs
-                </strong>{" "}
-                dans une salle, pas de milliers d’entrées dans toute la France.
-              </p>
-            </Reveal>
-
-            {/* Date limite */}
-            <div
-              className={`mt-8 rounded-2xl border-2 p-6 ${
-                closed
-                  ? "border-gray-200 bg-gray-50"
-                  : "border-yellow-300 bg-yellow-50"
-              }`}
-            >
-              <p className="text-xs font-black uppercase tracking-widest text-gray-500">
-                {closed ? "Paris clos" : "Date limite"}
-              </p>
-              <p className="mt-2 text-base sm:text-lg font-bold">
-                {closed
-                  ? "Les paris ont fermé le 12 août 2026 à 00h00, avant la toute première séance."
-                  : "Les paris ferment le 12 août 2026 à 00h00 (heure de Paris), avant la toute première séance."}
-              </p>
-            </div>
-          </section>
-
           {/* ===================== FORMULAIRE ===================== */}
-          <section aria-labelledby="formulaire" className="mt-16 md:mt-20">
+          <section aria-labelledby="formulaire" className="mt-8 md:mt-10">
             <p className="text-yellow-500 uppercase tracking-[0.35em] text-xs font-bold">
               À vous de jouer
             </p>
@@ -333,6 +169,42 @@ export default async function PariPage() {
 
             <PariForm closed={closed} />
           </section>
+
+          {/* Ordre de grandeur : à quoi ressemble un score au box-office */}
+          {reperes.length > 0 && (
+            <Reveal className="mt-8 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm">
+              <h3 className="text-lg font-extrabold uppercase tracking-tight">
+                Pour situer
+              </h3>
+              <p className="mt-3 text-sm text-gray-600 leading-relaxed">
+                Difficile de savoir si 100 000 entrées, c’est beaucoup ou peu.
+                Quelques repères, en entrées France :
+              </p>
+
+              <ul className="mt-5 divide-y divide-gray-100">
+                {reperes.map((film) => (
+                  <li
+                    key={film.titre}
+                    className="flex items-baseline justify-between gap-4 py-3"
+                  >
+                    <span className="min-w-0">
+                      <span className="block text-sm sm:text-base font-semibold">
+                        {film.titre}
+                      </span>
+                      {film.note && (
+                        <span className="mt-0.5 block text-xs text-gray-500">
+                          {film.note}
+                        </span>
+                      )}
+                    </span>
+                    <span className="shrink-0 text-sm sm:text-base font-black tabular-nums">
+                      {nf.format(film.entrees)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
 
           {/* ===================== LE BAROMÈTRE ===================== */}
           {paris.length > 0 && (
@@ -370,168 +242,6 @@ export default async function PariPage() {
                       }
                     />
                   </Reveal>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* ===================== RÉCOMPENSES ===================== */}
-          {recompenses.length > 0 && (
-            <section aria-labelledby="recompenses" className="mt-16 md:mt-20">
-              <p className="text-yellow-500 uppercase tracking-[0.35em] text-xs font-bold">
-                Ce qu’il y a à gagner
-              </p>
-
-              <h2
-                id="recompenses"
-                className="mt-4 text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight"
-              >
-                Les récompenses
-              </h2>
-
-              <p className="mt-4 text-gray-600">
-                Les {NB_RECOMPENSES} meilleurs pronostiqueurs repartent avec un
-                morceau du film.
-              </p>
-
-              <Reveal className="mt-8 rounded-2xl border-2 border-yellow-300 bg-yellow-50 p-6 sm:p-8">
-                <ul className="divide-y divide-yellow-200">
-                  {recompenses.map((prix) => (
-                    <li
-                      key={prix.rang}
-                      className="flex flex-col gap-1 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:gap-6"
-                    >
-                      <span className="shrink-0 text-sm font-black uppercase tracking-widest sm:w-24">
-                        {prix.rang}
-                      </span>
-                      <span className="text-sm sm:text-base font-semibold">
-                        {prix.lot}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            </section>
-          )}
-
-          {/* ===================== CLASSEMENTS ===================== */}
-          {hasResults && (
-            <section aria-labelledby="classements" className="mt-16 md:mt-20">
-              <p className="text-yellow-500 uppercase tracking-[0.35em] text-xs font-bold">
-                Les résultats sont tombés
-              </p>
-
-              <h2
-                id="classements"
-                className="mt-4 text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight"
-              >
-                Le classement
-              </h2>
-
-              {/* Classement général */}
-              <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm">
-                <h3 className="text-lg font-extrabold uppercase tracking-tight">
-                  Classement général
-                </h3>
-                <p className="mt-2 text-sm text-gray-500">
-                  Cumul des points sur {published.length}{" "}
-                  {published.length > 1
-                    ? "questions publiées"
-                    : "question publiée"}
-                  .
-                </p>
-
-                {classementGeneral.length === 0 ? (
-                  <p className="mt-6 text-gray-500">
-                    Aucun pari n’a encore été déposé.
-                  </p>
-                ) : (
-                  <>
-                    <ol className="mt-6 divide-y divide-gray-100">
-                      {classementGeneral.map((entry, index) => {
-                        const perso = avatarOf(entry.pari.avatar);
-                        // Les places récompensées sont visuellement détachées
-                        // du reste : c’est l’enjeu du classement.
-                        const recompense =
-                          recompenses.length > 0 && index < NB_RECOMPENSES;
-
-                        return (
-                          <li
-                            key={entry.pari.id}
-                            className="flex items-center justify-between gap-4 py-3"
-                          >
-                            <span className="flex min-w-0 items-center gap-3">
-                              <span
-                                className={`w-7 shrink-0 text-sm font-black ${
-                                  recompense ? "text-black" : "text-gray-400"
-                                }`}
-                              >
-                                {index + 1}
-                              </span>
-
-                              <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-gray-100">
-                                <Image
-                                  src={perso.img}
-                                  alt=""
-                                  fill
-                                  sizes="36px"
-                                  className="object-cover"
-                                />
-                              </span>
-
-                              <span className="min-w-0">
-                                <span className="block break-words font-semibold">
-                                  {entry.pari.pseudo}
-                                </span>
-                                <span className="mt-0.5 block text-xs text-gray-500">
-                                  {perso.personnage}
-                                </span>
-                              </span>
-                            </span>
-
-                            <span className="flex shrink-0 items-center gap-3">
-                              {recompense && (
-                                <span
-                                  title="Place récompensée"
-                                  className="rounded-full bg-yellow-300 px-2 py-0.5 text-[10px] font-black uppercase tracking-widest"
-                                >
-                                  Lot
-                                </span>
-                              )}
-                              <span className="text-sm font-black tabular-nums">
-                                {nf.format(entry.points)} pts
-                              </span>
-                            </span>
-                          </li>
-                        );
-                      })}
-                    </ol>
-
-                    {nbParticipants > classementGeneral.length && (
-                      <p className="mt-4 text-xs text-gray-500">
-                        Classement établi sur les{" "}
-                        {nf.format(classementGeneral.length)} premiers paris
-                        déposés, sur {nf.format(nbParticipants)}.
-                      </p>
-                    )}
-                  </>
-                )}
-              </div>
-
-              {/* Classement par question publiée */}
-              <div className="mt-6 space-y-6">
-                {QUESTIONS.filter((question) =>
-                  isPublished(resultats, question.key),
-                ).map((question) => (
-                  <QuestionLeaderboard
-                    key={question.key}
-                    questionKey={question.key}
-                    label={question.label}
-                    points={question.points}
-                    actual={resultats[question.key] as number}
-                    paris={paris}
-                    nbParticipants={nbParticipants}
-                  />
                 ))}
               </div>
             </section>
@@ -664,6 +374,45 @@ export default async function PariPage() {
               </div>
             )}
           </section>
+
+          {/* ===================== RÉCOMPENSES ===================== */}
+          {recompenses.length > 0 && (
+            <section aria-labelledby="recompenses" className="mt-16 md:mt-20">
+              <p className="text-yellow-500 uppercase tracking-[0.35em] text-xs font-bold">
+                Ce qu’il y a à gagner
+              </p>
+
+              <h2
+                id="recompenses"
+                className="mt-4 text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight"
+              >
+                Les récompenses
+              </h2>
+
+              <p className="mt-4 text-gray-600">
+                Les {NB_RECOMPENSES} meilleurs pronostiqueurs repartent avec un
+                morceau du film.
+              </p>
+
+              <Reveal className="mt-8 rounded-2xl border-2 border-yellow-300 bg-yellow-50 p-6 sm:p-8">
+                <ul className="divide-y divide-yellow-200">
+                  {recompenses.map((prix) => (
+                    <li
+                      key={prix.rang}
+                      className="flex flex-col gap-1 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:gap-6"
+                    >
+                      <span className="shrink-0 text-sm font-black uppercase tracking-widest sm:w-24">
+                        {prix.rang}
+                      </span>
+                      <span className="text-sm sm:text-base font-semibold">
+                        {prix.lot}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </section>
+          )}
         </main>
       </div>
     </>

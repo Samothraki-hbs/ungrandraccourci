@@ -73,7 +73,7 @@ export default function PariForm({ closed }: { closed: boolean }) {
       const savedAvatar = window.localStorage.getItem(AVATAR_STORAGE_KEY);
       if (isAvatarKey(savedAvatar)) {
         const radio = form.querySelector<HTMLInputElement>(
-          `input[name="avatar"][value="${savedAvatar}"]`
+          `input[name="avatar"][value="${savedAvatar}"]`,
         );
         if (radio) radio.checked = true;
       }
@@ -138,7 +138,7 @@ export default function PariForm({ closed }: { closed: boolean }) {
 
       if (!response.ok) {
         setError(
-          data.error ?? "Impossible d’enregistrer votre pari. Réessayez."
+          data.error ?? "Impossible d’enregistrer votre pari. Réessayez.",
         );
         setStatus("idle");
         return;
@@ -156,9 +156,7 @@ export default function PariForm({ closed }: { closed: boolean }) {
       setAnswers(EMPTY_ANSWERS);
       router.refresh(); // recharge la liste des paris de la communauté
     } catch {
-      setError(
-        "La connexion a échoué. Vérifiez votre réseau et réessayez."
-      );
+      setError("La connexion a échoué. Vérifiez votre réseau et réessayez.");
       setStatus("idle");
     }
   }
@@ -307,7 +305,9 @@ export default function PariForm({ closed }: { closed: boolean }) {
                 htmlFor={question.key}
                 className="text-base sm:text-lg font-extrabold uppercase tracking-tight max-w-md"
               >
-                <span className="text-gray-400 mr-2">0{index + 1}</span>
+                <span className="mr-2 inline-flex rounded-full bg-yellow-300 px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.28em] text-black">
+                  0{index + 1}
+                </span>
                 {question.label}
               </label>
               <span className="shrink-0 rounded-full bg-yellow-300 px-3 py-1 text-xs font-black uppercase tracking-widest text-black">
