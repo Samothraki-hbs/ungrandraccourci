@@ -8,7 +8,6 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import SiteNav from "../components/SiteNav";
 
-
 export default function Coulisses() {
   const coulissesPhotos = [
     "/coulisse1.JPG",
@@ -32,85 +31,77 @@ export default function Coulisses() {
     el.scrollTo({ left: index * el.clientWidth, behavior: "smooth" });
   };
 
-return (
+  return (
     <div className="bg-white text-black font-sans">
-    <Script
-      id="coulisses-schema"
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Article",
+      <Script
+        id="coulisses-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
 
-          "headline":
-            "Les coulisses du film Un Grand Raccourci",
+            headline: "Les coulisses du film Un Grand Raccourci",
 
-          "description":
-            "Découvrez la fabrication du film Un Grand Raccourci réalisé par Armand Foëx et Clément Devilliers.",
+            description:
+              "Découvrez la fabrication du film Un Grand Raccourci réalisé par Armand Foëx et Clément Devilliers.",
 
-          "image":
-            "https://www.ungrandraccourci.fr/coulisse5.JPG",
+            image: "https://www.ungrandraccourci.fr/coulisse5.JPG",
 
-          "author": [
-            {
-              "@type": "Person",
-              "name": "Armand Foëx"
+            author: [
+              {
+                "@type": "Person",
+                name: "Armand Foëx",
+              },
+              {
+                "@type": "Person",
+                name: "Clément Devilliers",
+              },
+            ],
+
+            publisher: {
+              "@type": "Organization",
+              name: "Andromaque Films",
             },
-            {
-              "@type": "Person",
-              "name": "Clément Devilliers"
-            }
-          ],
 
-          "publisher": {
-            "@type": "Organization",
-            "name":
-              "Andromaque Films"
-          },
-
-          "about": {
-            "@type": "Movie",
-            "name":
-              "Un Grand Raccourci"
-          },
-
-          "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id":
-              "https://www.ungrandraccourci.fr/coulisses"
-          }
-        }),
-      }}
-    />
-
-    <Script
-      id="breadcrumb-schema"
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Accueil",
-              "item":
-                "https://www.ungrandraccourci.fr"
+            about: {
+              "@type": "Movie",
+              name: "Un Grand Raccourci",
             },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Les coulisses",
-              "item":
-                "https://www.ungrandraccourci.fr/coulisses"
-            }
-          ]
-        }),
-      }}
-    />
 
+            mainEntityOfPage: {
+              "@type": "WebPage",
+              "@id": "https://www.ungrandraccourci.fr/coulisses",
+            },
+          }),
+        }}
+      />
+
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Accueil",
+                item: "https://www.ungrandraccourci.fr",
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Les coulisses",
+                item: "https://www.ungrandraccourci.fr/coulisses",
+              },
+            ],
+          }),
+        }}
+      />
 
       {/* 🧭 NAVIGATION BAR (Calquée sur Capture d’écran 2026-06-25 à 12.55.01.png) */}
       <SiteNav active="/coulisses" />
@@ -127,9 +118,9 @@ return (
         <div className="absolute inset-0 bg-black/40" />
 
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-6">
-        <h1 className="text-4xl md:text-6xl font-bold uppercase tracking-wide">
-          Les coulisses du film Un Grand Raccourci
-        </h1>
+          <h1 className="text-4xl md:text-6xl font-bold uppercase tracking-wide">
+            Les coulisses du film Un Grand Raccourci
+          </h1>
           <p className="mt-4 text-sm md:text-base max-w-xl text-white/80">
             Ce qui se cache derrière le film
           </p>
@@ -142,19 +133,18 @@ return (
           Une immersion dans la création du film
         </h2>
         <p className="text-gray-600 leading-relaxed">
-          Quelques images et infos sur le tournage du film.  
-          Des images et souvenirs de tournage.
+          Quelques images et infos sur le tournage du film. Des images et
+          souvenirs de tournage.
         </p>
       </section>
 
       {/* 🔥 BLOC EDITORIAL (NOIR + IMAGE COLLÉE) */}
       <section className="w-full flex flex-col md:flex-row bg-black text-white">
-
         {/* IMAGE GAUCHE */}
         <div className="md:w-1/2 w-full h-[60vh] md:h-auto relative">
           <Image
             src="/coulisse4.JPG"
-           alt="Équipe du film Un Grand Raccourci pendant le tournage"
+            alt="Équipe du film Un Grand Raccourci pendant le tournage"
             fill
             className="object-cover"
           />
@@ -163,36 +153,43 @@ return (
         {/* TEXTE DROITE */}
         <div className="md:w-1/2 w-full flex items-center justify-center px-6 md:px-16 py-16">
           <div className="max-w-xl space-y-6 text-sm md:text-base leading-relaxed text-white/90">
-
             <p>
-              L’aventure commence en octobre 2024. On avait un scénario, et surtout l’intuition qu’on pouvait le produire autrement : en trouvant les bons partenaires, en inventant nos solutions, en rendant cette histoire à la fois artistiquement fidèle et économiquement possible.
+              L’aventure commence en octobre 2024. On avait un scénario, et
+              surtout l’intuition qu’on pouvait le produire autrement : en
+              trouvant les bons partenaires, en inventant nos solutions, en
+              rendant cette histoire à la fois artistiquement fidèle et
+              économiquement possible.
             </p>
 
             <p>
-              Ce travail en amont a structuré notre manière de faire du cinéma : plus directe, plus ouverte, plus adaptée à une génération qui doit construire ses propres chemins.
+              Ce travail en amont a structuré notre manière de faire du cinéma :
+              plus directe, plus ouverte, plus adaptée à une génération qui doit
+              construire ses propres chemins.
             </p>
 
             <p>
-              À l’été 2025, nous avons tourné <span className="font-semibold">Un Grand Raccourci</span> en Bretagne. Le tournage nous a confirmé une conviction : raconter notre aventure fait partie du projet.
+              À l’été 2025, nous avons tourné{" "}
+              <span className="font-semibold">Un Grand Raccourci</span> en
+              Bretagne. Le tournage nous a confirmé une conviction : raconter
+              notre aventure fait partie du projet.
             </p>
 
             <p>
-              Ces coulisses existent pour partager ce chemin : nos choix, nos contraintes, nos solutions.
+              Ces coulisses existent pour partager ce chemin : nos choix, nos
+              contraintes, nos solutions.
             </p>
 
             <p className="font-semibold text-white">
               Pour montrer qu’on peut faire du cinéma autrement, ensemble.
             </p>
-
           </div>
         </div>
-
       </section>
       {/* PETITE BANDE BLANCHE */}
-    <div className="h-[2px] w-full bg-white" />
+      <div className="h-[2px] w-full bg-white" />
 
       {/* 🖼️ IMAGE FINALE (REMPLACE LES 4 IMAGES) */}
-{/* 🖼️ CARROUSEL PHOTOS (STYLE INSTAGRAM) */}
+      {/* 🖼️ CARROUSEL PHOTOS (STYLE INSTAGRAM) */}
       <section className="relative w-full h-[80vh] overflow-hidden">
         <div
           ref={scrollRef}
@@ -243,9 +240,7 @@ return (
         <p className="text-xl md:text-2xl italic max-w-3xl mx-auto">
           “On se lance dans la création d'un long métrage entre meilleurs potes”
         </p>
-        <div className="mt-6 text-sm text-white/60">
-          — Armand et Clément 
-        </div>
+        <div className="mt-6 text-sm text-white/60">— Armand et Clément</div>
       </section>
 
       {/* CTA */}
@@ -261,7 +256,6 @@ return (
           Réserver
         </Link>
       </section>
-
     </div>
   );
 }

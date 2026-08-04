@@ -27,7 +27,6 @@ import { useState } from "react";
 const LINKS = [
   { href: "/histoire", label: "NOTRE HISTOIRE" },
   { href: "/film", label: "LE FILM" },
-  { href: "/coulisses", label: "LES COULISSES" },
   { href: "/presse", label: "PRESSE" },
   { href: "/billets", label: "AVANT-PREMIÈRES" },
   { href: "/pari", label: "LE PARI" },
