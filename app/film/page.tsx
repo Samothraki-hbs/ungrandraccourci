@@ -45,11 +45,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Un Grand Raccourci — Le film",
-    description:
-      "Le film d'Armand Foëx et Clément Devilliers.",
-    images: [
-      "/opengraph-image.jpg",
-    ],
+    description: "Le film d'Armand Foëx et Clément Devilliers.",
+    images: ["/opengraph-image.jpg"],
   },
 };
 
@@ -81,7 +78,7 @@ export default function Film() {
         { name: "Zoé Feingold", role: "Marie" },
         { name: "Arthur Garcia-Senotier", role: "Le caissier" },
         { name: "Véronique Le Didroux", role: "Évelyne" },
-      ]
+      ],
     },
     {
       title: "Mise en scène & Casting",
@@ -90,20 +87,56 @@ export default function Film() {
         { name: "Manon Lauvergeat", role: "Seconde assistante mise en scène" },
         { name: "Émilien Le Labourier", role: "Scripte" },
         { name: "Timothé Fiorini", role: "Directeur de casting" },
-        { name: "Elisabeth Aubry", role: "Chargée de figuration, silhouettes et casting" },
+        {
+          name: "Elisabeth Aubry",
+          role: "Chargée de figuration, silhouettes et casting",
+        },
         { name: "Eddy Couteau", role: "Coordinateur cascades" },
-      ]
+      ],
     },
     {
-      title: "Production & Régie",
+      title: "Régie",
       members: [
-        { name: "Colin Roy", role: "Directeur de production" },
         { name: "Capucine Varlet", role: "Régisseur générale" },
         { name: "Barnabé Lemeille", role: "Régisseur adjoint" },
         { name: "Valentine de Cormis", role: "Régisseuse" },
         { name: "Christophe Perraudeau", role: "Chef catering" },
         { name: "Foucauld Bayle", role: "Renfort catering" },
-      ]
+      ],
+    },
+    {
+      title: "Production",
+      members: [
+        { name: "Colin Roy", role: "Directeur de production" },
+        { name: "Eleni Tsangali", role: "Chargée de production" },
+        { name: "Titouan Floch", role: "Chargé de production" },
+        { name: "Mathilde Cantat", role: "Chargée de production" },
+      ],
+    },
+    {
+      title: "Décors",
+      members: [
+        { name: "Andréa Coudon", role: "Cheffe décoratrice" },
+        { name: "Lisa Bol", role: "Décoratrice" },
+        { name: "Ariane Po", role: "Assistante Décoratrice" },
+        { name: "Juliette Langeard", role: "Renfort décoratrice" },
+        { name: "Manon Torreillies", role: "Renfort décoratrice" },
+      ],
+    },
+    {
+      title: "Costumes",
+      members: [
+        { name: "Sandrine Weill", role: "Cheffe costumière" },
+        { name: "Clara Signoud", role: "Assistante costumière" },
+      ],
+    },
+
+    {
+      title: "Maquillage & Coiffure",
+      members: [
+        { name: "Lucie Pichon", role: "Cheffe maquilleuse" },
+        { name: "Manon Hemery", role: "Assistante maquilleuse" },
+      ],
     },
     {
       title: "Image & Caméra",
@@ -112,22 +145,58 @@ export default function Film() {
         { name: "Ethan Cohen", role: "Premier assistant caméra" },
         { name: "Raphaël Hamel", role: "Second assistant caméra" },
         { name: "Mathis Aguiar de Souzà", role: "Renfort caméra" },
-      ]
+        { name: "Arsène Laslandes", role: "Cadreur Steadicameur" },
+        { name: "Raphaël Hamel", role: "DIT" },
+        { name: "Raphaël Jaafari", role: "Développement des looks pré-set" },
+      ],
+    },
+    {
+      title: "Lumière",
+      members: [
+        { name: "Mathis Nahon", role: "Chef électricien" },
+        { name: "Ambre Derouet", role: "Best Girl" },
+        { name: "Ethan Roustel", role: "Électricien" },
+        { name: "Noah Villemeur", role: "Électricien" },
+      ],
+    },
+    {
+      title: "Machinerie",
+      members: [
+        { name: "Coline Migevant", role: "Chef machiniste" },
+        { name: "Jeanne Autier", role: "Machiniste" },
+        { name: "Timothée Ammouche", role: "Machiniste" },
+      ],
+    },
+    {
+      title: "Son",
+      members: [
+        { name: "Zac Mouillon", role: "Chef opérateur du son" },
+        { name: "Thomas Meunier", role: "Assistant son" },
+      ],
     },
     {
       title: "Post-Production",
       members: [
-        { name: "Pablo Doligez", role: "Directeur de post-production & Artiste compositing" },
+        {
+          name: "Pablo Doligez",
+          role: "Directeur de post-production & Artiste compositing",
+        },
         { name: "Armand Foëx", role: "Chef monteur image" },
         { name: "Zoé Beaugendre", role: "Première assistante montage image" },
-        { name: "Émilien Le Labourier", role: "Superviseur effets spéciaux & Artiste compositing" },
+        {
+          name: "Émilien Le Labourier",
+          role: "Superviseur effets spéciaux & Artiste compositing",
+        },
         { name: "Inès Henry Manceau", role: "Étalonneuse" },
-      ]
+      ],
     },
     {
-      title: "Son & Musique",
+      title: "Musique, Montage son et mixage",
       members: [
-        { name: "Zac Mouillon", role: "Compositeur musique originale, Chef monteur son & Assistant mixeur" },
+        {
+          name: "Zac Mouillon",
+          role: "Compositeur musique originale, Chef monteur son & Assistant mixeur",
+        },
         { name: "Jacques de Guigné", role: "Collaboration musique originale" },
         { name: "Tanguy Peter", role: "Collaboration musique originale" },
         { name: "10.3", role: "Collaboration musique originale" },
@@ -135,31 +204,33 @@ export default function Film() {
         { name: "Tom Guillot-Champaloux", role: "Monteur son" },
         { name: "Thomas Meunier", role: "Monteur son" },
         { name: "Barttolo Labescau", role: "Mixeur" },
-      ]
-    }, 
-  {
-    "title": "UFODistribution",
-    "members": [
-      { "name": "Stéphane Auclaire", "role": "Président" },
-      { "name": "Paul Richer", "role": "Associé et responsable administratif" },
-      { "name": "Coline Crance Philouze", "role": "Directrice de la programmation" },
-      { "name": "Adam Defalvard", "role": "Programmateur" },
-      { "name": "Marie Gillet", "role": "Marketing" },
-      { "name": "Gohar Hakheyan", "role": "Communication digitale" },
-      { "name": "Juliette Dujardin", "role": "Assistante distribution" }
-    ]
-  },
-  {
-    "title": "Presse & Communication",
-    "members": [
-      { "name": "André-Paul Ricci", "role": "Attaché de presse" },
-      { "name": "Bianca Longo", "role": "Attachée de presse" },
-      { "name": "Arthur Lecomte", "role": "Attaché de presse" }
-    ]
-  }
-]
+      ],
+    },
+    {
+      title: "UFO Distribution",
+      members: [
+        { name: "Stéphane Auclaire", role: "Président" },
+        { name: "Paul Richer", role: "Associé et responsable administratif" },
+        {
+          name: "Coline Crance Philouze",
+          role: "Directrice de la programmation",
+        },
+        { name: "Adam Defalvard", role: "Programmateur" },
+        { name: "Marie Gillet", role: "Marketing" },
+        { name: "Gohar Hakheyan", role: "Communication digitale" },
+        { name: "Juliette Dujardin", role: "Assistante distribution" },
+      ],
+    },
+    {
+      title: "Presse & Communication",
+      members: [
+        { name: "André-Paul Ricci", role: "Attaché de presse" },
+        { name: "Bianca Longo", role: "Attachée de presse" },
+        { name: "Arthur Lecomte", role: "Attaché de presse" },
+      ],
+    },
+  ];
   return (
-    
     <div className="min-h-screen bg-white text-black font-sans antialiased">
       <Script
         id="movie-schema"
@@ -169,102 +240,95 @@ export default function Film() {
             "@context": "https://schema.org",
             "@type": "Movie",
 
-            "name": "Un Grand Raccourci",
+            name: "Un Grand Raccourci",
 
-            "description":
+            description:
               "Quand le restaurant familial menace de fermer, deux cousins bretons relâchent des rats pour s’improviser dératiseurs.",
 
-            "image":
-              "https://www.ungrandraccourci.fr/affiche.jpg",
+            image: "https://www.ungrandraccourci.fr/affiche.jpg",
 
-            "dateCreated": "2026",
+            dateCreated: "2026",
 
-            "director": [
+            director: [
               {
                 "@type": "Person",
-                "name": "Armand Foëx"
+                name: "Armand Foëx",
               },
               {
                 "@type": "Person",
-                "name": "Clément Devilliers"
-              }
+                name: "Clément Devilliers",
+              },
             ],
 
-            "productionCompany": {
+            productionCompany: {
               "@type": "Organization",
-              "name": "Andromaque Films"
+              name: "Andromaque Films",
             },
 
-            "duration": "PT1H20M",
+            duration: "PT1H20M",
 
-            "genre": [
-              "Comédie dramatique",
-              "Film français"
-            ],
+            genre: ["Comédie dramatique", "Film français"],
 
-            "countryOfOrigin": {
+            countryOfOrigin: {
               "@type": "Country",
-              "name": "France"
+              name: "France",
             },
 
-            "trailer": {
+            trailer: {
               "@type": "VideoObject",
-              "name": "Bande-annonce Un Grand Raccourci",
-              "embedUrl":
-                "https://www.youtube.com/embed/pJ7xzecIsi4"
+              name: "Bande-annonce Un Grand Raccourci",
+              embedUrl: "https://www.youtube.com/embed/pJ7xzecIsi4",
             },
 
-            "actor": [
+            actor: [
               {
                 "@type": "Person",
-                "name": "Sara Montpetit"
+                name: "Sara Montpetit",
               },
               {
                 "@type": "Person",
-                "name": "Louise Labèque"
+                name: "Louise Labèque",
               },
               {
                 "@type": "Person",
-                "name": "Jules Poirier"
+                name: "Jules Poirier",
               },
               {
                 "@type": "Person",
-                "name": "François Le Bris"
-              }
-            ]
+                name: "François Le Bris",
+              },
+            ],
           }),
         }}
-        />
+      />
 
       <Script
         id="breadcrumb-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-        "@context":"https://schema.org",
-        "@type":"BreadcrumbList",
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
 
-        "itemListElement":[
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Accueil",
+                item: "https://www.ungrandraccourci.fr",
+              },
 
-        {
-        "@type":"ListItem",
-        "position":1,
-        "name":"Accueil",
-        "item":"https://www.ungrandraccourci.fr"
-        },
-
-        {
-        "@type":"ListItem",
-        "position":2,
-        "name":"Le film",
-        "item":"https://www.ungrandraccourci.fr/film"
-        }
-
-        ]
-        })
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Le film",
+                item: "https://www.ungrandraccourci.fr/film",
+              },
+            ],
+          }),
         }}
-        />
-      
+      />
+
       {/* 🧭 NAVIGATION BAR */}
       <SiteNav active="/film" />
 
@@ -274,7 +338,6 @@ export default function Film() {
 
         <div className="max-w-6xl mx-auto px-6 py-12 md:py-16">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 bg-white">
-            
             {/* Bloc de gauche : L'affiche */}
             <div className="md:col-span-1 flex justify-center items-start p-6 md:p-8">
               <Image
@@ -293,19 +356,21 @@ export default function Film() {
                 <h1 className="text-[10px] uppercase font-bold tracking-widest text-gray-400">
                   Un film de Armand Foëx & Clément Devilliers
                 </h1>
-                
+
                 <div>
                   <h2 className="inline-block bg-yellow-300 text-black font-black italic uppercase text-2xl px-3 py-1 mb-4 transform -rotate-1">
-                   Synopsis du film Un Grand Raccourci
+                    Synopsis du film Un Grand Raccourci
                   </h2>
                   <p className="text-base md:text-lg font-normal text-gray-900 leading-relaxed">
-                    Quand le restaurant familial menace de fermer, deux cousins bretons
-                    relâchent des rats pour s’improviser dératiseurs. Le même été, deux jeunes femmes
-                    trafiquent le concours de beauté local pour promouvoir leurs bijoux.
-                    Embarqués dans leurs stratagèmes chaotiques, ces quatre débrouillards en quête d’avenir finissent par se percuter.
+                    Quand le restaurant familial menace de fermer, deux cousins
+                    bretons relâchent des rats pour s’improviser dératiseurs. Le
+                    même été, deux jeunes femmes trafiquent le concours de
+                    beauté local pour promouvoir leurs bijoux. Embarqués dans
+                    leurs stratagèmes chaotiques, ces quatre débrouillards en
+                    quête d’avenir finissent par se percuter.
                   </p>
                 </div>
-                
+
                 <div className="flex flex-wrap gap-4 text-xs font-bold uppercase tracking-wide text-gray-600 pt-2">
                   <span>Durée : 1h20</span>
                   <span>•</span>
@@ -327,7 +392,6 @@ export default function Film() {
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </div>
@@ -349,7 +413,7 @@ export default function Film() {
           <div className="flex-1 w-full text-[#c9d4df] font-sans">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b border-gray-800 pb-5 mb-6">
               <h3 className="text-white font-extrabold text-2xl md:text-3xl tracking-tight uppercase leading-none">
-                NOTES <br /> LE FILM 
+                NOTES <br /> LE FILM
               </h3>
 
               <div className="flex flex-col gap-2.5 w-full sm:w-44">
@@ -364,7 +428,9 @@ export default function Film() {
                     <span className="w-2 h-2 rounded-full bg-[#00e054]"></span>
                     <span className="w-2 h-2 rounded-full bg-[#40bcf4]"></span>
                   </span>
-                  <span className="lowercase first-letter:uppercase tracking-tight">Letterboxd</span>
+                  <span className="lowercase first-letter:uppercase tracking-tight">
+                    Letterboxd
+                  </span>
                 </a>
 
                 <a
@@ -383,7 +449,12 @@ export default function Film() {
               <div className="bg-[#14181c] p-5 rounded-xl border border-gray-800/60">
                 <div className="flex items-center gap-2 mb-2 text-xs">
                   <div className="w-7 h-7 rounded-full overflow-hidden relative">
-                    <Image src="/letterboxd1.png" alt="Avatar de Pay" fill className="object-cover" />
+                    <Image
+                      src="/letterboxd1.png"
+                      alt="Avatar de Pay"
+                      fill
+                      className="object-cover"
+                    />
                   </div>
                   <span className="text-[#00e054] text-sm">★★★★</span>
                   <span className="text-gray-400">PLOTTWIST · 18 Jun 2026</span>
@@ -396,13 +467,22 @@ export default function Film() {
               <div className="bg-[#14181c] p-5 rounded-xl border border-gray-800/60">
                 <div className="flex items-center gap-2 mb-2 text-xs">
                   <div className="w-7 h-7 rounded-full overflow-hidden relative">
-                    <Image src="/letterboxd2.png" alt="Avatar de Pay" fill className="object-cover" />
+                    <Image
+                      src="/letterboxd2.png"
+                      alt="Avatar de Pay"
+                      fill
+                      className="object-cover"
+                    />
                   </div>
                   <span className="text-[#00e054] text-sm">★★★★½</span>
-                  <span className="text-gray-400">lucasbrgraaa · 18 Jun 2025</span>
+                  <span className="text-gray-400">
+                    lucasbrgraaa · 18 Jun 2025
+                  </span>
                 </div>
                 <p className="text-gray-100 text-sm md:text-base font-serif italic pl-1">
-                  Si vous avez aimé Nos cabanes, vous allez adorer Un grand raccourci : c’est vraiment le condensé de tous leurs courts-métrages .
+                  Si vous avez aimé Nos cabanes, vous allez adorer Un grand
+                  raccourci : c’est vraiment le condensé de tous leurs
+                  courts-métrages .
                 </p>
               </div>
             </div>
@@ -413,11 +493,15 @@ export default function Film() {
       {/* ⚪ PARTIE BASSE (Genre, Thématiques, Casting & Générique Complet) */}
       <div className="bg-white pb-24 pt-16">
         <div className="max-w-6xl mx-auto px-6">
-          
           {/* 📦 BLOC GENRE ET THÉMATIQUES */}
           <div className="border-[3px] border-black grid grid-cols-1 md:grid-cols-5 mb-20 overflow-hidden bg-white">
             <div className="md:col-span-2 relative h-full min-h-[300px] md:border-r-[3px] border-black">
-              <Image src="/genrethem.jpg" fill className="object-cover" alt="Aperçu du film" />
+              <Image
+                src="/genrethem.jpg"
+                fill
+                className="object-cover"
+                alt="Aperçu du film"
+              />
             </div>
 
             <div className="md:col-span-3 p-8 md:p-10 flex flex-col justify-center space-y-4 text-sm md:text-base leading-relaxed text-gray-800">
@@ -427,10 +511,29 @@ export default function Film() {
                 </h3>
               </div>
               <p>
-                Le film explore sous la perspective de la <strong className="font-extrabold text-black">comédie dramatique</strong> les ressorts actuels de l’accomplissement personnel au moment de la transition vers l’âge adulte. Dans un territory rural en marge des opportunités et du dynamisme des grandes villes, mais affecté par la reconfiguration de l’emploi, il célèbre la force d’initiative autant que les espoirs de rencontre d’une jeunesse livrée à elle-même, tentant avec ses armes de se fabriquer une place.
+                Le film explore sous la perspective de la{" "}
+                <strong className="font-extrabold text-black">
+                  comédie dramatique
+                </strong>{" "}
+                les ressorts actuels de l’accomplissement personnel au moment de
+                la transition vers l’âge adulte. Dans un territory rural en
+                marge des opportunités et du dynamisme des grandes villes, mais
+                affecté par la reconfiguration de l’emploi, il célèbre la force
+                d’initiative autant que les espoirs de rencontre d’une jeunesse
+                livrée à elle-même, tentant avec ses armes de se fabriquer une
+                place.
               </p>
               <p>
-                Sans écarter les réalités sociales, le ton fait le pari de la <strong className="font-extrabold text-black">tendresse</strong>, de la lumière, pour fédérer les publics autour d’une comédie estivale conviviale et pleine d’empathie. Inspiré de comédies sociales de personnages comme <span className="italic">Un air de Famille</span>, <span className="italic">Nos jours heureux</span> ou <span className="italic">Little Miss Sunshine</span>, il fait de la rencontre, voulue ou non, des malentendus et des strategies dissimulées ses moteurs narratifs principaux.
+                Sans écarter les réalités sociales, le ton fait le pari de la{" "}
+                <strong className="font-extrabold text-black">tendresse</strong>
+                , de la lumière, pour fédérer les publics autour d’une comédie
+                estivale conviviale et pleine d’empathie. Inspiré de comédies
+                sociales de personnages comme{" "}
+                <span className="italic">Un air de Famille</span>,{" "}
+                <span className="italic">Nos jours heureux</span> ou{" "}
+                <span className="italic">Little Miss Sunshine</span>, il fait de
+                la rencontre, voulue ou non, des malentendus et des strategies
+                dissimulées ses moteurs narratifs principaux.
               </p>
             </div>
           </div>
@@ -445,7 +548,12 @@ export default function Film() {
               {casting.map((actor, idx) => (
                 <div key={idx} className="flex flex-col items-center gap-3">
                   <div className="relative w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden shadow-lg">
-                    <Image src={actor.img} alt={`${actor.name}, acteur du film Un Grand Raccourci`}fill className="object-cover" />
+                    <Image
+                      src={actor.img}
+                      alt={`${actor.name}, acteur du film Un Grand Raccourci`}
+                      fill
+                      className="object-cover"
+                    />
                   </div>
                   <div>
                     <h4 className="font-extrabold text-xs md:text-sm tracking-wide text-black uppercase">
@@ -460,45 +568,45 @@ export default function Film() {
             </div>
           </div>
 
-<div className="mt-20">
-  <h3 className="text-xl font-bold uppercase tracking-tight mb-6">
-    Quelques images du film...
-  </h3>
+          <div className="mt-20">
+            <h3 className="text-xl font-bold uppercase tracking-tight mb-6">
+              Quelques images du film...
+            </h3>
 
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <Image
-      src="/film2.jpg"
-      width={1200}
-      height={800}
-      className="object-cover w-full h-[350px] md:h-[450px]"
-      alt="Image du film Un Grand Raccourci"
-    />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Image
+                src="/film2.jpg"
+                width={1200}
+                height={800}
+                className="object-cover w-full h-[350px] md:h-[450px]"
+                alt="Image du film Un Grand Raccourci"
+              />
 
-    <Image
-      src="/film3.jpg"
-      width={1200}
-      height={800}
-      className="object-cover w-full h-[350px] md:h-[450px]"
-      alt="Image du film Un Grand Raccourci"
-    />
+              <Image
+                src="/film3.jpg"
+                width={1200}
+                height={800}
+                className="object-cover w-full h-[350px] md:h-[450px]"
+                alt="Image du film Un Grand Raccourci"
+              />
 
-    <Image
-      src="/film4.jpg"
-      width={1200}
-      height={800}
-      className="object-cover w-full h-[350px] md:h-[450px]"
-      alt="Image du film Un Grand Raccourci"
-    />
+              <Image
+                src="/film4.jpg"
+                width={1200}
+                height={800}
+                className="object-cover w-full h-[350px] md:h-[450px]"
+                alt="Image du film Un Grand Raccourci"
+              />
 
-    <Image
-      src="/film5.jpg"
-      width={1200}
-      height={800}
-      className="object-cover w-full h-[350px] md:h-[450px]"
-      alt="Image du film Un Grand Raccourci"
-    />
-  </div>
-</div>
+              <Image
+                src="/film5.jpg"
+                width={1200}
+                height={800}
+                className="object-cover w-full h-[350px] md:h-[450px]"
+                alt="Image du film Un Grand Raccourci"
+              />
+            </div>
+          </div>
 
           {/* =========================================================================
               🎬 NOUVELLE SECTION : LE GÉNÉRIQUE TECHNIQUE COMPLET & DROIT 
@@ -521,7 +629,7 @@ export default function Film() {
                   <h4 className="text-xs font-black tracking-widest text-gray-400 uppercase border-b border-gray-200 pb-2 mb-3">
                     {dept.title}
                   </h4>
-                  
+
                   {/* Liste des membres */}
                   <div className="space-y-2.5">
                     {dept.members.map((member, mIdx) => (
@@ -540,10 +648,8 @@ export default function Film() {
             </div>
           </div>
           {/* ========================================================================= */}
-
         </div>
       </div>
-
     </div>
   );
 }
