@@ -68,10 +68,11 @@ export default function Film() {
   // Données de l'équipe technique nettoyées et triées par départements
   const crewDepartments = [
     {
-      title: "Scénario",
+      title: "Scénario et Réalisation",
       members: [
         { name: "Clément Devilliers", role: "Co-scénariste & réalisateur" },
         { name: "François Le Bris", role: "Co-scénariste" },
+        { name: "Armand Foëx", role: "Réalisateur" },
       ],
     },
     {
@@ -103,10 +104,12 @@ export default function Film() {
     {
       title: "Production",
       members: [
+        { name: "Hector Belgodère-Soria", role: "Producteur" },
         { name: "Colin Roy", role: "Directeur de production" },
         { name: "Eleni Tsangali", role: "Chargée de production" },
         { name: "Titouan Floch", role: "Chargé de production" },
         { name: "Mathilde Cantat", role: "Chargée de production" },
+        { name: "Salomé Tigoé Lecomte", role: "Conseil juridique" },
       ],
     },
     {
