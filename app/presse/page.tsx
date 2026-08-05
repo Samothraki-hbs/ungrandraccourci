@@ -66,34 +66,27 @@ export default function PressePage() {
       />
 
       <div className="relative min-h-screen text-black font-sans overflow-hidden">
-        <div className="fixed inset-0 -z-20"></div>
+        <div
+          className="fixed inset-0 -z-30 bg-cover bg-center"
+          style={{ backgroundImage: "url('/Page Presse Site.png')" }}
+        />
 
         {/* léger dégradé */}
-        <div className="fixed inset-0 bg-gradient-to-b from-black/30 via-black/10 to-white/10 -z-10" />
+        <div className="fixed inset-0 bg-gradient-to-b from-black/20 via-black/10 to-white/20 -z-10" />
 
         {/* NAVIGATION */}
 
         <SiteNav active="/presse" variant="fixed" />
 
         <main className="max-w-6xl mx-auto px-6 py-24">
-          <p className="text-yellow-300 uppercase tracking-[0.35em] text-xs font-bold">
-            DOSSIER DE PRESSE
-          </p>
-
-          <h1 className="mt-4 text-5xl md:text-7xl font-black uppercase text-black">
-            Revue de presse du film Un Grand Raccourci
-          </h1>
-
-          <div className="h-px bg-white/20 my-14" />
-
-          <div className="text-center mb-16">
+          <div className="rounded-[2rem] border border-black/5 bg-[#f4ede3] p-8 md:p-12 shadow-sm text-center mb-16">
             <span className="inline-block bg-yellow-300 text-black font-black uppercase tracking-widest px-4 py-2 rounded-full text-xs">
               REVUE DE PRESSE
             </span>
 
-            <h2 className="mt-6 text-4xl md:text-6xl font-black uppercase tracking-tight">
+            <h1 className="mt-6 text-4xl md:text-6xl font-black uppercase tracking-tight text-black">
               Ils parlent du film
-            </h2>
+            </h1>
 
             <p className="mt-5 max-w-2xl mx-auto text-gray-700 text-lg leading-relaxed">
               Retrouvez toutes les critiques, interviews, émissions radio et

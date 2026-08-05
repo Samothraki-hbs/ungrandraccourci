@@ -272,8 +272,14 @@ export default function HomePage() {
       {/* 🧭 NAVIGATION BAR */}
       <SiteNav active="/film" />
 
+      <div
+        className="fixed inset-0 -z-30 bg-cover bg-center"
+        style={{ backgroundImage: "url('/Page Presse Site.png')" }}
+      />
+      <div className="fixed inset-0 -z-20 bg-gradient-to-b from-black/15 via-white/20 to-white/70" />
+
       {/* 🟠 PARTIE HAUTE (Affiche à gauche, infos & bande-annonce à droite) */}
-      <div className="bg-white">
+      <div className="bg-white/85 backdrop-blur-[1px]">
         <div className="h-2 bg-yellow-300 w-full" />
 
         <div className="max-w-6xl mx-auto px-6 py-12 md:py-16">
@@ -431,7 +437,7 @@ export default function HomePage() {
       </section>
 
       {/* ⚪ PARTIE BASSE (Genre, Thématiques, Casting & Générique Complet) */}
-      <div className="bg-white pb-24 pt-16">
+      <div className="bg-white/80 pb-24 pt-16 backdrop-blur-[1px]">
         <div className="max-w-6xl mx-auto px-6">
           {/* 📦 BLOC GENRE ET THÉMATIQUES */}
           <div className="border-[3px] border-black grid grid-cols-1 md:grid-cols-5 mb-20 overflow-hidden bg-white">
