@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Image from "next/image";
 import PageNewsletterGate from "./components/PageNewsletterGate";
+import { Analytics } from "@vercel/analytics/next";
 
 // Fonts
 const geistSans = Geist({
@@ -145,6 +146,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
 
         <PageNewsletterGate />
+        <Analytics />
 
         {/* FOOTER GLOBAL */}
         <footer className="w-full bg-black border-t border-zinc-900 mt-20 px-6 py-16">
