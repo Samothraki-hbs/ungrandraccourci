@@ -4,7 +4,7 @@ import Script from "next/script";
 import SiteNav from "./components/SiteNav";
 
 export const metadata: Metadata = {
-  title: "Un Grand Raccourci | Film d'Armand Foëx et Clément Devilliers",
+  title: "Un Grand Raccourci — Le film d'Armand Foëx et Clément Devilliers",
   description:
     "Découvrez Un Grand Raccourci, le premier long-métrage d'Armand Foëx et Clément Devilliers : synopsis, casting, bande-annonce, équipe et coulisses du film.",
 
@@ -20,17 +20,17 @@ export const metadata: Metadata = {
   ],
 
   alternates: {
-    canonical: "https://www.ungrandraccourci.fr/",
+    canonical: "https://www.ungrandraccourci.fr/film",
   },
 
   openGraph: {
-    title: "Un Grand Raccourci",
+    title: "Un Grand Raccourci — Le film",
     description:
       "Le premier long-métrage d'Armand Foëx et Clément Devilliers. Découvrez le synopsis, le casting et la bande-annonce.",
-    url: "https://www.ungrandraccourci.fr/",
+    url: "https://www.ungrandraccourci.fr/film",
     siteName: "Un Grand Raccourci",
     locale: "fr_FR",
-    type: "website",
+    type: "video.movie",
 
     images: [
       {
@@ -44,13 +44,13 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Un Grand Raccourci",
+    title: "Un Grand Raccourci — Le film",
     description: "Le film d'Armand Foëx et Clément Devilliers.",
     images: ["/opengraph-image.jpg"],
   },
 };
 
-export default function HomePage() {
+export default function Film() {
   const casting = [
     { name: "JULES PORIER", role: "CORENTIN", img: "/jules.png" },
     { name: "SARA MONTPETIT", role: "LOUISE", img: "/sara.png" },
@@ -68,6 +68,13 @@ export default function HomePage() {
   // Données de l'équipe technique nettoyées et triées par départements
   const crewDepartments = [
     {
+      title: "Scénario",
+      members: [
+        { name: "Clément Devilliers", role: "Co-scénariste & réalisateur" },
+        { name: "François Le Bris", role: "Co-scénariste" },
+      ],
+    },
+    {
       title: "Comédiens Secondaires",
       members: [
         { name: "Luana Proffit", role: "Manon" },
@@ -77,7 +84,6 @@ export default function HomePage() {
         { name: "Marie Descottes", role: "Jade" },
         { name: "Zoé Feingold", role: "Marie" },
         { name: "Arthur Garcia-Senotier", role: "Le caissier" },
-        { name: "Véronique Le Didroux", role: "Évelyne" },
       ],
     },
     {
@@ -95,14 +101,48 @@ export default function HomePage() {
       ],
     },
     {
-      title: "Production & Régie",
+      title: "Production",
       members: [
         { name: "Colin Roy", role: "Directeur de production" },
+        { name: "Eleni Tsangali", role: "Chargée de production" },
+        { name: "Titouan Floch", role: "Chargé de production" },
+        { name: "Mathilde Cantat", role: "Chargée de production" },
+      ],
+    },
+    {
+      title: "Régie",
+      members: [
         { name: "Capucine Varlet", role: "Régisseur générale" },
         { name: "Barnabé Lemeille", role: "Régisseur adjoint" },
         { name: "Valentine de Cormis", role: "Régisseuse" },
         { name: "Christophe Perraudeau", role: "Chef catering" },
         { name: "Foucauld Bayle", role: "Renfort catering" },
+      ],
+    },
+
+    {
+      title: "Décors",
+      members: [
+        { name: "Andréa Coudon", role: "Cheffe décoratrice" },
+        { name: "Lisa Bol", role: "Décoratrice" },
+        { name: "Ariane Po", role: "Assistante Décoratrice" },
+        { name: "Juliette Langeard", role: "Renfort décoratrice" },
+        { name: "Manon Torreillies", role: "Renfort décoratrice" },
+      ],
+    },
+    {
+      title: "Costumes",
+      members: [
+        { name: "Sandrine Weill", role: "Cheffe costumière" },
+        { name: "Clara Signoud", role: "Assistante costumière" },
+      ],
+    },
+
+    {
+      title: "Maquillage & Coiffure",
+      members: [
+        { name: "Lucie Pichon", role: "Cheffe maquilleuse" },
+        { name: "Manon Hemery", role: "Assistante maquilleuse" },
       ],
     },
     {
@@ -112,6 +152,33 @@ export default function HomePage() {
         { name: "Ethan Cohen", role: "Premier assistant caméra" },
         { name: "Raphaël Hamel", role: "Second assistant caméra" },
         { name: "Mathis Aguiar de Souzà", role: "Renfort caméra" },
+        { name: "Arsène Laslandes", role: "Cadreur Steadicameur" },
+        { name: "Raphaël Hamel", role: "DIT" },
+        { name: "Raphaël Jaafari", role: "Développement des looks pré-set" },
+      ],
+    },
+    {
+      title: "Lumière",
+      members: [
+        { name: "Mathis Nahon", role: "Chef électricien" },
+        { name: "Ambre Derouet", role: "Best Girl" },
+        { name: "Ethan Roustel", role: "Électricien" },
+        { name: "Noah Villemeur", role: "Électricien" },
+      ],
+    },
+    {
+      title: "Machinerie",
+      members: [
+        { name: "Coline Migevant", role: "Chef machiniste" },
+        { name: "Jeanne Autier", role: "Machiniste" },
+        { name: "Timothée Ammouche", role: "Machiniste" },
+      ],
+    },
+    {
+      title: "Son",
+      members: [
+        { name: "Zac Mouillon", role: "Chef opérateur du son" },
+        { name: "Thomas Meunier", role: "Assistant son" },
       ],
     },
     {
@@ -131,7 +198,7 @@ export default function HomePage() {
       ],
     },
     {
-      title: "Son & Musique",
+      title: "Musique, Montage son et mixage",
       members: [
         {
           name: "Zac Mouillon",
@@ -147,7 +214,7 @@ export default function HomePage() {
       ],
     },
     {
-      title: "UFODistribution",
+      title: "UFO Distribution",
       members: [
         { name: "Stéphane Auclaire", role: "Président" },
         { name: "Paul Richer", role: "Associé et responsable administratif" },
@@ -170,6 +237,11 @@ export default function HomePage() {
       ],
     },
   ];
+
+  const visibleCrewDepartments = crewDepartments.filter(
+    (department) => department.members.length > 0,
+  );
+
   return (
     <div className="min-h-screen bg-white text-black font-sans antialiased">
       <Script
@@ -272,14 +344,8 @@ export default function HomePage() {
       {/* 🧭 NAVIGATION BAR */}
       <SiteNav active="/film" />
 
-      <div
-        className="fixed inset-0 -z-30 bg-cover bg-center"
-        style={{ backgroundImage: "url('/Page Presse Site.png')" }}
-      />
-      <div className="fixed inset-0 -z-20 bg-gradient-to-b from-black/15 via-white/20 to-white/70" />
-
       {/* 🟠 PARTIE HAUTE (Affiche à gauche, infos & bande-annonce à droite) */}
-      <div className="bg-white/85 backdrop-blur-[1px]">
+      <div className="bg-white">
         <div className="h-2 bg-yellow-300 w-full" />
 
         <div className="max-w-6xl mx-auto px-6 py-12 md:py-16">
@@ -345,7 +411,7 @@ export default function HomePage() {
       {/* 🎬 SECTION REVIEWS : VRAIE BANDE PLEIN ÉCRAN */}
       <section className="w-full bg-[#0c0e10] py-16 px-6 border-y border-gray-900">
         <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-10 items-center justify-center">
-          <div className="w-full max-w-[340px] aspect-[3/4] shrink-0">
+          <div className="w-full max-w-85 aspect-3/4 shrink-0">
             <div className="rounded-2xl overflow-hidden border border-gray-800 shadow-2xl h-full relative">
               <Image
                 src="/coulisse3.JPG"
@@ -437,11 +503,11 @@ export default function HomePage() {
       </section>
 
       {/* ⚪ PARTIE BASSE (Genre, Thématiques, Casting & Générique Complet) */}
-      <div className="bg-white/80 pb-24 pt-16 backdrop-blur-[1px]">
+      <div className="bg-white pb-24 pt-16">
         <div className="max-w-6xl mx-auto px-6">
           {/* 📦 BLOC GENRE ET THÉMATIQUES */}
           <div className="border-[3px] border-black grid grid-cols-1 md:grid-cols-5 mb-20 overflow-hidden bg-white">
-            <div className="md:col-span-2 relative h-full min-h-[300px] md:border-r-[3px] border-black">
+            <div className="md:col-span-2 relative h-full min-h-75 md:border-r-[3px] border-black">
               <Image
                 src="/genrethem.jpg"
                 fill
@@ -524,7 +590,7 @@ export default function HomePage() {
                 src="/film2.jpg"
                 width={1200}
                 height={800}
-                className="object-cover w-full h-[350px] md:h-[450px]"
+                className="object-cover w-full h-87.5 md:h-112.5"
                 alt="Image du film Un Grand Raccourci"
               />
 
@@ -532,7 +598,7 @@ export default function HomePage() {
                 src="/film3.jpg"
                 width={1200}
                 height={800}
-                className="object-cover w-full h-[350px] md:h-[450px]"
+                className="object-cover w-full h-87.5 md:h-112.5"
                 alt="Image du film Un Grand Raccourci"
               />
 
@@ -540,7 +606,7 @@ export default function HomePage() {
                 src="/film4.jpg"
                 width={1200}
                 height={800}
-                className="object-cover w-full h-[350px] md:h-[450px]"
+                className="object-cover w-full h-87.5 md:h-112.5"
                 alt="Image du film Un Grand Raccourci"
               />
 
@@ -548,7 +614,7 @@ export default function HomePage() {
                 src="/film5.jpg"
                 width={1200}
                 height={800}
-                className="object-cover w-full h-[350px] md:h-[450px]"
+                className="object-cover w-full h-87.5 md:h-112.5"
                 alt="Image du film Un Grand Raccourci"
               />
             </div>
@@ -568,9 +634,9 @@ export default function HomePage() {
             </div>
 
             {/* Grid responsive à 2 ou 3 colonnes pour l'affichage des départements */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10">
-              {crewDepartments.map((dept, idx) => (
-                <div key={idx} className="flex flex-col">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 md:gap-x-12 gap-y-10 items-start">
+              {visibleCrewDepartments.map((dept, idx) => (
+                <div key={idx} className="flex flex-col min-h-35">
                   {/* Titre du département technique */}
                   <h4 className="text-xs font-black tracking-widest text-gray-400 uppercase border-b border-gray-200 pb-2 mb-3">
                     {dept.title}
@@ -579,7 +645,10 @@ export default function HomePage() {
                   {/* Liste des membres */}
                   <div className="space-y-2.5">
                     {dept.members.map((member, mIdx) => (
-                      <div key={mIdx} className="flex flex-col text-xs">
+                      <div
+                        key={mIdx}
+                        className="flex flex-col text-xs wrap-break-word"
+                      >
                         <span className="font-extrabold text-black uppercase tracking-wide">
                           {member.name}
                         </span>

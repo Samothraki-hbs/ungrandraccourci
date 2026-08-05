@@ -68,6 +68,13 @@ export default function Film() {
   // Données de l'équipe technique nettoyées et triées par départements
   const crewDepartments = [
     {
+      title: "Scénario",
+      members: [
+        { name: "Clément Devilliers", role: "Co-scénariste & réalisateur" },
+        { name: "François Le Bris", role: "Co-scénariste" },
+      ],
+    },
+    {
       title: "Comédiens Secondaires",
       members: [
         { name: "Luana Proffit", role: "Manon" },
@@ -77,7 +84,6 @@ export default function Film() {
         { name: "Marie Descottes", role: "Jade" },
         { name: "Zoé Feingold", role: "Marie" },
         { name: "Arthur Garcia-Senotier", role: "Le caissier" },
-        { name: "Véronique Le Didroux", role: "Évelyne" },
       ],
     },
     {
@@ -231,6 +237,11 @@ export default function Film() {
       ],
     },
   ];
+
+  const visibleCrewDepartments = crewDepartments.filter(
+    (department) => department.members.length > 0,
+  );
+
   return (
     <div className="min-h-screen bg-white text-black font-sans antialiased">
       <Script
@@ -623,9 +634,9 @@ export default function Film() {
             </div>
 
             {/* Grid responsive à 2 ou 3 colonnes pour l'affichage des départements */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10">
-              {crewDepartments.map((dept, idx) => (
-                <div key={idx} className="flex flex-col">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 md:gap-x-12 gap-y-10 items-start">
+              {visibleCrewDepartments.map((dept, idx) => (
+                <div key={idx} className="flex flex-col min-h-[140px]">
                   {/* Titre du département technique */}
                   <h4 className="text-xs font-black tracking-widest text-gray-400 uppercase border-b border-gray-200 pb-2 mb-3">
                     {dept.title}
@@ -634,7 +645,10 @@ export default function Film() {
                   {/* Liste des membres */}
                   <div className="space-y-2.5">
                     {dept.members.map((member, mIdx) => (
-                      <div key={mIdx} className="flex flex-col text-xs">
+                      <div
+                        key={mIdx}
+                        className="flex flex-col text-xs break-words"
+                      >
                         <span className="font-extrabold text-black uppercase tracking-wide">
                           {member.name}
                         </span>
