@@ -95,6 +95,15 @@ export default function Film() {
       ],
     },
     {
+      title: "Production",
+      members: [
+        { name: "Colin Roy", role: "Directeur de production" },
+        { name: "Eleni Tsangali", role: "Chargée de production" },
+        { name: "Titouan Floch", role: "Chargé de production" },
+        { name: "Mathilde Cantat", role: "Chargée de production" },
+      ],
+    },
+    {
       title: "Régie",
       members: [
         { name: "Capucine Varlet", role: "Régisseur générale" },
@@ -104,15 +113,7 @@ export default function Film() {
         { name: "Foucauld Bayle", role: "Renfort catering" },
       ],
     },
-    {
-      title: "Production",
-      members: [
-        { name: "Colin Roy", role: "Directeur de production" },
-        { name: "Eleni Tsangali", role: "Chargée de production" },
-        { name: "Titouan Floch", role: "Chargé de production" },
-        { name: "Mathilde Cantat", role: "Chargée de production" },
-      ],
-    },
+
     {
       title: "Décors",
       members: [
