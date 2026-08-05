@@ -169,7 +169,7 @@ export default function RootLayout({
               <p className="text-zinc-300 text-sm">
                 AVEC <span className="text-white">SARA MONTPETIT</span>{" "}
                 <span className="text-white">LOUISE LABÈQUE</span>{" "}
-                <span className="text-white">JULES POIRIER</span>{" "}
+                <span className="text-white">JULES PORIER</span>{" "}
                 <span className="text-white">FRANÇOIS LE BRIS</span>
               </p>
             </div>

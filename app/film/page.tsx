@@ -306,7 +306,7 @@ export default function Film() {
               },
               {
                 "@type": "Person",
-                name: "Jules Poirier",
+                name: "Jules Porier",
               },
               {
                 "@type": "Person",
