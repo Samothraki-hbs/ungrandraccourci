@@ -17,9 +17,9 @@ export type Recompense = {
 };
 
 export const recompenses: Recompense[] = [
-  { rang: "1ᵉʳ", lot: "Une affiche du film + une page du scénario dédicacée" },
-  { rang: "2ᵉ – 3ᵉ", lot: "Un t-shirt du film + le DVD" },
-  { rang: "4ᵉ – 10ᵉ", lot: "Une carte postale du film" },
+  { rang: "1ᵉʳ", lot: "Une visio ou un verre avec toi !" },
+  { rang: "2ᵉ – 5ᵉ", lot: "Un t-shirt du film et une affiche dédicacée" },
+  { rang: "4ᵉ – 10ᵉ", lot: "Une carte postale du film décicadée" },
 ];
 
 /**
