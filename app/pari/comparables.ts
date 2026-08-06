@@ -28,12 +28,6 @@ export type Comparable = {
 
 export const comparables: Comparable[] = [
   {
-    titre: "Falcon Lake",
-    entrees: 30434,
-    note: "Premier long-métrage de Charlotte Le Bon, sélection à la Quizaine des cinéastes 2022",
-  },
-
-  {
     titre: "Baise-en-ville",
     entrees: 92244,
     note: "Long-métrage de Martin Jauvat, séléction à la Semaine de la critique 2025",
