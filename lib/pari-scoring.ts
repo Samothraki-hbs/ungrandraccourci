@@ -25,7 +25,7 @@ export const QUESTIONS: readonly Question[] = [
   {
     key: "halles_9h",
     label: "Entrées à la séance de 9h aux Halles",
-    help: "La séance de 9h du jour de la sortie à l’UGC Ciné Cité Les Halles, à Paris. Cette salle compte 150 places, et les films de cette séance font généralement autour de 30 spectateurs. C’est donc un repère très tôt, avant midi, avant la journée de box-office de la sortie.",
+    help: "La séance de 9h du jour de la sortie à l’UGC Ciné Cité Les Halles, à Paris. Cette salle compte 410 places, et les films de cette séance font généralement autour de 30 spectateurs. C’est donc un repère très tôt, avant midi, avant la journée de box-office de la sortie.",
     points: 100,
     placeholder: "ex. 42",
   },
