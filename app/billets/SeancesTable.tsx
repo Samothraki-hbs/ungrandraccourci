@@ -79,10 +79,6 @@ export default function SeancesTable({
     return counts;
   }, [upcomingSeances]);
 
-  const mapCities = useMemo(() => {
-    return cities.filter((city) => getCityMarker(city).known);
-  }, [cities]);
-
   const filteredSeances = useMemo(() => {
     if (!selectedCity) return [];
 
@@ -137,113 +133,6 @@ export default function SeancesTable({
             </p>
           </div>
         )}
-
-        {!indisponible && mapCities.length > 0 && (
-          <div className="mb-10 rounded-3xl border border-gray-200 bg-[#f7f7f3] p-4 md:p-6">
-            <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.25em] text-gray-500">
-                  Carte de France
-                </p>
-                <h2 className="text-2xl font-bold text-gray-900">
-                  Cliquez sur une ville pour voir les séances
-                </h2>
-              </div>
-              <p className="text-sm text-gray-600">
-                {selectedCity
-                  ? `Sélection : ${selectedCity}`
-                  : "Choisissez un point sur la carte"}
-              </p>
-            </div>
-
-            <div className="mt-6 overflow-hidden rounded-2xl border border-gray-200 bg-white p-4">
-              <svg
-                viewBox="0 0 560 460"
-                className="h-auto w-full"
-                role="img"
-                aria-label="Carte de France avec les villes proposant des séances"
-              >
-                <rect
-                  x="0"
-                  y="0"
-                  width="560"
-                  height="460"
-                  rx="24"
-                  fill="#f8fafc"
-                />
-                <path
-                  d="M98 103L115 78L132 74L152 87L173 90L189 105L186 125L205 143L215 139L229 151L242 145L257 155L268 152L278 168L292 171L301 182L297 198L312 221L323 214L337 221L352 214L359 224L370 222L381 236L381 284L372 309L342 323L327 336L312 349L289 353L275 365L258 358L240 366L220 360L205 372L185 367L170 350L154 344L139 329L125 316L107 289L92 275L87 251L91 234L84 217L90 176L93 156L98 103Z"
-                  fill="#f0e9df"
-                  stroke="#c5b7a1"
-                  strokeWidth="2"
-                />
-                <path
-                  d="M145 165L162 160L176 169L179 188L168 205L154 201L138 190L145 165Z"
-                  fill="#e9dfcf"
-                  stroke="#d4c3a6"
-                  strokeWidth="1"
-                />
-
-                {mapCities.map((city) => {
-                  const marker = getCityMarker(city);
-                  const isActive = selectedCity === city;
-
-                  return (
-                    <g
-                      key={city}
-                      onClick={() => setSelectedCity(isActive ? null : city)}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter" || event.key === " ") {
-                          event.preventDefault();
-                          setSelectedCity(isActive ? null : city);
-                        }
-                      }}
-                      tabIndex={0}
-                      role="button"
-                      className="cursor-pointer outline-none"
-                    >
-                      <circle
-                        cx={marker.x}
-                        cy={marker.y}
-                        r={isActive ? 18 : 13}
-                        fill={isActive ? "#111827" : "#e11d48"}
-                        stroke="#ffffff"
-                        strokeWidth="2"
-                      />
-                      <circle
-                        cx={marker.x}
-                        cy={marker.y}
-                        r={isActive ? 7 : 5}
-                        fill="#ffffff"
-                      />
-                    </g>
-                  );
-                })}
-              </svg>
-            </div>
-          </div>
-        )}
-
-        {/* RECHERCHE */}
-        <div className={indisponible ? "hidden" : "mb-10 max-w-md"}>
-          <input
-            type="text"
-            placeholder="Rechercher votre ville..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="
-              w-full
-              rounded-xl
-              border
-              border-gray-300
-              px-4
-              py-3
-              focus:outline-none
-              focus:ring-2
-              focus:ring-black
-            "
-          />
-        </div>
 
         {/* LISTE DES VILLES */}
         <div className="flex flex-wrap gap-3 mb-10">
