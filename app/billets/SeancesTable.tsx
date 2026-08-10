@@ -8,11 +8,35 @@ type Seance = {
   id_unique: string;
   ville: string;
   cinema: string;
-  date_seance: string;
-  heure_seance: string;
+  date_seance?: string | null;
+  heure_seance?: string | null;
   complet: boolean;
   site?: string | null;
 };
+
+function getSeanceDate(seance: Seance) {
+  if (!seance.date_seance || !seance.heure_seance) {
+    return null;
+  }
+
+  const date = new Date(`${seance.date_seance}T${seance.heure_seance}`);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function formatSeanceDate(dateValue?: string | null) {
+  if (!dateValue) {
+    return "Au cinéma dès le 12 août";
+  }
+
+  const date = new Date(dateValue);
+  return Number.isNaN(date.getTime())
+    ? "Au cinéma dès le 12 août"
+    : date.toLocaleDateString("fr-FR");
+}
+
+function formatSeanceTime(timeValue?: string | null) {
+  return timeValue || "Prenez votre place vite !";
+}
 
 export default function SeancesTable({
   seances,
@@ -34,8 +58,8 @@ export default function SeancesTable({
     const now = new Date();
 
     return seances.filter((s) => {
-      const date = new Date(`${s.date_seance}T${s.heure_seance}`);
-      return date >= now;
+      const date = getSeanceDate(s);
+      return date ? date >= now : true;
     });
   }, [seances]);
 
@@ -167,10 +191,12 @@ export default function SeancesTable({
                 <h3 className="text-xl font-bold">{seance.cinema}</h3>
 
                 <p className="mt-3 text-gray-600">
-                  {new Date(seance.date_seance).toLocaleDateString("fr-FR")}
+                  {formatSeanceDate(seance.date_seance)}
                 </p>
 
-                <p className="text-gray-600">{seance.heure_seance}</p>
+                <p className="text-gray-600">
+                  {formatSeanceTime(seance.heure_seance)}
+                </p>
                 {seance.site && (
                   <div className="mt-5">
                     <a

@@ -44,10 +44,7 @@ export const metadata: Metadata = {
 };
 
 export default async function SeancesPage() {
-  const { data: seances, error } = await supabase
-    .from("seance")
-    .select("*")
-    .order("date_seance", { ascending: true });
+  const { data: seances, error } = await supabase.from("seance").select("*");
 
   // En cas d’échec (Supabase injoignable, configuration manquante…) on rend la
   // page complète avec un message d’attente plutôt que l’erreur technique
@@ -92,33 +89,37 @@ export default async function SeancesPage() {
               name: "Andromaque Films",
             },
 
-            event: (seances || []).map((seance) => ({
-              "@type": "ScreeningEvent",
+            event: (seances || []).map((seance) => {
+              const hasDateTime = Boolean(seance.date_seance && seance.heure_seance);
 
-              name: "Avant-première Un Grand Raccourci",
-
-              startDate: `${seance.date_seance}T${seance.heure_seance}`,
-
-              location: {
-                "@type": "MovieTheater",
-                name: seance.cinema,
-                address: {
-                  "@type": "PostalAddress",
-                  addressLocality: seance.ville,
-                  addressCountry: "FR",
+              return {
+                "@type": "ScreeningEvent",
+                name: "Avant-première Un Grand Raccourci",
+                ...(hasDateTime
+                  ? {
+                      startDate: `${seance.date_seance}T${seance.heure_seance}`,
+                    }
+                  : {}),
+                location: {
+                  "@type": "MovieTheater",
+                  name: seance.cinema,
+                  address: {
+                    "@type": "PostalAddress",
+                    addressLocality: seance.ville,
+                    addressCountry: "FR",
+                  },
                 },
-              },
-
-              offers: seance.site
-                ? {
-                    "@type": "Offer",
-                    url: seance.site,
-                    availability: seance.complet
-                      ? "https://schema.org/SoldOut"
-                      : "https://schema.org/InStock",
-                  }
-                : undefined,
-            })),
+                offers: seance.site
+                  ? {
+                      "@type": "Offer",
+                      url: seance.site,
+                      availability: seance.complet
+                        ? "https://schema.org/SoldOut"
+                        : "https://schema.org/InStock",
+                    }
+                  : undefined,
+              };
+            }),
           }),
         }}
       />
